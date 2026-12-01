@@ -227,6 +227,6 @@ const LESSONS = [
     type: "Lesson plan",
     category: "Exam",
     description: "Explore the last days of Pompeii and improve your writing.",
-    file: "lessons/Pompeii_ The Last Days.html"
+    file: "lessons/Pompeii_The Last Days.html"
    
 ];
