@@ -222,5 +222,11 @@ const LESSONS = [
     description: "Complete A2/B1 grammar revision and 45-minute mock control test covering First & Second Conditionals, when/unless/as clauses, relative clauses, modal verbs, and -ed/-ing adjectives.",
     file: "lessons/a2b1_control_test_prep.html"
 },
-     
+     title: "Pompeii",
+    level: "B2",
+    type: "Lesson plan",
+    category: "Exam",
+    description: "Explore the last days of Pompeii and improve your writing.",
+    file: "lessons/Pompeii_ The Last Days.html"
+   
 ];
