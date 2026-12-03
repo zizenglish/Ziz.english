@@ -335,8 +335,23 @@ end:{art:'end',title:'',hint:'',need:[],spots:{},post:ctx=>{S.ok['reached:end']=
 };
 
 /* ---------- scene-specific pieces ---------- */
-let audioURL='';
-function player(host){const a=el('audio',{controls:'',style:'width:100%'});const box=el('div',{class:'audiobox'});const msg=el('p',{},audioURL?'Recording loaded.':'AUDIO PLACEHOLDER: no recording is embedded yet. Choose the interview MP3 your teacher gave you.');const f=el('input',{type:'file',accept:'audio/*','aria-label':'Choose the interview MP3'});if(audioURL)a.src=audioURL;f.onchange=()=>{if(f.files[0]){audioURL=URL.createObjectURL(f.files[0]);a.src=audioURL;msg.textContent='Recording loaded.'}};box.append(msg,a,f);host.append(box)}
+let audioURL = '../audio/pompeii_interview.mp3';
+function player(host) {
+  const a = el('audio', { controls: '', preload: 'metadata', style: 'width:100%', src: audioURL });
+  const box = el('div', { class: 'audiobox' });
+  const msg = el('p', {}, 'Recovered audio recording (Pompeii archive):');
+  const f = el('input', { type: 'file', accept: 'audio/*', 'aria-label': 'Choose another interview MP3' });
+  a.onerror = () => { msg.textContent = 'File ../audio/pompeii_interview.mp3 not found. Choose the MP3 manually:'; };
+  f.onchange = () => {
+    if (f.files[0]) {
+      audioURL = URL.createObjectURL(f.files[0]);
+      a.src = audioURL;
+      msg.textContent = 'Recording loaded.';
+    }
+  };
+  box.append(msg, a, f);
+  host.append(box);
+},
 function choice(sc,id,label,story,q){GAME[sc].spots[id]={label,run:seq(P('<p><i>'+story+'</i></p><p class="note">Fiction. No choice here is certainly right.</p>'),write([q],'What could you see, what did you remember, whom did you love, and what could you <b>not</b> know?',12))}}
 ['stay|Go inside|A roof means shelter from falling ash. Light fall can be waited out; heavy fall loads roofs until they break.',
  'family|Find your family|Many people would not leave without their own. Searching takes time, and nobody knows how much time there is.',
