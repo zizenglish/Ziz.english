@@ -238,4 +238,12 @@ const LESSONS = [
         description: "Diagnostic and corrective B1 IELTS Speaking lesson focused on spotting recurring errors, expanding sentences, and comparing a first and second Part 2 attempt.",
         file: "lessons/IELTS_Speaking_Reset_Lesson_1.html"
     },
+    {
+    title: "How Do You Feel in Winter?",
+    level: "A1",
+    type: "Vocabulary & Speaking",
+    category: "Seasons & Lifestyle",
+    description: "Learn essential A1 winter vocabulary for clothes, weather, and emotions through dialogue listening, short reading texts, a photo observation round, and question-building practice.",
+    file: "lessons/how_do_you_feel_in_winter.html"
+},
 ];
