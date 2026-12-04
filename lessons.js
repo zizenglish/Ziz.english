@@ -246,4 +246,12 @@ const LESSONS = [
     description: "Learn essential A1 winter vocabulary for clothes, weather, and emotions through dialogue listening, short reading texts, a photo observation round, and question-building practice.",
     file: "lessons/how_do_you_feel_in_winter.html"
 },
+    {
+    title: "The Winter Wonderland - Winter Blues",
+    level: "B1-B2",
+    type: "Lesson plan",
+    category: "Lifestyle",
+    description: "Interactive winter-themed lesson exploring the winter blues, seasonal wellbeing, useful vocabulary, reading comprehension, weather-based planning, creative challenges and engaging speaking activities.",
+    file: "lessons/winter_wonderland_lesson.html"
+},
 ];
