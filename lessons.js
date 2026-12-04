@@ -230,4 +230,12 @@ const LESSONS = [
     description: "Explore the last days of Pompeii and improve your writing.",
     file: "lessons/Pompeii_The Last Days.html"
    },
+    {
+        title: "Speaking Reset - Lesson 1 (IELTS)",
+        level: "B1",
+        type: "Interactive lesson",
+        category: "Exam",
+        description: "Diagnostic and corrective B1 IELTS Speaking lesson focused on spotting recurring errors, expanding sentences, and comparing a first and second Part 2 attempt.",
+        file: "lessons/IELTS_Speaking_Reset_Lesson_1.html"
+    },
 ];
