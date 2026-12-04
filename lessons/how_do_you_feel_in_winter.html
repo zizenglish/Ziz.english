@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Do You Feel in Winter? — A1 Interactive English Lesson | ziz.english</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Nordic-Slate, Glacial-Blue & Warm-Amber Editorial Workbook Palette */
+      --bg-snow: #F7F9FC;
+      --surface-white: #FFFFFF;
+      --surface-tint: #EEF3F9;
+      --slate-ink: #1E293B;
+      --slate-sub: #475569;
+      --glacial: #0284C7;
+      --glacial-dark: #0369A1;
+      --glacial-soft: #E0F2FE;
+      --glacial-border: #BAE6FD;
+      --indigo-deep: #1E3A8A;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FDE68A;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --hairline: #E2E8F0;
+      --hairline-strong: #CBD5E1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-snow);
+      color: var(--slate-ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.62;
+      padding-bottom: 90px;
+      border-top: 4px solid var(--glacial);
+    }
+
+    /* --- COMPACT STICKY UTILITY BAR --- */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--slate-ink);
+      letter-spacing: -0.02em;
+    }
+    .brand-logo span { color: var(--glacial); }
+
+    .level-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--glacial-soft);
+      color: var(--glacial-dark);
+      border: 1px solid var(--glacial-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-tint);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+    }
+
+    .v-tab {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--slate-sub);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .v-tab.active { background: var(--slate-ink); color: #ffffff; }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 4px 9px;
+    }
+    .timer-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-sub);
+    }
+    .timer-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--glacial-dark);
+      background: var(--glacial-soft);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .timer-clock.low { background: var(--rose); color: #ffffff; }
+    .t-ctrl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-snow);
+      color: var(--slate-ink);
+      cursor: pointer;
+    }
+    .t-ctrl:hover { border-color: var(--glacial); color: var(--glacial-dark); }
+
+    .progress-rail { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--glacial), var(--amber)); transition: width 0.12s linear; }
+
+    /* --- SHELL & STAGE NAV --- */
+    .workbook-shell { max-width: 1040px; margin: 18px auto 0; padding: 0 18px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .stage-jump-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 6px 0 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .s-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--slate-sub);
+      background: var(--surface-white);
+      border: 1px solid var(--hairline-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.13s ease;
+    }
+    .s-link:hover { border-color: var(--glacial); color: var(--glacial-dark); background: var(--glacial-soft); }
+
+    /* --- STAGE SECTIONS (CLEAN ARCHITECTURAL SEPARATION) --- */
+    .lesson-stage {
+      padding: 26px 0 38px;
+      border-bottom: 2px solid var(--hairline);
+    }
+    .lesson-stage:last-child { border-bottom: none; }
+
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .stage-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--glacial-dark);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .stage-head h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(23px, 3.2vw, 30px);
+      font-weight: 700;
+      color: var(--slate-ink);
+      line-height: 1.18;
+    }
+    .stage-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .stage-lead { font-size: 15px; color: var(--slate-sub); margin-bottom: 18px; }
+
+    /* --- VARIED PRESENTATION SURFACES --- */
+    .seasons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .season-card {
+      background: var(--surface-white);
+      border: 1.5px solid var(--hairline);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .season-card:hover { transform: translateY(-2px); border-color: var(--glacial); }
+    .season-card.chosen {
+      border-color: var(--glacial);
+      background: var(--glacial-soft);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
+    }
+    .season-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-top: 8px; }
+    .season-months { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--slate-sub); margin: 3px 0 6px; }
+    .season-cues { font-size: 13px; color: var(--slate-sub); }
+
+    .speak-frame-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .speak-frame-box h3 { font-family: 'Fraunces', serif; font-size: 18px; margin-bottom: 8px; color: var(--slate-ink); }
+
+    /* Clothes 8-Card Grid */
+    .clothes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+    .cloth-card {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--glacial);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cloth-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cloth-word { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--slate-ink); }
+    .cloth-ipa { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--glacial-dark); }
+    .cloth-ex { font-size: 13.5px; color: var(--slate-sub); }
+
+    /* Weather Band & Thermometer */
+    .weather-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .wx-tile {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .wx-title { font-weight: 700; font-size: 15px; color: var(--slate-ink); }
+    .wx-sub { font-size: 12.8px; color: var(--slate-sub); }
+
+    /* City Weather Report Cards (Stage 3A) */
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .city-card {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline-strong);
+      border-left: 4px solid var(--glacial);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .city-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .city-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; }
+    .temp-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--glacial-soft);
+      color: var(--glacial-dark);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    /* Two-Column Adjective Split (Stage 4) */
+    .adj-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .adj-col {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .adj-col.amber { border-top: 4px solid var(--amber); }
+    .adj-col.glacial { border-top: 4px solid var(--glacial); }
+    .adj-col h3 { font-family: 'Fraunces', serif; font-size: 19px; margin-bottom: 10px; }
+    .adj-pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .adj-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-tint);
+      color: var(--slate-ink);
+    }
+
+    /* Character Profile Cards (Stage 5) */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .char-card {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+    .char-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--glacial-soft);
+      border: 1px solid var(--glacial-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .char-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--slate-ink); }
+    .char-detail { font-size: 13.8px; color: var(--slate-sub); margin-top: 4px; }
+
+    /* Dialogue Console (Stage 6) */
+    .dialogue-box {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .audio-toolbar {
+      background: var(--slate-ink);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audio-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .audio-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .audio-status { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--amber-border); }
+    .audio-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .audio-seek-bar {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .audio-seek-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--glacial-border), var(--amber));
+      transition: width 0.08s linear;
+    }
+    .audio-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .local-mp3-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .local-mp3-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .dialogue-lines { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .d-turn { display: flex; gap: 12px; align-items: flex-start; }
+    .d-speaker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      min-width: 68px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .d-speaker.emma { background: var(--glacial-soft); color: var(--glacial-dark); }
+    .d-speaker.lucas { background: var(--amber-soft); color: var(--amber-dark); }
+    .hl-phrase {
+      background: var(--amber-soft);
+      border-bottom: 2px solid var(--amber);
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* Reading Cards (Stage 7) */
+    .readers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+    .reader-card {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .reader-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--glacial-dark);
+      background: var(--glacial-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .reader-card h3 { font-family: 'Fraunces', serif; font-size: 20px; margin-bottom: 8px; }
+    .reader-card p { font-size: 14px; color: var(--slate-sub); line-height: 1.68; }
+
+    /* Picture Round 4 Scenes (Stage 8) */
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .scene-card {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .scene-photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-tint);
+    }
+    .scene-caption {
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-tint);
+      color: var(--slate-ink);
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Question Builder Table & Unscrambler (Stage 9) */
+    .q-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    .q-table th {
+      text-align: left;
+      background: var(--slate-ink);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+    }
+    .q-table td { padding: 10px 14px; border-bottom: 1px solid var(--hairline); }
+
+    .unscramble-item {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+    .slot-bar {
+      min-height: 38px;
+      background: var(--bg-snow);
+      border: 1.5px dashed var(--hairline-strong);
+      border-radius: 7px;
+      padding: 5px 9px;
+      margin: 7px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tile-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+    .w-tile {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-white);
+      color: var(--slate-ink);
+      cursor: pointer;
+    }
+    .w-tile:hover { border-color: var(--glacial); }
+    .w-tile.placed { background: var(--glacial); color: #ffffff; border-color: var(--glacial); }
+
+    /* --- VARIED INTERACTIVE EXERCISE LISTS --- */
+    .task-section { margin-bottom: 22px; }
+    .task-title {
+      font-family: 'Fraunces', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--slate-ink);
+      margin-bottom: 10px;
+    }
+
+    /* Clean Horizontal Rule List */
+    .rule-list {
+      background: var(--surface-white);
+      border-top: 1.5px solid var(--slate-ink);
+      border-bottom: 1.5px solid var(--slate-ink);
+    }
+    .rule-row {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14.5px;
+    }
+    .rule-row:last-child { border-bottom: none; }
+
+    /* Word Bank Chips */
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--surface-tint);
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .word-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-white);
+      color: var(--slate-ink);
+      border: 1px solid var(--hairline-strong);
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .word-chip:hover { background: var(--glacial); color: #ffffff; border-color: var(--glacial); }
+
+    /* Pill Choice Buttons */
+    .pill-group { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .opt-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-snow);
+      color: var(--slate-ink);
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .opt-pill:hover { border-color: var(--glacial); }
+    .opt-pill.picked { background: var(--slate-ink); color: #ffffff; border-color: var(--slate-ink); }
+    .opt-pill.ok { background: var(--emerald) !important; color: #ffffff !important; border-color: var(--emerald) !important; }
+    .opt-pill.bad { background: var(--rose) !important; color: #ffffff !important; border-color: var(--rose) !important; }
+
+    .fb-note {
+      display: none;
+      width: 100%;
+      margin-top: 6px;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+    .fb-note.open { display: block; }
+
+    /* Inputs, Selects & Buttons */
+    select.wb-sel, input.wb-in, textarea.wb-area {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--slate-ink);
+      outline: none;
+    }
+    select.wb-sel:focus, input.wb-in:focus, textarea.wb-area:focus {
+      border-color: var(--glacial);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    input.wb-in { width: 170px; max-width: 100%; }
+    textarea.wb-area { width: 100%; resize: vertical; }
+
+    .mark-ok { border-color: var(--emerald) !important; background: var(--emerald-soft) !important; color: #065F46 !important; font-weight: 700 !important; }
+    .mark-bad { border-color: var(--rose) !important; background: var(--rose-soft) !important; color: #9F1239 !important; }
+
+    .btn-primary, .btn-amber, .btn-outline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--glacial); color: #ffffff; border: none; }
+    .btn-primary:hover { background: var(--glacial-dark); }
+    .btn-amber { background: var(--amber); color: #ffffff; border: none; }
+    .btn-amber:hover { background: var(--amber-dark); }
+    .btn-outline { background: #ffffff; color: var(--slate-ink); border: 1px solid var(--hairline-strong); margin-top: 0; padding: 6px 12px; }
+    .btn-outline:hover { border-color: var(--glacial); color: var(--glacial-dark); }
+
+    .score-badge {
+      display: inline-block;
+      margin-left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .seasons-grid, .readers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .adj-split, .char-grid, .scenes-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .seasons-grid, .readers-grid { grid-template-columns: 1fr; }
+      .utility-bar { padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COMPACT STICKY UTILITY BAR -->
+  <header class="utility-bar">
+    <div class="brand-group">
+      <div class="brand-logo">ziz<span>.</span>english</div>
+      <span class="level-pill">CEFR A1 • 60-Min Lesson</span>
+    </div>
+
+    <div class="view-tabs" role="tablist">
+      <button type="button" class="v-tab active" data-pane="lesson" onclick="switchPane('lesson')">❄️ 9-Stage Lesson</button>
+      <button type="button" class="v-tab" data-pane="homework" onclick="switchPane('homework')">📝 Homework (25m)</button>
+    </div>
+
+    <div class="timer-widget">
+      <span class="timer-label">Pacing</span>
+      <span class="timer-clock" id="lessonClock">60:00</span>
+      <button type="button" class="t-ctrl" onclick="startClock()">Start</button>
+      <button type="button" class="t-ctrl" onclick="pauseClock()">Pause</button>
+      <button type="button" class="t-ctrl" onclick="resetClock()">Reset</button>
+    </div>
+
+    <div class="progress-rail"><div class="progress-fill" id="scrollFill"></div></div>
+  </header>
+
+  <div class="workbook-shell">
+
+    <!-- =================================================================== -->
+    <!-- PANE 1: 9-STAGE INTERACTIVE A1 LESSON                               -->
+    <!-- =================================================================== -->
+    <div id="pane-lesson" class="pane active">
+
+      <!-- Quick Stage Jump Bar -->
+      <nav class="stage-jump-strip" aria-label="Lesson stages">
+        <a href="#s1" class="s-link">1. Seasons</a>
+        <a href="#s2" class="s-link">2. Clothes</a>
+        <a href="#s3" class="s-link">3. Weather</a>
+        <a href="#s4" class="s-link">4. Adjectives</a>
+        <a href="#s5" class="s-link">5. How Do They Feel?</a>
+        <a href="#s6" class="s-link">6. Dialogue</a>
+        <a href="#s7" class="s-link">7. Let's Read</a>
+        <a href="#s8" class="s-link">8. Picture Round</a>
+        <a href="#s9" class="s-link">9. Create Questions</a>
+      </nav>
+
+      <!-- ================================================================= -->
+      <!-- 1. WARM UP: SEASONS                                               -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s1">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 01 • Warm Up</span>
+            <h2>1. Warm Up: Seasons</h2>
+          </div>
+          <span class="stage-time">5 min • Speaking</span>
+        </div>
+        <p class="stage-lead">Look at the four seasons of the year. Click your favourite season, then answer the speaking questions below.</p>
+
+        <div class="seasons-grid" id="seasonsGrid">
+          <!-- Spring -->
+          <div class="season-card" onclick="pickSeason(this, 'Spring', '🌸 Spring is fresh and green! Flowers grow and days get warmer.')">
+            <svg viewBox="0 0 80 70" width="76" height="66" aria-hidden="true">
+              <circle cx="40" cy="35" r="26" fill="#ECFDF5"/>
+              <path d="M40 54V28" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="24" r="7" fill="#F59E0B"/>
+              <circle cx="33" cy="20" r="5" fill="#FBBF24"/><circle cx="47" cy="20" r="5" fill="#FBBF24"/>
+              <circle cx="33" cy="28" r="5" fill="#FBBF24"/><circle cx="47" cy="28" r="5" fill="#FBBF24"/>
+            </svg>
+            <div class="season-name">Spring</div>
+            <div class="season-months">March • April • May</div>
+            <div class="season-cues">Warm, rainy, green trees</div>
+          </div>
+
+          <!-- Summer -->
+          <div class="season-card" onclick="pickSeason(this, 'Summer', '☀️ Summer is hot and sunny! Great for holidays and swimming.')">
+            <svg viewBox="0 0 80 70" width="76" height="66" aria-hidden="true">
+              <circle cx="40" cy="35" r="26" fill="#FEF3C7"/>
+              <circle cx="40" cy="35" r="13" fill="#F59E0B"/>
+              <g stroke="#D97706" stroke-width="2.5" stroke-linecap="round">
+                <line x1="40" y1="13" x2="40" y2="18"/><line x1="40" y1="52" x2="40" y2="57"/>
+                <line x1="18" y1="35" x2="23" y2="35"/><line x1="57" y1="35" x2="62" y2="35"/>
+                <line x1="25" y1="20" x2="28" y2="23"/><line x1="52" y1="47" x2="55" y2="50"/>
+                <line x1="55" y1="20" x2="52" y2="23"/><line x1="28" y1="47" x2="25" y2="50"/>
+              </g>
+            </svg>
+            <div class="season-name">Summer</div>
+            <div class="season-months">June • July • August</div>
+            <div class="season-cues">Hot, sunny, long days</div>
+          </div>
+
+          <!-- Autumn -->
+          <div class="season-card" onclick="pickSeason(this, 'Autumn', '🍂 Autumn is cool and colourful! Leaves turn orange and gold.')">
+            <svg viewBox="0 0 80 70" width="76" height="66" aria-hidden="true">
+              <circle cx="40" cy="35" r="26" fill="#FFEDD5"/>
+              <path d="M40 16C52 24 54 38 40 48C26 38 28 24 40 16Z" fill="#EA580C"/>
+              <line x1="40" y1="22" x2="40" y2="54" stroke="#7C2D12" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="season-name">Autumn</div>
+            <div class="season-months">September • October • November</div>
+            <div class="season-cues">Cool, windy, orange leaves</div>
+          </div>
+
+          <!-- Winter -->
+          <div class="season-card" onclick="pickSeason(this, 'Winter', '❄️ Winter is cold and snowy! Time for warm coats and hot drinks.')">
+            <svg viewBox="0 0 80 70" width="76" height="66" aria-hidden="true">
+              <circle cx="40" cy="35" r="26" fill="#E0F2FE"/>
+              <g stroke="#0284C7" stroke-width="2.5" stroke-linecap="round">
+                <line x1="40" y1="15" x2="40" y2="55"/>
+                <line x1="23" y1="25" x2="57" y2="45"/>
+                <line x1="57" y1="25" x2="23" y2="45"/>
+              </g>
+              <circle cx="40" cy="35" r="4" fill="#0369A1"/>
+            </svg>
+            <div class="season-name">Winter</div>
+            <div class="season-months">December • January • February</div>
+            <div class="season-cues">Cold, snowy, short days</div>
+          </div>
+        </div>
+
+        <div id="seasonFeedback" class="fb-note" style="margin-bottom: 14px;"></div>
+
+        <div class="speak-frame-box">
+          <h3>🗣️ Let's Talk! (Speaking Warm-Up)</h3>
+          <p style="font-size: 14px; margin-bottom: 6px;">1. <b>Which season do you like best? Why?</b> → <i>“My favourite season is _____ because _____.”</i></p>
+          <p style="font-size: 14px; margin-bottom: 6px;">2. <b>What is winter like in your country?</b> → <i>“In my country, winter is _____ and _____.”</i></p>
+          <p style="font-size: 14px;">3. <b>Do you like winter?</b> → <i>“Yes, I do! / No, I don't, because _____.”</i></p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 2. WINTER: CLOTHES                                                -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s2">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 02 • Vocabulary</span>
+            <h2>2. Winter: Clothes</h2>
+          </div>
+          <span class="stage-time">8 min • Vocabulary &amp; Practice</span>
+        </div>
+        <p class="stage-lead">When it is cold outside, we wear warm clothes. Read the 8 words, then complete Tasks 2A and 2B.</p>
+
+        <div class="clothes-grid">
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">1. a coat</span><span class="cloth-ipa">/kəʊt/</span></div>
+            <div class="cloth-ex">I wear a heavy <b>coat</b> in January.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">2. a scarf</span><span class="cloth-ipa">/skɑːf/</span></div>
+            <div class="cloth-ex">Put a warm <b>scarf</b> around your neck.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">3. gloves</span><span class="cloth-ipa">/ɡlʌvz/</span></div>
+            <div class="cloth-ex">My hands are warm in my <b>gloves</b>.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">4. boots</span><span class="cloth-ipa">/buːts/</span></div>
+            <div class="cloth-ex">Wear winter <b>boots</b> in the snow.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">5. a beanie / hat</span><span class="cloth-ipa">/ˈbiːni/</span></div>
+            <div class="cloth-ex">She wears a red <b>beanie</b> on her head.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">6. a sweater</span><span class="cloth-ipa">/ˈswetə/</span></div>
+            <div class="cloth-ex">This wool <b>sweater</b> is soft and warm.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">7. thick socks</span><span class="cloth-ipa">/θɪk sɒks/</span></div>
+            <div class="cloth-ex">I always wear <b>thick socks</b> at home.</div>
+          </div>
+          <div class="cloth-card">
+            <div class="cloth-head"><span class="cloth-word">8. mittens</span><span class="cloth-ipa">/ˈmɪtnz/</span></div>
+            <div class="cloth-ex">Children love warm <b>mittens</b> for snowballs.</div>
+          </div>
+        </div>
+
+        <!-- Task 2A: Shuffled Dropdown Matching -->
+        <div class="task-section" id="task2A">
+          <div class="task-title">Task 2A · Match the Winter Clothes (Shuffled Choices)</div>
+          <div id="clothesMatchList" class="rule-list"></div>
+          <button type="button" class="btn-primary" onclick="gradeSelects('task2A', 'score2A')">Check Task 2A</button>
+          <span class="score-badge" id="score2A"></span>
+        </div>
+
+        <!-- Task 2B: Word Chip Gap-Fill -->
+        <div class="task-section" id="task2B" style="margin-bottom: 0;">
+          <div class="task-title">Task 2B · Pack for a Cold Day (Click a word chip to fill the box)</div>
+          <div class="chip-bank" id="clothesBank">
+            <button type="button" class="word-chip" onclick="fillChip('clothesBank', 'boots')">boots</button>
+            <button type="button" class="word-chip" onclick="fillChip('clothesBank', 'scarf')">scarf</button>
+            <button type="button" class="word-chip" onclick="fillChip('clothesBank', 'beanie')">beanie</button>
+            <button type="button" class="word-chip" onclick="fillChip('clothesBank', 'gloves')">gloves</button>
+            <button type="button" class="word-chip" onclick="fillChip('clothesBank', 'sweater')">sweater</button>
+            <button type="button" class="word-chip" onclick="fillChip('clothesBank', 'thick socks')">thick socks</button>
+          </div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. There is deep snow outside, so I put on my winter <input type="text" class="wb-in" data-answer="boots" placeholder="..." /> .</span></div>
+            <div class="rule-row"><span>2. It is windy! Wrap this warm <input type="text" class="wb-in" data-answer="scarf" placeholder="..." /> around your neck.</span></div>
+            <div class="rule-row"><span>3. My ears are cold—I need my wool <input type="text" class="wb-in" data-answer="beanie" placeholder="..." /> .</span></div>
+            <div class="rule-row"><span>4. When I ride my bike in winter, I wear leather <input type="text" class="wb-in" data-answer="gloves" placeholder="..." /> on my hands.</span></div>
+            <div class="rule-row"><span>5. Inside the house, I wear a cozy <input type="text" class="wb-in" data-answer="sweater" placeholder="..." /> over my T-shirt.</span></div>
+            <div class="rule-row"><span>6. My feet are freezing! Where are my <input type="text" class="wb-in" data-answer="thick socks" placeholder="..." /> ?</span></div>
+          </div>
+          <button type="button" class="btn-amber" onclick="gradeInputs('task2B', 'score2B')">Check Task 2B</button>
+          <span class="score-badge" id="score2B"></span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 3. WINTER: WEATHER                                                -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s3">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 03 • Vocabulary</span>
+            <h2>3. Winter: Weather</h2>
+          </div>
+          <span class="stage-time">7 min • Weather Words</span>
+        </div>
+        <p class="stage-lead">We use <b>It is + adjective</b> to talk about the weather (e.g., <i>It is snowy. It is freezing.</i>).</p>
+
+        <div class="weather-strip-grid">
+          <div class="wx-tile"><span style="font-size:24px;">❄️</span><div><div class="wx-title">snowy / snowing</div><div class="wx-sub">White snow is falling.</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">🥶</span><div><div class="wx-title">freezing</div><div class="wx-sub">Very cold (0°C or -10°C).</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">💨</span><div><div class="wx-title">windy</div><div class="wx-sub">Strong cold wind is blowing.</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">🧊</span><div><div class="wx-title">icy</div><div class="wx-sub">There is ice on the street.</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">🌫️</span><div><div class="wx-title">foggy</div><div class="wx-sub">Thick grey mist in the air.</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">☁️</span><div><div class="wx-title">cloudy</div><div class="wx-sub">Many grey clouds, no sun.</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">🧥</span><div><div class="wx-title">chilly</div><div class="wx-sub">A little cold (3°C to 6°C).</div></div></div>
+          <div class="wx-tile"><span style="font-size:24px;">☀️</span><div><div class="wx-title">sunny and cold</div><div class="wx-sub">Bright blue sky, cold air.</div></div></div>
+        </div>
+
+        <!-- Task 3A: City Weather Cards -->
+        <div class="task-section" id="task3A">
+          <div class="task-title">Task 3A · World Winter Weather Check (5 Cities)</div>
+          <div class="city-grid">
+            <div class="city-card" data-answer="freezing and snowy">
+              <div class="city-top"><span class="city-name">🇺🇦 Kyiv</span><span class="temp-badge">-10°C ❄️</span></div>
+              <p style="font-size:13.5px; color:var(--slate-sub);">Heavy snow and very low temperature.</p>
+              <div class="pill-group">
+                <button type="button" class="opt-pill" onclick="pickPill(this)">freezing and snowy</button>
+                <button type="button" class="opt-pill" onclick="pickPill(this)">hot and sunny</button>
+              </div>
+            </div>
+
+            <div class="city-card" data-answer="chilly and foggy">
+              <div class="city-top"><span class="city-name">🇫🇷 Paris</span><span class="temp-badge">+3°C 🌫️</span></div>
+              <p style="font-size:13.5px; color:var(--slate-sub);">Cool air and thick grey mist near the river.</p>
+              <div class="pill-group">
+                <button type="button" class="opt-pill" onclick="pickPill(this)">icy and windy</button>
+                <button type="button" class="opt-pill" onclick="pickPill(this)">chilly and foggy</button>
+              </div>
+            </div>
+
+            <div class="city-card" data-answer="sunny and cold">
+              <div class="city-top"><span class="city-name">🇳🇴 Oslo</span><span class="temp-badge">-5°C ☀️</span></div>
+              <p style="font-size:13.5px; color:var(--slate-sub);">Clear blue sky, bright sun, but -5°C outside.</p>
+              <div class="pill-group">
+                <button type="button" class="opt-pill" onclick="pickPill(this)">sunny and cold</button>
+                <button type="button" class="opt-pill" onclick="pickPill(this)">cloudy and wet</button>
+              </div>
+            </div>
+
+            <div class="city-card" data-answer="cloudy and windy">
+              <div class="city-top"><span class="city-name">🇬🇧 London</span><span class="temp-badge">+4°C 💨</span></div>
+              <p style="font-size:13.5px; color:var(--slate-sub);">Grey sky all day with strong wind.</p>
+              <div class="pill-group">
+                <button type="button" class="opt-pill" onclick="pickPill(this)">cloudy and windy</button>
+                <button type="button" class="opt-pill" onclick="pickPill(this)">freezing and snowy</button>
+              </div>
+            </div>
+
+            <div class="city-card" data-answer="icy">
+              <div class="city-top"><span class="city-name">🇺🇦 Lviv</span><span class="temp-badge">-2°C 🧊</span></div>
+              <p style="font-size:13.5px; color:var(--slate-sub);">Walk carefully! There is ice on the pavement.</p>
+              <div class="pill-group">
+                <button type="button" class="opt-pill" onclick="pickPill(this)">icy</button>
+                <button type="button" class="opt-pill" onclick="pickPill(this)">warm</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradeCards('task3A', '.city-card', 'score3A')">Check Task 3A</button>
+          <span class="score-badge" id="score3A"></span>
+        </div>
+
+        <!-- Task 3B: Complete the Weather Sentences -->
+        <div class="task-section" id="task3B" style="margin-bottom: 0;">
+          <div class="task-title">Task 3B · Choose the Best Weather Word (5 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. Drive slowly! The road is very _____ this morning.</span><select class="wb-sel" data-answer="icy"><option value="">Choose...</option><option value="icy">icy</option><option value="sunny">sunny</option><option value="warm">warm</option></select></div>
+            <div class="rule-row"><span>2. It is -12°C outside! The water in the lake is _____.</span><select class="wb-sel" data-answer="freezing"><option value="">Choose...</option><option value="chilly">chilly</option><option value="freezing">freezing</option><option value="cloudy">cloudy</option></select></div>
+            <div class="rule-row"><span>3. I cannot see the mountains because it is very _____.</span><select class="wb-sel" data-answer="foggy"><option value="">Choose...</option><option value="foggy">foggy</option><option value="sunny">sunny</option><option value="icy">icy</option></select></div>
+            <div class="rule-row"><span>4. Look out the window—it is _____! Let's make a snowman.</span><select class="wb-sel" data-answer="snowing"><option value="">Choose...</option><option value="windy">windy</option><option value="snowing">snowing</option><option value="cloudy">cloudy</option></select></div>
+            <div class="rule-row"><span>5. Hold onto your hat! It is really _____ today.</span><select class="wb-sel" data-answer="windy"><option value="">Choose...</option><option value="windy">windy</option><option value="sunny">sunny</option><option value="warm">warm</option></select></div>
+          </div>
+          <button type="button" class="btn-amber" onclick="gradeSelects('task3B', 'score3B')">Check Task 3B</button>
+          <span class="score-badge" id="score3B"></span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 4. WINTER: ADJECTIVES                                             -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s4">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 04 • Adjectives</span>
+            <h2>4. Winter: Adjectives</h2>
+          </div>
+          <span class="stage-time">7 min • Describing Things &amp; Feelings</span>
+        </div>
+        <p class="stage-lead">Some adjectives describe <b>winter weather and places</b>. Other adjectives describe <b>how people feel</b>.</p>
+
+        <div class="adj-split">
+          <div class="adj-col glacial">
+            <h3>🏔️ Adjectives for Winter &amp; Places</h3>
+            <div class="adj-pill-list">
+              <span class="adj-tag">cozy</span>
+              <span class="adj-tag">freezing</span>
+              <span class="adj-tag">dark</span>
+              <span class="adj-tag">bright</span>
+              <span class="adj-tag">peaceful</span>
+              <span class="adj-tag">slippery</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--slate-sub);">• My bedroom is warm and <b>cozy</b>.<br>• At 5:00 PM, the street is <b>dark</b>.<br>• The snowy park is quiet and <b>peaceful</b>.</p>
+          </div>
+
+          <div class="adj-col amber">
+            <h3>😊 Adjectives for People's Feelings</h3>
+            <div class="adj-pill-list">
+              <span class="adj-tag">tired</span>
+              <span class="adj-tag">sleepy</span>
+              <span class="adj-tag">relaxed</span>
+              <span class="adj-tag">excited</span>
+              <span class="adj-tag">energetic</span>
+              <span class="adj-tag">cheerful</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--slate-sub);">• I feel <b>sleepy</b> on dark mornings.<br>• Children feel <b>excited</b> when it snows!<br>• She feels <b>relaxed</b> with a cup of tea.</p>
+          </div>
+        </div>
+
+        <!-- Task 4A: Classify Adjectives -->
+        <div class="task-section" id="task4A">
+          <div class="task-title">Task 4A · Sort the Adjectives: Place/Weather or Person's Feeling? (8 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. <b>cozy</b> (<i>a cozy living room</i>)</span><div class="pill-group" data-answer="Place / Weather"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>2. <b>sleepy</b> (<i>I feel sleepy</i>)</span><div class="pill-group" data-answer="Person's Feeling"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>3. <b>slippery</b> (<i>a slippery icy road</i>)</span><div class="pill-group" data-answer="Place / Weather"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>4. <b>excited</b> (<i>excited about snow</i>)</span><div class="pill-group" data-answer="Person's Feeling"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>5. <b>peaceful</b> (<i>a peaceful snowy forest</i>)</span><div class="pill-group" data-answer="Place / Weather"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>6. <b>energetic</b> (<i>energetic after skiing</i>)</span><div class="pill-group" data-answer="Person's Feeling"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>7. <b>bright</b> (<i>a bright sunny winter day</i>)</span><div class="pill-group" data-answer="Place / Weather"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+            <div class="rule-row"><span>8. <b>cheerful</b> (<i>a cheerful smile</i>)</span><div class="pill-group" data-answer="Person's Feeling"><button type="button" class="opt-pill" onclick="pickPill(this)">Place / Weather</button><button type="button" class="opt-pill" onclick="pickPill(this)">Person's Feeling</button></div></div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradePillGroups('task4A', 'score4A')">Check Task 4A</button>
+          <span class="score-badge" id="score4A"></span>
+        </div>
+
+        <!-- Task 4B: Choose the Right Adjective -->
+        <div class="task-section" id="task4B" style="margin-bottom: 0;">
+          <div class="task-title">Task 4B · Complete Each Sentence with the Right Adjective (6 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. With a warm blanket and fairy lights, my sofa is very _____.</span><select class="wb-sel" data-answer="cozy"><option value="">Choose...</option><option value="cozy">cozy</option><option value="slippery">slippery</option><option value="sleepy">sleepy</option></select></div>
+            <div class="rule-row"><span>2. It is 4:30 PM in December and it is already _____ outside.</span><select class="wb-sel" data-answer="dark"><option value="">Choose...</option><option value="bright">bright</option><option value="dark">dark</option><option value="cheerful">cheerful</option></select></div>
+            <div class="rule-row"><span>3. After two hours of ice skating, I feel happy and _____.</span><select class="wb-sel" data-answer="energetic"><option value="">Choose...</option><option value="energetic">energetic</option><option value="slippery">slippery</option><option value="freezing">freezing</option></select></div>
+            <div class="rule-row"><span>4. Be careful on the stairs—they are wet and _____.</span><select class="wb-sel" data-answer="slippery"><option value="">Choose...</option><option value="relaxed">relaxed</option><option value="slippery">slippery</option><option value="cozy">cozy</option></select></div>
+            <div class="rule-row"><span>5. I don't want to go out tonight. I feel _____ and want to sleep early.</span><select class="wb-sel" data-answer="tired"><option value="">Choose...</option><option value="tired">tired</option><option value="bright">bright</option><option value="peaceful">peaceful</option></select></div>
+            <div class="rule-row"><span>6. The snow is white and the sun is shining—it is a _____ morning!</span><select class="wb-sel" data-answer="bright"><option value="">Choose...</option><option value="dark">dark</option><option value="bright">bright</option><option value="sleepy">sleepy</option></select></div>
+          </div>
+          <button type="button" class="btn-amber" onclick="gradeSelects('task4B', 'score4B')">Check Task 4B</button>
+          <span class="score-badge" id="score4B"></span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 5. WEATHER: HOW DO THEY FEEL?                                     -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s5">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 05 • Comprehension &amp; Personalisation</span>
+            <h2>5. Weather: How Do They Feel?</h2>
+          </div>
+          <span class="stage-time">7 min • Connecting Weather &amp; Emotions</span>
+        </div>
+        <p class="stage-lead">Read how four people feel in different winter weather, then complete Tasks 5A and 5B.</p>
+
+        <div class="char-grid">
+          <div class="char-card">
+            <div class="char-avatar"><span style="font-size:28px;">🏂</span></div>
+            <div>
+              <div class="char-name">Mia (16) • Snowy &amp; Bright</div>
+              <div class="char-detail">“When it is <b>snowy and bright</b>, I put on my thick coat, beanie, and boots. I feel <b>excited</b> because I love snowboarding with my friends!”</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="char-avatar" style="background:var(--amber-soft); border-color:var(--amber-border);"><span style="font-size:28px;">😴</span></div>
+            <div>
+              <div class="char-name">Leo (24) • Cloudy &amp; Dark</div>
+              <div class="char-detail">“On <b>cloudy and dark</b> afternoons, I stay inside in my soft sweater and thick socks. I feel a bit <b>sleepy</b>, so I drink hot coffee.”</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="char-avatar" style="background:var(--emerald-soft); border-color:var(--emerald-border);"><span style="font-size:28px;">☕</span></div>
+            <div>
+              <div class="char-name">Sofia (19) • Freezing &amp; Windy</div>
+              <div class="char-detail">“When it is <b>freezing and windy</b> outside, I wrap a long scarf around my neck. At home, I light a candle and feel calm and <b>relaxed</b>.”</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="char-avatar"><span style="font-size:28px;">⛸️</span></div>
+            <div>
+              <div class="char-name">Noah (14) • Sunny &amp; Cold</div>
+              <div class="char-detail">“My favourite weather is <b>sunny and cold</b>! I wear my gloves and go to the ice rink. The fresh air makes me feel <b>cheerful</b> and strong.”</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 5A: Who Is It? -->
+        <div class="task-section" id="task5A">
+          <div class="task-title">Task 5A · Who Feels Like This? (5 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. Who feels <b>sleepy</b> on cloudy and dark afternoons?</span><select class="wb-sel" data-answer="Leo"><option value="">Choose...</option><option value="Mia">Mia</option><option value="Leo">Leo</option><option value="Sofia">Sofia</option><option value="Noah">Noah</option></select></div>
+            <div class="rule-row"><span>2. Who feels <b>excited</b> when it is snowy and bright?</span><select class="wb-sel" data-answer="Mia"><option value="">Choose...</option><option value="Noah">Noah</option><option value="Sofia">Sofia</option><option value="Mia">Mia</option><option value="Leo">Leo</option></select></div>
+            <div class="rule-row"><span>3. Who feels <b>cheerful</b> on sunny and cold days at the ice rink?</span><select class="wb-sel" data-answer="Noah"><option value="">Choose...</option><option value="Leo">Leo</option><option value="Noah">Noah</option><option value="Mia">Mia</option><option value="Sofia">Sofia</option></select></div>
+            <div class="rule-row"><span>4. Who feels <b>relaxed</b> at home when it is freezing and windy?</span><select class="wb-sel" data-answer="Sofia"><option value="">Choose...</option><option value="Sofia">Sofia</option><option value="Mia">Mia</option><option value="Noah">Noah</option><option value="Leo">Leo</option></select></div>
+            <div class="rule-row"><span>5. Who wears thick socks and drinks hot coffee inside?</span><select class="wb-sel" data-answer="Leo"><option value="">Choose...</option><option value="Sofia">Sofia</option><option value="Leo">Leo</option><option value="Noah">Noah</option><option value="Mia">Mia</option></select></div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradeSelects('task5A', 'score5A')">Check Task 5A</button>
+          <span class="score-badge" id="score5A"></span>
+        </div>
+
+        <!-- Task 5B: Interactive Personal Mood Builder -->
+        <div class="speak-frame-box">
+          <h3>🗣️ Task 5B · How About You? (Build Your Winter Sentence)</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin:10px 0;">
+            <select id="myWx" class="wb-sel" onchange="buildMyMood()">
+              <option value="snowy and bright">Weather: snowy and bright</option>
+              <option value="freezing and windy">Weather: freezing and windy</option>
+              <option value="cloudy and dark">Weather: cloudy and dark</option>
+              <option value="sunny and cold">Weather: sunny and cold</option>
+            </select>
+            <select id="myCloth" class="wb-sel" onchange="buildMyMood()">
+              <option value="a warm coat and a scarf">Clothes: a warm coat and a scarf</option>
+              <option value="a soft sweater and thick socks">Clothes: a soft sweater and thick socks</option>
+              <option value="a beanie, gloves, and boots">Clothes: a beanie, gloves, and boots</option>
+            </select>
+            <select id="myFeel" class="wb-sel" onchange="buildMyMood()">
+              <option value="cheerful and energetic">Feeling: cheerful and energetic</option>
+              <option value="cozy and relaxed">Feeling: cozy and relaxed</option>
+              <option value="a little sleepy">Feeling: a little sleepy</option>
+            </select>
+          </div>
+          <p id="myMoodOutput" style="font-size:15px; background:#ffffff; padding:10px 14px; border-radius:8px; border:1px solid var(--amber-border);">
+            “When it is <b>snowy and bright</b>, I wear <b>a warm coat and a scarf</b>, and I feel <b>cheerful and energetic</b>!”
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 6. WINTER: DIALOGUE                                               -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s6">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 06 • Listening &amp; Dialogue</span>
+            <h2>6. Winter: Dialogue</h2>
+          </div>
+          <span class="stage-time">7 min • Everyday Conversation</span>
+        </div>
+        <p class="stage-lead">Listen to or read the conversation between <b>Emma</b> and <b>Lucas</b> after class, then complete Task 6A and read Task 6B aloud.</p>
+
+        <div class="dialogue-box">
+          <div class="audio-toolbar">
+            <audio id="winterAudioFile" src="../audio/a1_winter_dialogue.mp3" preload="metadata"></audio>
+            <div class="audio-top-row">
+              <div class="audio-btns">
+                <button type="button" class="btn-primary" style="margin-top:0;" onclick="playWinterDialogue(1.0)">▶ Play (1.0x)</button>
+                <button type="button" class="btn-outline" onclick="playWinterDialogue(0.85)">🐢 Slow (0.85x)</button>
+                <button type="button" class="btn-outline" onclick="pauseWinterDialogue()">Ⅱ Pause</button>
+                <button type="button" class="btn-outline" onclick="stopWinterDialogue()">■ Stop</button>
+              </div>
+              <label class="local-mp3-btn" title="Load an MP3 file from your device">
+                📂 Load local MP3
+                <input type="file" accept="audio/mp3,audio/*" style="display:none;" onchange="loadLocalDialogueMp3(event)" />
+              </label>
+            </div>
+
+            <div class="audio-seek-row">
+              <div class="audio-seek-bar" id="winterSeekBar" onclick="seekWinterDialogue(event)" title="Click to jump to a time">
+                <div class="audio-seek-fill" id="winterSeekFill"></div>
+              </div>
+              <span class="audio-time" id="winterTimeText">00:00 / 00:00</span>
+            </div>
+
+            <span class="audio-status" id="dialogueStatus">SOURCE // ../audio/a1_winter_dialogue.mp3</span>
+          </div>
+
+          <div class="dialogue-lines">
+            <div class="d-turn"><span class="d-speaker emma">Emma</span><span>Brr! Look out the window, Lucas. It's <span class="hl-phrase">freezing outside</span> and very windy!</span></div>
+            <div class="d-turn"><span class="d-speaker lucas">Lucas</span><span>I know! Good thing I have my heavy coat, my beanie, and my <span class="hl-phrase">thick wool scarf</span>.</span></div>
+            <div class="d-turn"><span class="d-speaker emma">Emma</span><span>How do you feel in this weather? I feel <span class="hl-phrase">a bit sleepy</span> when it gets dark at four o'clock.</span></div>
+            <div class="d-turn"><span class="d-speaker lucas">Lucas</span><span>Really? I feel <span class="hl-phrase">energetic and cheerful</span>! Do you want to get a <span class="hl-phrase">hot chocolate</span> at the café?</span></div>
+            <div class="d-turn"><span class="d-speaker emma">Emma</span><span>Yes, please! A warm café sounds <span class="hl-phrase">super cozy</span> right now. Let's put on our gloves and go!</span></div>
+          </div>
+        </div>
+
+        <!-- Task 6A: Complete the Mini-Dialogue -->
+        <div class="task-section" id="task6A">
+          <div class="task-title">Task 6A · Complete the Café Dialogue (6 Gaps)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span><b>Waiter:</b> Welcome! It is very _____ today!</span><select class="wb-sel" data-answer="cold"><option value="">Choose...</option><option value="cold">cold</option><option value="sleepy">sleepy</option><option value="boots">boots</option></select></div>
+            <div class="rule-row"><span><b>Emma:</b> Yes, it's snowing! Take off your wet _____, Lucas.</span><select class="wb-sel" data-answer="coat"><option value="">Choose...</option><option value="windy">windy</option><option value="coat">coat</option><option value="cheerful">cheerful</option></select></div>
+            <div class="rule-row"><span><b>Lucas:</b> Thanks. This corner table near the window is so _____.</span><select class="wb-sel" data-answer="cozy"><option value="">Choose...</option><option value="cozy">cozy</option><option value="icy">icy</option><option value="gloves">gloves</option></select></div>
+            <div class="rule-row"><span><b>Waiter:</b> What would you like to _____?</span><select class="wb-sel" data-answer="drink"><option value="">Choose...</option><option value="wear">wear</option><option value="drink">drink</option><option value="snow">snow</option></select></div>
+            <div class="rule-row"><span><b>Emma:</b> Two big cups of _____ chocolate, please!</span><select class="wb-sel" data-answer="hot"><option value="">Choose...</option><option value="hot">hot</option><option value="foggy">foggy</option><option value="tired">tired</option></select></div>
+            <div class="rule-row"><span><b>Lucas:</b> Great! Now I feel warm and _____!</span><select class="wb-sel" data-answer="relaxed"><option value="">Choose...</option><option value="slippery">slippery</option><option value="relaxed">relaxed</option><option value="freezing">freezing</option></select></div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradeSelects('task6A', 'score6A')">Check Task 6A</button>
+          <span class="score-badge" id="score6A"></span>
+        </div>
+
+        <!-- Task 6B: Role-Play Speaking Card -->
+        <div class="speak-frame-box">
+          <h3>🎭 Task 6B · Role-Play Together</h3>
+          <p style="font-size:14px;">Read the dialogue above with your teacher or partner. Then change <b>3 details</b> (the weather, your clothes, and your favourite warm drink) and act it out!</p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 7. LET'S READ: WINTER                                             -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s7">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 07 • Reading</span>
+            <h2>7. Let's Read: Winter</h2>
+          </div>
+          <span class="stage-time">7 min • Three Voices, One Season</span>
+        </div>
+        <p class="stage-lead">Read about how <b>Maja</b>, <b>Sam</b>, and <b>Kenji</b> experience winter in their cities, then complete Tasks 7A and 7B.</p>
+
+        <div class="readers-grid">
+          <div class="reader-card">
+            <span class="reader-tag">🇵🇱 KRAKÓW, POLAND</span>
+            <h3>Maja (15)</h3>
+            <p>I love winter! In Kraków, December and January are often <b>freezing and snowy</b>. Every weekend, I put on my warm jacket, beanie, and gloves, and go skiing in the mountains with my family. When the sun shines on the white snow, I feel <b>excited and energetic</b>!</p>
+          </div>
+
+          <div class="reader-card">
+            <span class="reader-tag">🇬🇧 LONDON, UK</span>
+            <h3>Sam (28)</h3>
+            <p>Honestly, winter is not my favourite season. In London, it rarely snows—it is usually <b>cloudy, windy, and chilly</b>. It gets dark at 4:00 PM, so I often feel <b>tired and sleepy</b> after work. On rainy evenings, I stay at home in thick socks and watch films.</p>
+          </div>
+
+          <div class="reader-card">
+            <span class="reader-tag">🇯🇵 SAPPORO, JAPAN</span>
+            <h3>Kenji (21)</h3>
+            <p>Sapporo has lots of snow, and the streets are sometimes <b>icy</b>. I wear a long coat and sturdy boots every day. In February, we have a famous Snow Festival with giant ice sculptures! Walking under the bright lights makes me feel <b>cheerful</b>, and afterwards I love a <b>cozy</b> bowl of hot ramen.</p>
+          </div>
+        </div>
+
+        <!-- Task 7A: Who Says It? -->
+        <div class="task-section" id="task7A">
+          <div class="task-title">Task 7A · Who Says It? Maja, Sam, or Kenji? (6 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. “I go skiing in the mountains with my family.”</span><div class="pill-group" data-answer="Maja"><button type="button" class="opt-pill" onclick="pickPill(this)">Maja</button><button type="button" class="opt-pill" onclick="pickPill(this)">Sam</button><button type="button" class="opt-pill" onclick="pickPill(this)">Kenji</button></div></div>
+            <div class="rule-row"><span>2. “In my city, winter is usually cloudy, windy, and chilly.”</span><div class="pill-group" data-answer="Sam"><button type="button" class="opt-pill" onclick="pickPill(this)">Maja</button><button type="button" class="opt-pill" onclick="pickPill(this)">Sam</button><button type="button" class="opt-pill" onclick="pickPill(this)">Kenji</button></div></div>
+            <div class="rule-row"><span>3. “I visit a famous Snow Festival in February.”</span><div class="pill-group" data-answer="Kenji"><button type="button" class="opt-pill" onclick="pickPill(this)">Maja</button><button type="button" class="opt-pill" onclick="pickPill(this)">Sam</button><button type="button" class="opt-pill" onclick="pickPill(this)">Kenji</button></div></div>
+            <div class="rule-row"><span>4. “I often feel tired and sleepy because it gets dark at 4:00 PM.”</span><div class="pill-group" data-answer="Sam"><button type="button" class="opt-pill" onclick="pickPill(this)">Maja</button><button type="button" class="opt-pill" onclick="pickPill(this)">Sam</button><button type="button" class="opt-pill" onclick="pickPill(this)">Kenji</button></div></div>
+            <div class="rule-row"><span>5. “I eat hot ramen after walking in the cold.”</span><div class="pill-group" data-answer="Kenji"><button type="button" class="opt-pill" onclick="pickPill(this)">Maja</button><button type="button" class="opt-pill" onclick="pickPill(this)">Sam</button><button type="button" class="opt-pill" onclick="pickPill(this)">Kenji</button></div></div>
+            <div class="rule-row"><span>6. “I feel excited when the sun shines on the snow.”</span><div class="pill-group" data-answer="Maja"><button type="button" class="opt-pill" onclick="pickPill(this)">Maja</button><button type="button" class="opt-pill" onclick="pickPill(this)">Sam</button><button type="button" class="opt-pill" onclick="pickPill(this)">Kenji</button></div></div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradePillGroups('task7A', 'score7A')">Check Task 7A</button>
+          <span class="score-badge" id="score7A"></span>
+        </div>
+
+        <!-- Task 7B: True or False -->
+        <div class="task-section" id="task7B" style="margin-bottom: 0;">
+          <div class="task-title">Task 7B · True or False? (5 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. Maja dislikes winter and stays inside all weekend.</span><select class="wb-sel" data-answer="False"><option value="">Choose...</option><option value="True">True</option><option value="False">False</option></select></div>
+            <div class="rule-row"><span>2. It snows every day in London during winter.</span><select class="wb-sel" data-answer="False"><option value="">Choose...</option><option value="True">True</option><option value="False">False</option></select></div>
+            <div class="rule-row"><span>3. Sam wears thick socks at home on rainy evenings.</span><select class="wb-sel" data-answer="True"><option value="">Choose...</option><option value="True">True</option><option value="False">False</option></select></div>
+            <div class="rule-row"><span>4. Kenji wears boots because the streets are sometimes icy.</span><select class="wb-sel" data-answer="True"><option value="">Choose...</option><option value="True">True</option><option value="False">False</option></select></div>
+            <div class="rule-row"><span>5. All three people feel the exact same way about winter.</span><select class="wb-sel" data-answer="False"><option value="">Choose...</option><option value="True">True</option><option value="False">False</option></select></div>
+          </div>
+          <button type="button" class="btn-amber" onclick="gradeSelects('task7B', 'score7B')">Check Task 7B</button>
+          <span class="score-badge" id="score7B"></span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 8. WINTER: PICTURE ROUND                                          -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s8">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 08 • Visual Observation &amp; Speaking</span>
+            <h2>8. Winter: Picture Round</h2>
+          </div>
+          <span class="stage-time">6 min • Look, Check &amp; Describe</span>
+        </div>
+        <p class="stage-lead">Look closely at the four winter photographs (A, B, C, D). Answer the 6 observation questions, then describe one picture aloud.</p>
+
+        <div class="scenes-grid">
+          <!-- Picture A: Girl in yellow coat with hot chocolate in snowy park -->
+          <div class="scene-card">
+            <img id="winterPicA" src="../images/winter_pic_a.jpg" alt="Picture A: Smiling young woman in a yellow coat, knit beanie, scarf, and gloves holding a warm mug in a snowy park" class="scene-photo" />
+            <div class="scene-caption">Picture A • Snowy Park &amp; Hot Drink</div>
+          </div>
+
+          <!-- Picture B: Man in black jacket walking golden retriever in snowy forest -->
+          <div class="scene-card">
+            <img id="winterPicB" src="../images/winter_pic_b.jpg" alt="Picture B: Man in a dark winter jacket and gloves walking a golden retriever along a snowy forest path" class="scene-photo" />
+            <div class="scene-caption">Picture B • Snowy Forest Walk</div>
+          </div>
+
+          <!-- Picture C: Two friends ice skating under evening fairy lights -->
+          <div class="scene-card">
+            <img id="winterPicC" src="../images/winter_pic_c.jpg" alt="Picture C: Two friends wearing sweaters, beanies, and scarves ice skating outdoors under evening fairy lights" class="scene-photo" />
+            <div class="scene-caption">Picture C • Evening Ice Skating</div>
+          </div>
+
+          <!-- Picture D: Teen under knit blanket reading by frosty window with tea -->
+          <div class="scene-card">
+            <img id="winterPicD" src="../images/winter_pic_d.jpg" alt="Picture D: Teenager wrapped in a chunky knit blanket reading a book beside a frosty window with a mug of tea" class="scene-photo" />
+            <div class="scene-caption">Picture D • Cozy Window &amp; Book</div>
+          </div>
+        </div>
+
+        <!-- Task 8A: Picture Observation Quiz -->
+        <div class="task-section" id="task8A">
+          <div class="task-title">Task 8A · Picture Round Quiz (6 Items)</div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. In <b>Picture A</b>, what colour is the girl's winter coat?</span><select class="wb-sel" data-answer="yellow"><option value="">Choose...</option><option value="yellow">yellow</option><option value="green">green</option><option value="black">black</option></select></div>
+            <div class="rule-row"><span>2. In <b>Picture B</b>, what kind of dog is walking in the snow?</span><select class="wb-sel" data-answer="a golden retriever"><option value="">Choose...</option><option value="a husky">a husky</option><option value="a golden retriever">a golden retriever</option><option value="a small pug">a small pug</option></select></div>
+            <div class="rule-row"><span>3. In <b>Picture C</b>, what are the two friends doing?</span><select class="wb-sel" data-answer="ice skating"><option value="">Choose...</option><option value="ice skating">ice skating</option><option value="cooking dinner">cooking dinner</option></select></div>
+            <div class="rule-row"><span>4. In <b>Picture C</b>, what lights can you see in the evening sky?</span><select class="wb-sel" data-answer="warm fairy lights"><option value="">Choose...</option><option value="warm fairy lights">warm fairy lights</option><option value="traffic lights">traffic lights</option></select></div>
+            <div class="rule-row"><span>5. In <b>Picture D</b>, what is the teenager sitting under?</span><select class="wb-sel" data-answer="a chunky knit blanket"><option value="">Choose...</option><option value="a rain umbrella">a rain umbrella</option><option value="a chunky knit blanket">a chunky knit blanket</option><option value="a beach towel">a beach towel</option></select></div>
+            <div class="rule-row"><span>6. In <b>Picture D</b>, what is on the wooden windowsill next to the blanket?</span><select class="wb-sel" data-answer="a warm mug"><option value="">Choose...</option><option value="a warm mug">a warm mug</option><option value="a pair of skates">a pair of skates</option></select></div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradeSelects('task8A', 'score8A')">Check Task 8A</button>
+          <span class="score-badge" id="score8A"></span>
+        </div>
+
+        <!-- Task 8B: Guided Picture Description + 60s Timer -->
+        <div class="speak-frame-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <h3>🗣️ Task 8B · Describe a Picture (60-Second Challenge)</h3>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="timer-clock" id="picClock">01:00</span>
+              <button type="button" class="t-ctrl" onclick="startPicClock()">▶ 60s</button>
+              <button type="button" class="t-ctrl" onclick="resetPicClock()">Reset</button>
+            </div>
+          </div>
+          <p style="font-size:14px;">Choose Picture A, B, C, or D and say 3–4 sentences:<br>
+          <i>• “In Picture ___, the weather is _____.”<br>
+          • “There is / There are _____.”<br>
+          • “This place looks _____ / I feel _____ when I look at it.”</i></p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 9. WINTER: CREATE QUESTIONS                                       -->
+      <!-- ================================================================= -->
+      <section class="lesson-stage" id="s9" style="margin-bottom: 0;">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Stage 09 • Grammar &amp; Speaking Production</span>
+            <h2>9. Winter: Create Questions</h2>
+          </div>
+          <span class="stage-time">6 min • Asking &amp; Answering</span>
+        </div>
+        <p class="stage-lead">Use these simple patterns to ask friends about winter weather, clothes, and feelings.</p>
+
+        <table class="q-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Question Type</th>
+              <th style="width: 34%;">Pattern</th>
+              <th style="width: 38%;">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Yes / No (Habits)</b></td>
+              <td><b>Do you</b> + verb...?</td>
+              <td><b>Do you</b> like snowy weather?</td>
+            </tr>
+            <tr>
+              <td><b>Yes / No (Now / Weather)</b></td>
+              <td><b>Is it</b> + adjective...? / <b>Are you</b>...?</td>
+              <td><b>Is it</b> freezing today? / <b>Are you</b> wearing gloves?</td>
+            </tr>
+            <tr>
+              <td><b>Wh- Questions</b></td>
+              <td><b>What / How</b> + do you / is...?</td>
+              <td><b>How do you</b> feel in winter? / <b>What do you</b> wear?</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Task 9A: Click-to-Unscramble 5 Questions -->
+        <div class="task-section" id="task9A">
+          <div class="task-title">Task 9A · Put the Words in Order to Make Questions (5 Items)</div>
+
+          <div class="unscramble-item" data-answer="How do you feel in winter?">
+            <div style="display:flex; justify-content:space-between;"><b>1.</b><button type="button" class="t-ctrl" onclick="clearTileLine(this)">Reset</button></div>
+            <div class="slot-bar"></div>
+            <div class="tile-pool">
+              <button type="button" class="w-tile" onclick="moveTile(this)">feel</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">How</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">in winter?</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">do you</button>
+            </div>
+          </div>
+
+          <div class="unscramble-item" data-answer="Do you like cold and snowy days?">
+            <div style="display:flex; justify-content:space-between;"><b>2.</b><button type="button" class="t-ctrl" onclick="clearTileLine(this)">Reset</button></div>
+            <div class="slot-bar"></div>
+            <div class="tile-pool">
+              <button type="button" class="w-tile" onclick="moveTile(this)">cold and snowy</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">Do you</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">days?</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">like</button>
+            </div>
+          </div>
+
+          <div class="unscramble-item" data-answer="What do you wear when it is freezing?">
+            <div style="display:flex; justify-content:space-between;"><b>3.</b><button type="button" class="t-ctrl" onclick="clearTileLine(this)">Reset</button></div>
+            <div class="slot-bar"></div>
+            <div class="tile-pool">
+              <button type="button" class="w-tile" onclick="moveTile(this)">when it is</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">What</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">freezing?</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">do you wear</button>
+            </div>
+          </div>
+
+          <div class="unscramble-item" data-answer="Is it windy outside right now?">
+            <div style="display:flex; justify-content:space-between;"><b>4.</b><button type="button" class="t-ctrl" onclick="clearTileLine(this)">Reset</button></div>
+            <div class="slot-bar"></div>
+            <div class="tile-pool">
+              <button type="button" class="w-tile" onclick="moveTile(this)">outside</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">Is it</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">right now?</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">windy</button>
+            </div>
+          </div>
+
+          <div class="unscramble-item" data-answer="What is your favourite winter drink?">
+            <div style="display:flex; justify-content:space-between;"><b>5.</b><button type="button" class="t-ctrl" onclick="clearTileLine(this)">Reset</button></div>
+            <div class="slot-bar"></div>
+            <div class="tile-pool">
+              <button type="button" class="w-tile" onclick="moveTile(this)">winter drink?</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">What is</button>
+              <button type="button" class="w-tile" onclick="moveTile(this)">your favourite</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="gradeUnscramble('task9A', 'score9A')">Check Task 9A</button>
+          <span class="score-badge" id="score9A"></span>
+        </div>
+
+        <!-- Task 9B: Finish & Ask Your Own Questions -->
+        <div class="speak-frame-box">
+          <h3>🎤 Task 9B · Finish These 4 Questions &amp; Ask Your Teacher / Partner!</h3>
+          <div style="display:grid; gap:8px; margin-top:10px;">
+            <div>1. Do you like <input type="text" class="wb-in" style="width:260px;" placeholder="e.g., ice skating / hot tea..." /> ?</div>
+            <div>2. What do you wear when <input type="text" class="wb-in" style="width:240px;" placeholder="e.g., it is snowy..." /> ?</div>
+            <div>3. How do you feel when <input type="text" class="wb-in" style="width:240px;" placeholder="e.g., it is dark early..." /> ?</div>
+            <div>4. What is your favourite <input type="text" class="wb-in" style="width:240px;" placeholder="e.g., winter activity..." /> ?</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PANE 2: HOMEWORK (25 MINUTES)                                       -->
+    <!-- =================================================================== -->
+    <div id="pane-homework" class="pane">
+
+      <section class="lesson-stage">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Homework 01 • Clothes &amp; Weather</span>
+            <h2>Part 1 · Choose the Correct Word (6 Items)</h2>
+          </div>
+          <span class="stage-time">6 points</span>
+        </div>
+        <div class="task-section" id="hwPart1" style="margin-bottom:0;">
+          <div class="rule-list">
+            <div class="rule-row"><span>1. You wear a _____ around your neck in cold wind.</span><select class="wb-sel" data-answer="scarf"><option value="">Choose...</option><option value="scarf">scarf</option><option value="boots">boots</option><option value="mittens">mittens</option></select></div>
+            <div class="rule-row"><span>2. When it is 0°C or -8°C, the weather is _____.</span><select class="wb-sel" data-answer="freezing"><option value="">Choose...</option><option value="freezing">freezing</option><option value="warm">warm</option><option value="cozy">cozy</option></select></div>
+            <div class="rule-row"><span>3. Put warm _____ on your feet before you go into the snow.</span><select class="wb-sel" data-answer="boots"><option value="">Choose...</option><option value="beanie">beanie</option><option value="boots">boots</option><option value="scarf">scarf</option></select></div>
+            <div class="rule-row"><span>4. Be careful! The pavement is _____ after the rain freezes.</span><select class="wb-sel" data-answer="icy"><option value="">Choose...</option><option value="icy">icy</option><option value="sunny">sunny</option><option value="sleepy">sleepy</option></select></div>
+            <div class="rule-row"><span>5. I wear a soft wool _____ inside the house.</span><select class="wb-sel" data-answer="sweater"><option value="">Choose...</option><option value="sweater">sweater</option><option value="gloves">gloves</option><option value="foggy">foggy</option></select></div>
+            <div class="rule-row"><span>6. We cannot see across the street because it is very _____.</span><select class="wb-sel" data-answer="foggy"><option value="">Choose...</option><option value="foggy">foggy</option><option value="energetic">energetic</option><option value="bright">bright</option></select></div>
+          </div>
+          <button type="button" class="btn-primary" onclick="gradeSelects('hwPart1', 'hwScore1')">Check Part 1</button>
+          <span class="score-badge" id="hwScore1"></span>
+        </div>
+      </section>
+
+      <section class="lesson-stage">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Homework 02 • Adjectives &amp; Feelings</span>
+            <h2>Part 2 · Complete the Sentences (6 Items)</h2>
+          </div>
+          <span class="stage-time">6 points</span>
+        </div>
+        <div class="task-section" id="hwPart2" style="margin-bottom:0;">
+          <div class="chip-bank" id="hwAdjBank">
+            <button type="button" class="word-chip" onclick="fillChip('hwAdjBank', 'cozy')">cozy</button>
+            <button type="button" class="word-chip" onclick="fillChip('hwAdjBank', 'sleepy')">sleepy</button>
+            <button type="button" class="word-chip" onclick="fillChip('hwAdjBank', 'excited')">excited</button>
+            <button type="button" class="word-chip" onclick="fillChip('hwAdjBank', 'dark')">dark</button>
+            <button type="button" class="word-chip" onclick="fillChip('hwAdjBank', 'relaxed')">relaxed</button>
+            <button type="button" class="word-chip" onclick="fillChip('hwAdjBank', 'cheerful')">cheerful</button>
+          </div>
+          <div class="rule-list">
+            <div class="rule-row"><span>1. When it gets <input type="text" class="wb-in" data-answer="dark" placeholder="..." /> early at 4:30 PM, we turn on the lamps.</span></div>
+            <div class="rule-row"><span>2. I feel <input type="text" class="wb-in" data-answer="sleepy" placeholder="..." /> on grey winter mornings.</span></div>
+            <div class="rule-row"><span>3. My cat loves sleeping on the <input type="text" class="wb-in" data-answer="cozy" placeholder="..." /> blanket.</span></div>
+            <div class="rule-row"><span>4. The children are very <input type="text" class="wb-in" data-answer="excited" placeholder="..." /> because it is snowing!</span></div>
+            <div class="rule-row"><span>5. After a hot shower and tea, I feel calm and <input type="text" class="wb-in" data-answer="relaxed" placeholder="..." /> .</span></div>
+            <div class="rule-row"><span>6. Sunny winter mornings always make me feel <input type="text" class="wb-in" data-answer="cheerful" placeholder="..." /> .</span></div>
+          </div>
+          <button type="button" class="btn-amber" onclick="gradeInputs('hwPart2', 'hwScore2')">Check Part 2</button>
+          <span class="score-badge" id="hwScore2"></span>
+        </div>
+      </section>
+
+      <section class="lesson-stage" style="margin-bottom:0;">
+        <div class="stage-head">
+          <div>
+            <span class="stage-num">Homework 03 • Writing Practice</span>
+            <h2>Part 3 · Write About Your Winter Day (40–60 Words)</h2>
+          </div>
+          <span class="stage-time">Self-Check</span>
+        </div>
+        <p class="stage-lead">Write a short paragraph about winter in your city: what the weather is like, what clothes you wear, what you do, and how you feel.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:13px; font-weight:700; margin-bottom:8px;">
+          <span id="hwWordCheck">⬜ Word count: <b id="hwWordNum">0</b> / 40–60 words</span>
+          <span id="hwLexisCheck">⬜ Include at least 2 winter words (coat, scarf, snowy, cold, cozy, sleepy...)</span>
+        </div>
+        <textarea id="hwParagraph" class="wb-area" rows="5" oninput="checkHwWriting()" placeholder="In winter, the weather in my city is cold and snowy. I wear a warm coat, a scarf, and boots. In the evening, I drink hot tea at home. I feel cozy and relaxed!"></textarea>
+      </section>
+
+    </div>
+
+  </div>
+
+  <script>
+    /* --- 1. PANE SWITCHER & SCROLL PROGRESS --- */
+    function switchPane(name) {
+      stopWinterDialogue();
+      document.querySelectorAll('.v-tab').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+    /* --- 7. STAGE 6 HTML5 FOLDER AUDIO PLAYER --- */
+    const mp3Player = document.getElementById('winterAudioFile');
+    const dStatus = document.getElementById('dialogueStatus');
+    const winterSeekFill = document.getElementById('winterSeekFill');
+    const winterTimeText = document.getElementById('winterTimeText');
+
+    function formatWinterClock(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+      const secs = String(Math.floor(sec % 60)).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    if (mp3Player) {
+      mp3Player.addEventListener('loadedmetadata', () => {
+        winterTimeText.textContent = `00:00 / ${formatWinterClock(mp3Player.duration)}`;
+        dStatus.textContent = 'READY // ../audio/a1_winter_dialogue.mp3';
+      });
+      mp3Player.addEventListener('timeupdate', () => {
+        const cur = mp3Player.currentTime || 0;
+        const dur = mp3Player.duration || 0;
+        winterTimeText.textContent = `${formatWinterClock(cur)} / ${formatWinterClock(dur)}`;
+        winterSeekFill.style.width = `${dur > 0 ? (cur / dur) * 100 : 0}%`;
+      });
+      mp3Player.addEventListener('ended', () => {
+        dStatus.textContent = 'FINISHED // Click Play to listen again';
+      });
+      mp3Player.addEventListener('error', () => {
+        dStatus.textContent = 'FILE NOT FOUND AT ../audio/a1_winter_dialogue.mp3 — Upload MP3 to /audio/ or click "Load local MP3"';
+      });
+    }
+
+    function playWinterDialogue(rate = 1.0) {
+      if (!mp3Player) return;
+      mp3Player.playbackRate = rate;
+      mp3Player.play()
+        .then(() => { dStatus.textContent = `PLAYING // ../audio/a1_winter_dialogue.mp3 (${rate}x)`; })
+        .catch(() => { dStatus.textContent = 'UNABLE TO PLAY // Check ../audio/a1_winter_dialogue.mp3 or use "Load local MP3"'; });
+    }
+
+    function pauseWinterDialogue() {
+      if (!mp3Player || mp3Player.paused) return;
+      mp3Player.pause();
+      dStatus.textContent = 'PAUSED';
+    }
+
+    function stopWinterDialogue() {
+      if (!mp3Player) return;
+      mp3Player.pause();
+      mp3Player.currentTime = 0;
+      winterSeekFill.style.width = '0%';
+      winterTimeText.textContent = `00:00 / ${formatWinterClock(mp3Player.duration || 0)}`;
+      dStatus.textContent = 'STOPPED // Ready';
+    }
+
+    function seekWinterDialogue(event) {
+      if (!mp3Player || !mp3Player.duration) return;
+      const bar = document.getElementById('winterSeekBar');
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      mp3Player.currentTime = ratio * mp3Player.duration;
+    }
+
+    function loadLocalDialogueMp3(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !mp3Player) return;
+      mp3Player.src = URL.createObjectURL(file);
+      mp3Player.load();
+      dStatus.textContent = `LOADED LOCAL MP3 // ${file.name}`;
+    }
+
+    /* --- 7B. STAGE 8 REALISTIC WINTER PHOTOGRAPHY FALLBACKS --- */
+    (function setupWinterScenePhotos() {
+      const makeFallbackPhoto = (mode) => {
+        const c = document.createElement('canvas');
+        c.width = 720;
+        c.height = 440;
+        const ctx = c.getContext('2d');
+        if (mode === 'A') {
+          const sky = ctx.createLinearGradient(0, 0, 0, 310);
+          sky.addColorStop(0, '#CBD5E1'); sky.addColorStop(1, '#F1F5F9');
+          ctx.fillStyle = sky; ctx.fillRect(0, 0, 720, 440);
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 300, 720, 140);
+          ctx.fillStyle = '#EAB308'; ctx.beginPath(); ctx.roundRect(300, 175, 135, 165, 24); ctx.fill();
+          ctx.fillStyle = '#FDBA74'; ctx.beginPath(); ctx.arc(365, 130, 42, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#F8FAFC'; ctx.beginPath(); ctx.arc(365, 102, 44, Math.PI, 0); ctx.fill();
+          ctx.fillStyle = '#E2E8F0'; ctx.fillRect(322, 162, 86, 22);
+          ctx.fillStyle = '#92400E'; ctx.fillRect(265, 248, 54, 46);
+        } else if (mode === 'B') {
+          ctx.fillStyle = '#E2E8F0'; ctx.fillRect(0, 0, 720, 440);
+          ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 290, 720, 150);
+          for (let x = 60; x < 700; x += 130) {
+            ctx.fillStyle = '#334155'; ctx.fillRect(x, 40, 24, 260);
+            ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(x - 36, 240); ctx.lineTo(x + 12, 95); ctx.lineTo(x + 60, 240); ctx.fill();
+          }
+          ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.roundRect(275, 150, 95, 145, 18); ctx.fill();
+          ctx.fillStyle = '#FDBA74'; ctx.beginPath(); ctx.arc(322, 118, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.ellipse(455, 296, 56, 28, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(505, 268, 20, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'C') {
+          const night = ctx.createLinearGradient(0, 0, 0, 295);
+          night.addColorStop(0, '#0F172A'); night.addColorStop(1, '#334155');
+          ctx.fillStyle = night; ctx.fillRect(0, 0, 720, 440);
+          ctx.fillStyle = '#E0F2FE'; ctx.fillRect(0, 295, 720, 145);
+          for (let i = 0; i < 16; i++) {
+            const lx = 55 + i * 42, ly = 65 + Math.sin(i * 0.55) * 14;
+            ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(lx, ly, 7, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.roundRect(245, 165, 86, 125, 16); ctx.fill();
+          ctx.fillStyle = '#F5F5F4'; ctx.beginPath(); ctx.roundRect(390, 165, 86, 125, 16); ctx.fill();
+          ctx.fillStyle = '#E11D48'; ctx.fillRect(252, 162, 72, 14); ctx.fillRect(397, 162, 72, 14);
+        } else {
+          ctx.fillStyle = '#FEF3C7'; ctx.fillRect(0, 0, 720, 440);
+          ctx.fillStyle = '#E0F2FE'; ctx.fillRect(55, 45, 310, 255);
+          ctx.strokeStyle = '#92400E'; ctx.lineWidth = 10; ctx.strokeRect(55, 45, 310, 255);
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(65, 235, 290, 55);
+          ctx.fillStyle = '#B45309'; ctx.fillRect(30, 300, 660, 22);
+          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(120, 272, 24, 28, 5); ctx.fill();
+          ctx.fillStyle = '#E7E5E4'; ctx.beginPath(); ctx.roundRect(380, 195, 195, 115, 28); ctx.fill();
+          ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.roundRect(435, 125, 78, 82, 16); ctx.fill();
+          ctx.fillStyle = '#FDBA74'; ctx.beginPath(); ctx.arc(474, 98, 25, 0, Math.PI * 2); ctx.fill();
+        }
+        return c.toDataURL('image/jpeg', 0.88);
+      };
+
+      const configs = [
+        ['winterPicA', 'A'],
+        ['winterPicB', 'B'],
+        ['winterPicC', 'C'],
+        ['winterPicD', 'D']
+      ];
+      configs.forEach(([id, mode]) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = makeFallbackPhoto(mode);
+        };
+      });
+    })();
+
+    /* --- 5. CLICKABLE WORD CHIPS --- */
+    let activeBoxInput = null;
+    document.addEventListener('focusin', e => {
+      if (e.target.matches('input.wb-in[data-answer]')) activeBoxInput = e.target;
+    });
+
+    function fillChip(bankId, word) {
+      const container = document.getElementById(bankId).parentElement;
+      const inputs = Array.from(container.querySelectorAll('input.wb-in[data-answer]'));
+      const target = (activeBoxInput && container.contains(activeBoxInput))
+        ? activeBoxInput
+        : inputs.find(i => !i.value.trim()) || inputs[0];
+      if (target) {
+        target.value = word;
+        target.focus();
+        activeBoxInput = inputs.find(i => !i.value.trim()) || target;
+      }
+    }
+
+    /* --- 6. STAGE 5B LIVE MOOD BUILDER --- */
+    function buildMyMood() {
+      const w = document.getElementById('myWx').value;
+      const c = document.getElementById('myCloth').value;
+      const f = document.getElementById('myFeel').value;
+      document.getElementById('myMoodOutput').innerHTML =
+        `“When it is <b>${w}</b>, I wear <b>${c}</b>, and I feel <b>${f}</b>!”`;
+    }
+
+    /* --- 7. STAGE 6 AUDIO / SPEECH DIALOGUE PLAYER --- */
+    const mp3Player = document.getElementById('winterAudioFile');
+    const dStatus = document.getElementById('dialogueStatus');
+    const dialogueScript = [
+      { speaker: 'Emma', text: "Brr! Look out the window, Lucas. It's freezing outside and very windy!" },
+      { speaker: 'Lucas', text: "I know! Good thing I have my heavy coat, my beanie, and my thick wool scarf." },
+      { speaker: 'Emma', text: "How do you feel in this weather? I feel a bit sleepy when it gets dark at four o'clock." },
+      { speaker: 'Lucas', text: "Really? I feel energetic and cheerful! Do you want to get a hot chocolate at the cafe?" },
+      { speaker: 'Emma', text: "Yes, please! A warm cafe sounds super cozy right now. Let's put on our gloves and go!" }
+    ];
+
+    function playWinterDialogue() {
+      if (mp3Player && mp3Player.readyState >= 2) {
+        mp3Player.play().then(() => { dStatus.textContent = 'Playing audio file...'; }).catch(() => speakFallbackDialogue());
+      } else {
+        speakFallbackDialogue();
+      }
+    }
+
+    function speakFallbackDialogue() {
+      if (!('speechSynthesis' in window)) {
+        dStatus.textContent = 'Read the dialogue aloud with your teacher!';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices();
+      const femaleVoice = voices.find(v => /en/i.test(v.lang) && /(female|samantha|victoria|kate|alice|zira|google uk english female)/i.test(v.name)) || voices.find(v => /en/i.test(v.lang));
+      const maleVoice = voices.find(v => /en/i.test(v.lang) && /(male|daniel|alex|david|george|google uk english male)/i.test(v.name)) || femaleVoice;
+
+      let idx = 0;
+      function nextLine() {
+        if (idx >= dialogueScript.length) {
+          dStatus.textContent = 'Finished • Click Listen to replay';
+          return;
+        }
+        const line = dialogueScript[idx++];
+        dStatus.textContent = `Speaking: ${line.speaker}...`;
+        const u = new SpeechSynthesisUtterance(line.text);
+        u.lang = 'en-GB';
+        u.rate = 0.92;
+        if (line.speaker === 'Emma' && femaleVoice) u.voice = femaleVoice;
+        if (line.speaker === 'Lucas' && maleVoice) u.voice = maleVoice;
+        u.onend = () => setTimeout(nextLine, 260);
+        window.speechSynthesis.speak(u);
+      }
+      nextLine();
+    }
+
+    function stopWinterDialogue() {
+      if (mp3Player) { mp3Player.pause(); mp3Player.currentTime = 0; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (dStatus) dStatus.textContent = 'Stopped • Ready';
+    }
+
+    /* --- 8. STAGE 8B 60-SECOND PICTURE TIMER --- */
+    let picSec = 60;
+    let picHandle = null;
+    function startPicClock() {
+      clearInterval(picHandle);
+      picSec = 60;
+      document.getElementById('picClock').textContent = '01:00';
+      picHandle = setInterval(() => {
+        picSec--;
+        const s = String(Math.max(0, picSec)).padStart(2, '0');
+        document.getElementById('picClock').textContent = `00:${s}`;
+        if (picSec <= 0) clearInterval(picHandle);
+      }, 1000);
+    }
+    function resetPicClock() { clearInterval(picHandle); document.getElementById('picClock').textContent = '01:00'; }
+
+    /* --- 9. STAGE 9A CLICK-TO-UNSCRAMBLE QUESTIONS --- */
+    function moveTile(btn) {
+      const item = btn.closest('.unscramble-item');
+      const slot = item.querySelector('.slot-bar');
+      const pool = item.querySelector('.tile-pool');
+      slot.classList.remove('mark-ok', 'mark-bad');
+      if (btn.parentElement === pool) {
+        btn.classList.add('placed');
+        slot.appendChild(btn);
+      } else {
+        btn.classList.remove('placed');
+        pool.appendChild(btn);
+      }
+    }
+
+    function clearTileLine(resetBtn) {
+      const item = resetBtn.closest('.unscramble-item');
+      const slot = item.querySelector('.slot-bar');
+      const pool = item.querySelector('.tile-pool');
+      slot.classList.remove('mark-ok', 'mark-bad');
+      Array.from(slot.querySelectorAll('.w-tile')).forEach(t => {
+        t.classList.remove('placed');
+        pool.appendChild(t);
+      });
+    }
+
+    function gradeUnscramble(boxId, scoreId) {
+      const items = document.querySelectorAll(`#${boxId} .unscramble-item`);
+      let total = 0, ok = 0;
+      items.forEach(item => {
+        total++;
+        const slot = item.querySelector('.slot-bar');
+        const built = Array.from(slot.querySelectorAll('.w-tile')).map(t => t.textContent.trim()).join(' ');
+        const ans = item.dataset.answer;
+        slot.classList.remove('mark-ok', 'mark-bad');
+        if (!built) return;
+        if (built === ans) { slot.classList.add('mark-ok'); ok++; }
+        else { slot.classList.add('mark-bad'); }
+      });
+      const out = document.getElementById(scoreId);
+      out.textContent = `${ok} / ${total} correct`;
+      out.style.color = ok === total ? '#059669' : '#E11D48';
+    }
+
+    /* --- 10. UNIVERSAL GRADING HELPERS --- */
+    function pickPill(btn) {
+      const parent = btn.closest('[data-answer]');
+      parent.querySelectorAll('.opt-pill').forEach(p => p.classList.remove('picked'));
+      btn.classList.add('picked');
+      parent.dataset.userPick = btn.textContent.trim();
+    }
+
+    function gradeCards(boxId, cardSelector, scoreId) {
+      const cards = document.querySelectorAll(`#${boxId} ${cardSelector}`);
+      let total = 0, ok = 0;
+      cards.forEach(card => {
+        total++;
+        const ans = card.dataset.answer;
+        const pick = card.dataset.userPick || '';
+        card.querySelectorAll('.opt-pill').forEach(p => {
+          p.classList.remove('ok', 'bad');
+          const txt = p.textContent.trim();
+          if (txt === ans) p.classList.add('ok');
+          else if (txt === pick && pick !== ans) p.classList.add('bad');
+        });
+        if (pick === ans) ok++;
+      });
+      const out = document.getElementById(scoreId);
+      out.textContent = `${ok} / ${total} correct`;
+      out.style.color = ok === total ? '#059669' : '#E11D48';
+    }
+
+    function gradePillGroups(boxId, scoreId) {
+      gradeCards(boxId, '.pill-group[data-answer]', scoreId);
+    }
+
+    function gradeSelects(boxId, scoreId) {
+      const selects = document.querySelectorAll(`#${boxId} select[data-answer]`);
+      let total = 0, ok = 0;
+      selects.forEach(sel => {
+        total++;
+        const val = (sel.value || '').trim().toLowerCase();
+        const ans = sel.dataset.answer.toLowerCase();
+        sel.classList.remove('mark-ok', 'mark-bad');
+        if (!val) return;
+        if (val === ans) { sel.classList.add('mark-ok'); ok++; }
+        else { sel.classList.add('mark-bad'); }
+      });
+      const out = document.getElementById(scoreId);
+      out.textContent = `${ok} / ${total} correct`;
+      out.style.color = ok === total ? '#059669' : '#E11D48';
+    }
+
+    function gradeInputs(boxId, scoreId) {
+      const inputs = document.querySelectorAll(`#${boxId} input[data-answer]`);
+      let total = 0, ok = 0;
+      inputs.forEach(inp => {
+        total++;
+        const val = (inp.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const ans = inp.dataset.answer.toLowerCase();
+        inp.classList.remove('mark-ok', 'mark-bad');
+        if (!val) return;
+        if (val === ans) { inp.classList.add('mark-ok'); ok++; }
+        else { inp.classList.add('mark-bad'); }
+      });
+      const out = document.getElementById(scoreId);
+      out.textContent = `${ok} / ${total} correct`;
+      out.style.color = ok === total ? '#059669' : '#E11D48';
+    }
+
+    /* --- 11. HOMEWORK WRITING CHECKLIST --- */
+    function checkHwWriting() {
+      const txt = document.getElementById('hwParagraph').value;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      const hits = txt.match(/(coat|scarf|gloves|boots|beanie|sweater|socks|mittens|snowy|snowing|freezing|windy|icy|foggy|cloudy|chilly|cozy|sleepy|tired|excited|energetic|relaxed|cheerful)/gi) || [];
+      const unique = new Set(hits.map(h => h.toLowerCase()));
+
+      document.getElementById('hwWordCheck').innerHTML = `${words >= 38 ? '✅' : '⬜'} Word count: <b id="hwWordNum">${words}</b> / 40–60 words`;
+      document.getElementById('hwLexisCheck').innerHTML = `${unique.size >= 2 ? '✅' : '⬜'} Include at least 2 winter words (${unique.size}/2)`;
+    }
+  </script>
+
+  <script src="../tracker.js"></script>
+</body>
+</html>
