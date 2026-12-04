@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Speaking Reset · Lesson 1</title>
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#fffdf9; --soft:#f0ebe2; --ink:#1c2740; --muted:#5b6478;
+  --line:#e2dbce; --accent:#a94f32; --accent-soft:#f5e6df; --good:#2f6b55; --good-soft:#e5f0ea;
+  --teacher:#eceef3;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem;
+  --radius:14px; --shadow:0 1px 2px rgba(28,39,64,.04),0 10px 30px rgba(28,39,64,.06);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--sans)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0 0 var(--s2)}
+h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.015em}
+h2{font-size:1.65rem;margin-top:var(--s4)}
+h3{font-size:1.25rem}
+p{margin:0 0 var(--s2)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 var(--s3)}
+
+header{position:sticky;top:0;z-index:5;background:rgba(247,244,238,.96);border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;gap:var(--s2);padding-top:.75rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand strong{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;list-style:none;margin:0;padding:.6rem 0 .75rem}
+.steps button{width:100%;background:none;border:0;border-top:4px solid var(--line);padding:.4rem 0 0;text-align:left;font-size:.8rem;line-height:1.3;color:var(--muted);transition:border-color .25s,color .25s}
+.steps button span{display:block;font-size:.7rem;opacity:.85}
+.steps li.done button{border-color:var(--ink)}
+.steps li.now button{border-color:var(--accent);color:var(--ink);font-weight:600}
+
+main{padding:var(--s4) 0 var(--s4)}
+.screen{display:none}
+.screen.active{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:var(--s1)}
+.lede{font-family:var(--serif);font-size:1.3rem;color:var(--muted);max-width:38em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--s3);margin:var(--s3) 0}
+.note{border-left:3px solid var(--accent);padding:.25rem 0 .25rem var(--s2);margin:var(--s3) 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.grid .card{margin:0}
+
+.questions{counter-reset:q var(--start,0);list-style:none;padding:0;margin:0}
+.questions li{counter-increment:q;display:flex;gap:var(--s2);padding:.9rem 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.15rem}
+.questions li::before{content:counter(q);color:var(--accent);min-width:1.2em}
+
+.cue{border-top:5px solid var(--ink);padding:var(--s4) var(--s3)}
+.cue h3{font-size:clamp(1.5rem,4vw,2rem)}
+.cue li{margin:.35rem 0}
+
+.timer{text-align:center}
+.timer h4{font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.time{font:600 3.25rem/1.2 var(--serif);font-variant-numeric:tabular-nums;margin:.4rem 0}
+.track{height:5px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:var(--s2)}
+.track i{display:block;height:100%;width:100%;background:var(--accent);transition:width .25s linear}
+.timer.over .time{color:var(--accent)}
+.status{min-height:1.65em;font-size:.9rem;color:var(--muted);margin:var(--s1) 0 0}
+.row{display:flex;flex-wrap:wrap;gap:var(--s1);justify-content:center}
+
+.btn{background:var(--surface);border:1px solid var(--ink);border-radius:999px;padding:.5rem 1.15rem;font-size:.95rem;transition:background .2s,color .2s,transform .1s}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover:not(:disabled){background:#2c3a5c}
+.btn:disabled{opacity:.35}
+.btn.small{font-size:.85rem;padding:.35rem .9rem}
+
+input[type=text],textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:.7rem .85rem}
+textarea{resize:vertical;min-height:5.5rem}
+label.field{display:block;font-size:.9rem;color:var(--muted);margin:var(--s2) 0 .3rem}
+
+details.teacher{background:var(--teacher);border:1px dashed #9aa2b5;border-radius:var(--radius);margin:var(--s3) 0;padding:0 var(--s3);font-size:.97rem}
+details.teacher summary{cursor:pointer;padding:.9rem 0;font-weight:600}
+details.teacher summary::after{content:" · Teacher only";color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+details.teacher[open]{padding-bottom:var(--s2)}
+
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;transition:all .2s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+
+.sentence{font:600 clamp(1.35rem,3.5vw,1.8rem)/1.5 var(--serif);margin:var(--s2) 0}
+.part{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:8px;padding:.2rem .6rem;margin:.2rem .15rem;font:inherit}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:var(--s1) 0}
+.part:hover:not(:disabled),.option:hover:not(:disabled){border-color:var(--ink)}
+.right{background:var(--good-soft)!important;border-color:var(--good)!important}
+.wrong{background:var(--accent-soft)!important;border-color:var(--accent)!important}
+.answer{background:var(--good-soft);border-radius:10px;padding:var(--s2);margin-top:var(--s2)}
+.answer p:last-child{margin:0}
+.answer b{font-family:var(--serif);font-size:1.15rem}
+[hidden]{display:none!important}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:var(--s2)}
+.dots button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:#fff}
+.dots button.seen{background:var(--good-soft);border-color:var(--good)}
+.dots button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.repair{display:flex;flex-direction:column}
+.repair .wrongline{font-family:var(--serif);font-size:1.2rem}
+.repair .btn{align-self:flex-start;margin-top:var(--s2)}
+.repair.focus{border:2px solid var(--accent)}
+.tag{display:none;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.repair.focus .tag{display:block}
+
+.example{display:grid;gap:var(--s2)}
+.example blockquote{margin:0;font-family:var(--serif);font-size:1.2rem}
+.picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}
+.picker .option{margin:0;font-family:var(--serif)}
+.picker .option[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.prompt{background:var(--soft);border-radius:10px;padding:var(--s2);margin-top:var(--s2)}
+
+.targets{list-style:none;padding:0;margin:0}
+.targets label{display:flex;gap:var(--s2);padding:.85rem 0;border-top:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--accent);flex:none;margin-top:.22rem}
+.reflect{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:.9rem 0;border-top:1px solid var(--line)}
+.reflect .chip,.rating .chip{font-size:.9rem;padding:.4rem .9rem}
+.keywords{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+
+.rating .chip[data-v="Moderate issue"][aria-pressed=true]{background:#8a6420;border-color:#8a6420}
+.rating .chip[data-v="Major issue"][aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.rating .chip[data-v="Minor issue"][aria-pressed=true]{background:var(--good);border-color:var(--good)}
+.priority{display:flex;gap:var(--s2);align-items:center;margin:var(--s2) 0}
+.priority b{font:600 2rem var(--serif);color:var(--accent);min-width:1.2em}
+.quote{text-align:center;font:italic 1.45rem/1.55 var(--serif);max-width:32em;margin:var(--s5) auto}
+
+.homework{border-top:5px solid var(--accent);margin-top:var(--s5)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{text-align:left;font-size:.85rem;color:var(--muted);padding:.4rem}
+td{padding:.25rem;vertical-align:top}
+td textarea{min-height:3.5rem;font-size:.95rem}
+.day{border-top:1px solid var(--line);padding:var(--s2) 0}
+.day p{font-family:var(--serif);font-size:1.15rem;margin-bottom:var(--s1)}
+.day label{display:flex;gap:var(--s1);font-size:.95rem;margin:.3rem 0}
+
+.pager{display:flex;justify-content:space-between;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3);margin-top:var(--s4)}
+footer{padding:var(--s3) 0 var(--s4);font-size:.85rem;color:var(--muted)}
+footer .row{justify-content:flex-start;margin-top:var(--s1)}
+
+@media (max-width:700px){
+  body{font-size:1rem}
+  .wrap{padding:0 var(--s2)}
+  .grid,.picker{grid-template-columns:1fr}
+  .steps button{font-size:0;height:14px}
+  .steps button span{display:none}
+  .card{padding:var(--s2)}
+  .cue{padding:var(--s3) var(--s2)}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-top:1px solid var(--line);padding:var(--s1) 0}
+  td::before{content:attr(data-label);font-size:.8rem;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff;font-size:10.5pt}
+  header,.pager,footer,.timer,.btn,.dots,details.teacher,#detective{display:none!important}
+  .screen{display:block!important;animation:none;margin-bottom:var(--s4)}
+  .card{box-shadow:none}
+  .card,.reflect,.day,tr{break-inside:avoid}
+  .homework{break-before:page}
+  .chip[aria-pressed=true]{background:#fff!important;color:#000!important;border:2px solid #000!important;font-weight:700}
+  .chip[aria-pressed=false]{opacity:.45}
+  thead{display:table-header-group}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><strong>IELTS Speaking Reset · Lesson 1</strong><span id="counter" aria-live="polite"></span></div>
+    <nav aria-label="Lesson progress"><ol class="steps" id="steps"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<noscript><p class="card">Please enable JavaScript to use this interactive lesson.</p></noscript>
+
+<!-- 1 -->
+<section class="screen active" data-short="Diagnostic" data-time="0–10 min">
+  <p class="eyebrow">Speak better, not just more · 0–10 min</p>
+  <h1 tabindex="-1">Let's Find Out How You Speak</h1>
+  <p class="lede">Before improving your speaking, let's understand what is happening.</p>
+  <div class="note"><p><strong>This is not an exam.</strong> Answer each question naturally, out loud. You do not need perfect answers. Say what you would really say, and keep going if you make a mistake.</p></div>
+
+  <div class="grid">
+    <div class="card"><p class="eyebrow">Part 1 · Topic</p><h3>Work and Studies</h3>
+      <ol class="questions">
+        <li>Do you work or are you a student?</li>
+        <li>What do you enjoy most about your work or studies?</li>
+        <li>Is there anything you would like to change about your daily routine?</li>
+      </ol></div>
+    <div class="card"><p class="eyebrow">Part 1 · Topic</p><h3>Free Time</h3>
+      <ol class="questions" style="--start:3">
+        <li>What do you usually do in your free time?</li>
+        <li>Do you prefer spending your free time alone or with other people?</li>
+        <li>Has the way you spend your free time changed in recent years?</li>
+      </ol></div>
+  </div>
+
+  <div class="card timer" data-seconds="300" data-label="Optional countdown · 5 minutes"></div>
+
+  <details class="teacher"><summary>Running the diagnostic</summary>
+    <p><strong>Do not interrupt or correct the learner.</strong> Record examples of grammar errors, repeated vocabulary, pauses and coherence problems. Look for patterns, not every single mistake.</p>
+    <h4>Diagnostic checklist</h4>
+    <label class="field" for="d1">Grammar errors</label><textarea id="d1" data-save placeholder="Exact phrases you heard"></textarea>
+    <label class="field" for="d2">Vocabulary repetition</label><textarea id="d2" data-save placeholder="e.g. words used three or more times"></textarea>
+    <label class="field" for="d3">Sentence structure</label><textarea id="d3" data-save placeholder="Range, simple or complex patterns"></textarea>
+    <label class="field" for="d4">Hesitation and pauses</label><textarea id="d4" data-save placeholder="Where do the long pauses happen?"></textarea>
+    <label class="field" for="d5">Coherence and development of ideas</label><textarea id="d5" data-save placeholder="Linking, order, reasons and examples"></textarea>
+  </details>
+</section>
+
+<!-- 2 -->
+<section class="screen" data-short="First attempt" data-time="10–20 min">
+  <p class="eyebrow">IELTS Speaking Part 2 · 10–20 min</p>
+  <h1 tabindex="-1">Your First Speaking Challenge</h1>
+  <p class="lede">Prepare for one minute, then speak for up to two minutes.</p>
+  <article class="card cue">
+    <p class="eyebrow">Candidate task card</p>
+    <h3>Describe a skill you would like to learn.</h3>
+    <p>You should say:</p>
+    <ul><li>what the skill is</li><li>why you would like to learn it</li><li>how you could learn it</li></ul>
+    <p>and explain how this skill could benefit you in the future.</p>
+  </article>
+  <div class="grid">
+    <div class="card timer" data-seconds="60" data-label="1 · Preparation"></div>
+    <div class="card timer" data-seconds="120" data-label="2 · Speaking"></div>
+  </div>
+  <div class="card">
+    <label class="field" for="kw1" style="margin-top:0"><strong>Keyword space (optional).</strong> Write single words or short phrases, not a script.</label>
+    <textarea id="kw1" data-save placeholder="skill · reason · method · future"></textarea>
+  </div>
+  <div class="note"><p><strong>Keep speaking without stopping.</strong> If you make a mistake or forget a word, explain it another way and continue.</p></div>
+  <details class="teacher"><summary>Record this answer</summary>
+    <p>Record the first attempt on your phone or recording app (this page does not record audio). Label it clearly, for example “Lesson 1, Attempt 1”. Keep it for comparison at the end of the four-week programme.</p>
+    <p>Do not interrupt. Note errors and patterns for the next activities.</p>
+  </details>
+</section>
+
+<!-- 3 -->
+<section class="screen" data-short="Error detective" data-time="20–30 min">
+  <p class="eyebrow">Notice and correct · 20–30 min</p>
+  <h1 tabindex="-1">Can You Spot the Problem?</h1>
+  <p class="lede">Good speakers do not simply know grammar rules. They notice when something sounds wrong and learn how to correct it.</p>
+  <div class="card" id="detective" aria-live="polite"></div>
+
+  <details class="teacher"><summary>Answer key and guidance</summary>
+    <p>These sentences are diagnostic examples. Prioritise errors actually heard in the learner's recording. Do not assume that all six errors occur in the learner's speech.</p>
+    <ol>
+      <li>I agree with this idea.</li><li>People are spending too much time online.</li><li>I really like travelling.</li>
+      <li>It depends on the situation.</li><li>I visited London last year.</li><li>He suggested that I try it.</li>
+    </ol>
+  </details>
+
+  <div class="card">
+    <h3>Which of these problems do you sometimes make when speaking?</h3>
+    <p>Choose as many as you like.</p>
+    <div class="chips" id="problems"></div>
+    <div id="otherBox" hidden><label class="field" for="other">Other problem</label><input type="text" id="other" data-save></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="screen" data-short="Repair & expand" data-time="30–45 min">
+  <p class="eyebrow">Accuracy and range · 30–45 min</p>
+  <h1 tabindex="-1">Repair It. Improve It. Use It.</h1>
+  <h2>Part A · Correct, Explain, Continue</h2>
+  <p><strong>Correct</strong> the sentence aloud, <strong>explain</strong> your change, then reveal the answer. <strong>Continue</strong> by saying one true sentence of your own with the same pattern.</p>
+
+  <details class="teacher"><summary>Choose three, then check the key</summary>
+    <p><strong>Choose only three grammar problems that are relevant to the learner's actual diagnostic performance.</strong> Do not attempt to teach all six points in depth. Tick up to three to highlight those cards.</p>
+    <div id="focusPick"></div>
+    <h4>Grammar repair answer key</h4>
+    <ol>
+      <li>I have lived here since 2020. / I have been living here since 2020.</li>
+      <li>People don't understand this problem.</li>
+      <li>This option is better.</li>
+      <li>I have been there several times.</li>
+      <li>Although it was expensive, I bought it.</li>
+      <li>If I have enough money, I will travel more.</li>
+    </ol>
+  </details>
+
+  <div class="grid" id="repairs"></div>
+
+  <h2>Part B · Sentence Expansion</h2>
+  <p>Short sentences are not necessarily wrong, but IELTS answers need development and variety. Add a <strong>reason</strong>, a <strong>contrast</strong>, an <strong>example</strong> or a <strong>consequence</strong>.</p>
+  <div class="card example">
+    <div><p class="eyebrow">Basic</p><blockquote>“I enjoy travelling.”</blockquote></div>
+    <div><p class="eyebrow">Improved</p><blockquote>“<mark style="background:var(--accent-soft)">Although</mark> travelling can be expensive, I find it extremely rewarding <mark style="background:var(--accent-soft)">because</mark> it allows me to experience different cultures and become more independent.”</blockquote></div>
+  </div>
+  <div class="card">
+    <h3>Your turn: choose a sentence</h3>
+    <div class="picker" id="picker"></div>
+    <div id="expander" hidden>
+      <p style="margin-top:var(--s3)">Reveal one or two prompts, then say your longer sentence aloud.</p>
+      <div class="chips" id="moves"></div>
+      <div id="promptList" aria-live="polite"></div>
+      <label class="field" for="expandText">Quick notes (optional)</label>
+      <input type="text" id="expandText" placeholder="Key words or one short sentence">
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="screen" data-short="Second attempt" data-time="45–55 min">
+  <p class="eyebrow">IELTS Speaking Part 2 · 45–55 min</p>
+  <h1 tabindex="-1">Try Again — Make It Better</h1>
+  <p class="lede">The goal is not to memorise an answer. It is to apply the improvements from this lesson.</p>
+  <article class="card cue">
+    <p class="eyebrow">Candidate task card</p>
+    <h3>Describe a skill you would like to learn.</h3>
+    <p>You should say:</p>
+    <ul><li>what the skill is</li><li>why you would like to learn it</li><li>how you could learn it</li></ul>
+    <p>and explain how this skill could benefit you in the future.</p>
+  </article>
+  <div class="card">
+    <h3>Four speaking targets</h3>
+    <ul class="targets">
+      <li><label><input type="checkbox" data-save id="t1"><span>Use at least two different complex sentence structures.</span></label></li>
+      <li><label><input type="checkbox" data-save id="t2"><span>Avoid repeating the same adjectives and basic expressions.</span></label></li>
+      <li><label><input type="checkbox" data-save id="t3"><span>Use two precise expressions or collocations naturally.</span></label></li>
+      <li><label><input type="checkbox" data-save id="t4"><span>Pay attention to grammar and try to self-correct when necessary.</span></label></li>
+    </ul>
+    <p class="status">Tick each target after speaking if you achieved it.</p>
+  </div>
+  <div class="grid">
+    <div class="card timer" data-seconds="45" data-options="30,45" data-label="1 · Preparation"></div>
+    <div class="card timer" data-seconds="120" data-label="2 · Speaking"></div>
+  </div>
+  <div class="card">
+    <label class="field" for="kw2" style="margin-top:0"><strong>Keyword space (optional).</strong> Plan ideas, not full sentences.</label>
+    <textarea id="kw2" data-save placeholder="ideas · linkers · two precise expressions"></textarea>
+  </div>
+  <details class="teacher"><summary>Record this attempt separately</summary>
+    <p>Save it as “Lesson 1, Attempt 2”. Preserve <strong>both</strong> Part 2 recordings for comparison at the end of the four-week programme. If time allows, replay a short extract of each.</p>
+  </details>
+
+  <h2>First attempt vs Second attempt</h2>
+  <p>Think about what you actually did, or listen to both recordings. This page does not assess your speaking.</p>
+  <div class="grid">
+    <div class="card"><p class="eyebrow">First attempt · my keywords</p><p class="keywords" data-mirror="kw1"></p></div>
+    <div class="card"><p class="eyebrow">Second attempt · my keywords</p><p class="keywords" data-mirror="kw2"></p></div>
+  </div>
+  <div class="card" id="reflections"></div>
+</section>
+
+<!-- 6 -->
+<section class="screen" data-short="Action plan" data-time="55–60 min">
+  <p class="eyebrow">Feedback and personal targets · 55–60 min</p>
+  <h1 tabindex="-1">Your Speaking Action Plan</h1>
+  <p class="lede">Your teacher will rate each area and add a short note.</p>
+  <div id="ratings"></div>
+
+  <div class="card">
+    <h2 style="margin-top:0">My Three Priorities</h2>
+    <p>Agree on three specific targets for the next lesson.</p>
+    <div class="priority"><b>1</b><input type="text" id="p1" data-save aria-label="Priority 1" placeholder="e.g. Use the past simple with finished times"></div>
+    <div class="priority"><b>2</b><input type="text" id="p2" data-save aria-label="Priority 2" placeholder="Priority two"></div>
+    <div class="priority"><b>3</b><input type="text" id="p3" data-save aria-label="Priority 3" placeholder="Priority three"></div>
+  </div>
+
+  <details class="teacher"><summary>Closing the lesson</summary>
+    <p>Focus on patterns rather than correcting every mistake. Choose only three recurring grammar issues. Preserve both Part 2 recordings for comparison at the end of the four-week programme.</p>
+  </details>
+
+  <p class="quote">“Progress in speaking does not come from learning more and more words. It comes from learning to use what you already know — accurately, naturally and confidently.”</p>
+
+  <div class="card homework">
+    <p class="eyebrow">Homework · Week 1</p>
+    <h2 style="margin-top:0">Your 15-Minute Daily Speaking Routine</h2>
+
+    <h3>Task 1 · Personal Error Bank</h3>
+    <p>List the mistakes identified during this lesson.</p>
+    <table>
+      <thead><tr><th scope="col">My original mistake</th><th scope="col">Correct version</th><th scope="col">My own example</th></tr></thead>
+      <tbody id="bank"></tbody>
+    </table>
+    <p><button class="btn small" id="addRow" type="button">Add a row</button></p>
+
+    <h3 style="margin-top:var(--s4)">Task 2 · Daily Speaking Practice</h3>
+    <p>Each day, record a 60–90 second answer on your own device. Then work through the four steps.</p>
+    <div class="timer card" data-seconds="90" data-options="60,90" data-label="Daily answer timer"></div>
+    <div id="days"></div>
+    <div class="note"><p><strong>Your second recording should be an improved version, not a memorised script.</strong></p></div>
+    <p><button class="btn primary" type="button" id="print2">Print or save as PDF</button></p>
+  </div>
+</section>
+
+<div class="pager">
+  <button class="btn" id="prev" type="button">← Previous</button>
+  <button class="btn primary" id="next" type="button">Continue →</button>
+</div>
+<footer>
+  Your notes are saved only in this browser, where the browser allows it.
+  <div class="row"><button class="btn small" type="button" id="print">Print lesson</button><button class="btn small" type="button" id="clear">Clear all notes for a new session</button></div>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var KEY="ielts-reset-lesson1";
+var state={};
+try{state=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){state={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,attrs,text){var n=document.createElement(tag);for(var k in attrs||{})n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;return n;}
+
+/* Timers */
+var timers=[];
+$$(".timer").forEach(function(box){
+  var total=+box.dataset.seconds,left=total*1000,end=0,tick=null;
+  box.appendChild(el("h4",{},box.dataset.label));
+  var time=el("div",{"class":"time",role:"timer"}),track=el("div",{"class":"track"}),bar=el("i");
+  track.appendChild(bar);box.appendChild(time);box.appendChild(track);
+  if(box.dataset.options){
+    var opts=el("div",{"class":"row",style:"margin-bottom:.75rem"});
+    box.dataset.options.split(",").forEach(function(s){
+      var b=el("button",{type:"button","class":"chip","aria-pressed":String(+s===total)},s+" sec");
+      b.onclick=function(){total=+s;$$(".chip",opts).forEach(function(c){c.setAttribute("aria-pressed",String(c===b));});reset();};
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+  }
+  var row=el("div",{"class":"row"});
+  var start=el("button",{type:"button","class":"btn small primary"},"Start"),
+      pause=el("button",{type:"button","class":"btn small"},"Pause"),
+      again=el("button",{type:"button","class":"btn small"},"Reset"),
+      status=el("p",{"class":"status","aria-live":"polite"});
+  row.appendChild(start);row.appendChild(pause);row.appendChild(again);box.appendChild(row);box.appendChild(status);
+  function draw(){
+    var s=Math.ceil(left/1000);
+    time.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);
+    bar.style.width=(left/(total*1000)*100)+"%";
+    box.classList.toggle("over",left<=0);
+    start.disabled=!!tick||left<=0;pause.disabled=!tick;
+    start.textContent=(!tick&&left>0&&left<total*1000)?"Resume":"Start";
+  }
+  function stop(){clearInterval(tick);tick=null;}
+  function update(){left=Math.max(0,end-Date.now());if(left<=0){stop();status.textContent="Time is up. Finish your sentence.";}draw();}
+  function reset(){stop();left=total*1000;status.textContent="";draw();}
+  start.onclick=function(){if(tick||left<=0)return;end=Date.now()+left;tick=setInterval(update,200);status.textContent="";draw();};
+  function hold(){if(!tick)return;left=Math.max(0,end-Date.now());stop();status.textContent="Paused";draw();}
+  pause.onclick=hold;again.onclick=reset;
+  timers.push({box:box,hold:hold});
+  draw();
+});
+
+/* Single-choice chip group */
+function choices(parent,key,values){
+  var row=el("div",{"class":"chips",role:"group"});
+  values.forEach(function(v){
+    var b=el("button",{type:"button","class":"chip","data-v":v,"aria-pressed":String(state[key]===v)},v);
+    b.onclick=function(){state[key]=state[key]===v?null:v;$$(".chip",row).forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.v===state[key]));});save();};
+    row.appendChild(b);
+  });
+  parent.appendChild(row);return row;
+}
+
+/* Error detective */
+var items=[
+ {type:"part",parts:["I","am agree","with this idea."],bad:1,fix:"I agree with this idea.",why:"“Agree” is already a verb, so it does not need “am”."},
+ {type:"choose",text:"People is spending too much time online.",opts:["The people is spending too much time online.","People are spending too much time online.","People is spend too much time online."],good:1,fix:"People are spending too much time online.",why:"“People” is plural, so use “are”."},
+ {type:"part",parts:["I","very like","travelling."],bad:1,fix:"I really like travelling.",why:"“Very” does not go directly before a verb like this. Use “really like”, or “like travelling very much”."},
+ {type:"choose",text:"It depends from the situation.",opts:["It depends on the situation.","It is depend on the situation.","It depends of the situation."],good:0,fix:"It depends on the situation.",why:"The verb “depend” is followed by “on”."},
+ {type:"part",parts:["I","have visited","London","last year."],bad:1,fix:"I visited London last year.",why:"“Last year” is a finished time, so use the past simple."},
+ {type:"choose",text:"He suggested me to try it.",opts:["He suggested me trying it.","He suggested to me to try it.","He suggested that I try it."],good:2,fix:"He suggested that I try it.",why:"“Suggest” is not followed by “me to”. Use “suggest that someone do something” or “suggest doing something”."}
+];
+state.det=state.det||{};
+var cur=0,det=$("#detective");
+function drawDetective(){
+  var it=items[cur],ans=state.det[cur],done=ans!==undefined;
+  det.textContent="";
+  det.appendChild(el("p",{"class":"eyebrow"},"Sentence "+(cur+1)+" of "+items.length));
+  det.appendChild(el("p",{},it.type==="part"?"Tap the part that is incorrect.":"Choose the correct version of this sentence."));
+  var line=el("div",{"class":"sentence"});
+  if(it.type==="part"){
+    it.parts.forEach(function(p,i){
+      var b=el("button",{type:"button","class":"part"},p);
+      if(done){b.disabled=true;if(i===it.bad)b.classList.add("right");else if(i===ans)b.classList.add("wrong");}
+      b.onclick=function(){answer(i);};
+      line.appendChild(b);line.appendChild(document.createTextNode(" "));
+    });
+    det.appendChild(line);
+  }else{
+    line.textContent=it.text;det.appendChild(line);
+    it.opts.forEach(function(o,i){
+      var b=el("button",{type:"button","class":"option"},o);
+      if(done){b.disabled=true;if(i===it.good)b.classList.add("right");else if(i===ans)b.classList.add("wrong");}
+      b.onclick=function(){answer(i);};
+      det.appendChild(b);
+    });
+  }
+  if(done){
+    var good=ans===(it.type==="part"?it.bad:it.good);
+    var a=el("div",{"class":"answer"});
+    a.appendChild(el("p",{},good?"Well noticed.":"Not quite. Look at the correction."));
+    var f=el("p");f.appendChild(el("b",{},it.fix));a.appendChild(f);
+    a.appendChild(el("p",{},it.why+" Now say the correct sentence aloud."));
+    det.appendChild(a);
+    var r=el("p",{style:"margin-top:1rem"}),t=el("button",{type:"button","class":"btn small"},"Try again");
+    t.onclick=function(){delete state.det[cur];save();drawDetective();};
+    r.appendChild(t);
+    if(cur<items.length-1){var n=el("button",{type:"button","class":"btn small primary",style:"margin-left:.5rem"},"Next sentence →");n.onclick=function(){cur++;drawDetective();};r.appendChild(n);}
+    det.appendChild(r);
+  }
+  var dots=el("div",{"class":"dots"});
+  items.forEach(function(_,i){
+    var d=el("button",{type:"button","aria-label":"Sentence "+(i+1),"aria-current":String(i===cur)},String(i+1));
+    if(state.det[i]!==undefined)d.className="seen";
+    d.onclick=function(){cur=i;drawDetective();};dots.appendChild(d);
+  });
+  det.appendChild(dots);
+}
+function answer(i){state.det[cur]=i;save();drawDetective();}
+drawDetective();
+
+state.problems=state.problems||[];
+["Verb forms","Subject–verb agreement","Word order","Prepositions","Incorrect word combinations","Sentence structure","Other"].forEach(function(p){
+  var b=el("button",{type:"button","class":"chip","aria-pressed":String(state.problems.indexOf(p)>-1)},p);
+  b.onclick=function(){var i=state.problems.indexOf(p);if(i>-1)state.problems.splice(i,1);else state.problems.push(p);b.setAttribute("aria-pressed",String(i<0));if(p==="Other")$("#otherBox").hidden=i>-1;save();};
+  $("#problems").appendChild(b);
+});
+$("#otherBox").hidden=state.problems.indexOf("Other")<0;
+
+/* Grammar repair */
+var repairs=[
+ ["I am living here since 2020.","I have lived here since 2020. / I have been living here since 2020.","For something that started in the past and continues now, use the present perfect (simple or continuous) with “since”."],
+ ["People doesn't understand this problem.","People don't understand this problem.","“People” is plural, so use “don't”."],
+ ["This option is more better.","This option is better.","“Better” is already comparative. Do not add “more”."],
+ ["I have went there several times.","I have been there several times.","After “have”, use a past participle. “Been” shows you went and came back."],
+ ["Although it was expensive, but I bought it.","Although it was expensive, I bought it.","“Although” already shows the contrast, so remove “but”."],
+ ["If I will have enough money, I will travel more.","If I have enough money, I will travel more.","For a real future possibility: if + present simple, then “will”."]
+];
+state.focus=state.focus||[];
+repairs.forEach(function(r,i){
+  var c=el("div",{"class":"card repair"});
+  c.appendChild(el("span",{"class":"tag"},"Today's focus"));
+  c.appendChild(el("p",{"class":"eyebrow"},"Card "+(i+1)));
+  c.appendChild(el("p",{"class":"wrongline"},r[0]));
+  var input=el("input",{type:"text",id:"fix"+i,"data-save":"","aria-label":"Your correction for card "+(i+1),placeholder:"Say it, or type your correction"});
+  c.appendChild(input);
+  var b=el("button",{type:"button","class":"btn small","aria-expanded":"false"},"Reveal answer");
+  var a=el("div",{"class":"answer"});a.hidden=true;
+  var p=el("p");p.appendChild(el("b",{},r[1]));a.appendChild(p);a.appendChild(el("p",{},r[2]));
+  b.onclick=function(){a.hidden=!a.hidden;b.textContent=a.hidden?"Reveal answer":"Hide answer";b.setAttribute("aria-expanded",String(!a.hidden));};
+  c.appendChild(b);c.appendChild(a);$("#repairs").appendChild(c);
+  c.classList.toggle("focus",state.focus.indexOf(i)>-1);
+  var l=el("label",{style:"display:flex;gap:.6rem;margin:.35rem 0"}),box=el("input",{type:"checkbox"});
+  box.checked=state.focus.indexOf(i)>-1;
+  box.onchange=function(){
+    if(box.checked){if(state.focus.length>=3){box.checked=false;$("#focusMsg").textContent="Three cards are already selected. Untick one first.";return;}state.focus.push(i);}
+    else state.focus.splice(state.focus.indexOf(i),1);
+    $("#focusMsg").textContent="";c.classList.toggle("focus",box.checked);save();
+  };
+  l.appendChild(box);l.appendChild(el("span",{},"Card "+(i+1)+": "+r[0]));$("#focusPick").appendChild(l);
+});
+$("#focusPick").appendChild(el("p",{id:"focusMsg","class":"status","aria-live":"polite"}));
+
+/* Sentence expansion */
+var bases=["I enjoy travelling.","Technology is useful.","Learning English is difficult.","Social media affects people."];
+var moveNames=["Reason","Contrast","Example","Consequence"];
+var prompts=[
+ [["Why do you enjoy it?","…, mainly because …"],["What is the downside?","Although it can be …, …"],["Which trip shows this?","For instance, when I went to …, …"],["What happens as a result?","…, which means that …"]],
+ [["Why is it useful?","… since it allows us to …"],["When is it unhelpful?","While it saves time, …"],["Which tool do you use?","A good example is …, which …"],["How does it change your life?","As a result, …"]],
+ [["What makes it hard?","… because …"],["Is any part easier or enjoyable?","Even though …, …"],["Which skill gives you trouble?","For example, I often struggle to …"],["What do you do because of this?","…, so I have to …"]],
+ [["Why does it affect them?","This is largely because …"],["Is the effect good and bad?","On the one hand …, but on the other …"],["Who have you seen affected?","Take …, for instance. …"],["What can this lead to?","This can lead to …"]]
+];
+var chosen=null;
+bases.forEach(function(s,i){
+  var b=el("button",{type:"button","class":"option","aria-pressed":"false"},s);
+  b.onclick=function(){
+    chosen=i;
+    $$("#picker .option").forEach(function(o){o.setAttribute("aria-pressed",String(o===b));});
+    $("#expander").hidden=false;$("#promptList").textContent="";
+    var m=$("#moves");m.textContent="";
+    moveNames.forEach(function(name,j){
+      var c=el("button",{type:"button","class":"chip","aria-pressed":"false"},"+ "+name);
+      var card=null;
+      c.onclick=function(){
+        if(card){card.remove();card=null;c.setAttribute("aria-pressed","false");return;}
+        card=el("div",{"class":"prompt"});card.appendChild(el("strong",{},name+": "+prompts[i][j][0]));
+        card.appendChild(el("div",{},"Try: “"+prompts[i][j][1]+"”"));
+        $("#promptList").appendChild(card);c.setAttribute("aria-pressed","true");
+      };
+      m.appendChild(c);
+    });
+    $("#expandText").value=state["exp"+i]||"";
+  };
+  $("#picker").appendChild(b);
+});
+$("#expandText").addEventListener("input",function(){if(chosen!==null){state["exp"+chosen]=this.value;save();}});
+
+/* Reflection */
+["Was it easier to organise your ideas?","Did you use more varied sentence structures?","Did you repeat fewer words?","Did you notice and correct any mistakes?","Did you feel more confident?"].forEach(function(q,i){
+  var r=el("div",{"class":"reflect"});r.appendChild(el("span",{},q));choices(r,"ref"+i,["Yes","A little","Not yet"]);$("#reflections").appendChild(r);
+});
+
+/* Ratings */
+["Grammar accuracy","Vocabulary range","Repetition","Fluency","Coherence"].forEach(function(name,i){
+  var c=el("div",{"class":"card rating"});c.appendChild(el("h3",{},name));
+  choices(c,"rate"+i,["Minor issue","Moderate issue","Major issue"]);
+  c.appendChild(el("label",{"class":"field","for":"note"+i},"Notes"));
+  c.appendChild(el("input",{type:"text",id:"note"+i,"data-save":"",placeholder:"One example or next step"}));
+  $("#ratings").appendChild(c);
+});
+
+/* Homework */
+var cols=["My original mistake","Correct version","My own example"];
+state.rows=state.rows||3;
+function bind(n){
+  if(n.type==="checkbox"){n.checked=!!state[n.id];n.addEventListener("change",function(){state[n.id]=n.checked;save();});}
+  else{n.value=state[n.id]||"";n.addEventListener("input",function(){state[n.id]=n.value;save();mirror();});}
+}
+function addRow(i){
+  var tr=el("tr");
+  cols.forEach(function(c,j){var td=el("td",{"data-label":c}),t=el("textarea",{id:"bank"+i+"_"+j,"aria-label":c+", row "+(i+1),rows:"2"});td.appendChild(t);tr.appendChild(td);bind(t);});
+  $("#bank").appendChild(tr);
+}
+["Describe your typical daily routine.","Describe a person who has influenced you.","How has technology changed the way people communicate?","Describe a place where you would enjoy living.","Describe an experience that taught you something important."].forEach(function(q,i){
+  var d=el("div",{"class":"day"});d.appendChild(el("div",{"class":"eyebrow"},"Day "+(i+1)));d.appendChild(el("p",{},q));
+  ["1. Identify one grammar mistake.","2. Identify one repeated word.","3. Find one sentence that could be improved.","4. Record the answer again."].forEach(function(s,j){
+    var l=el("label"),c=el("input",{type:"checkbox",id:"day"+i+"_"+j,"data-save":""});l.appendChild(c);l.appendChild(el("span",{},s));d.appendChild(l);
+  });
+  $("#days").appendChild(d);
+});
+function mirror(){$$("[data-mirror]").forEach(function(n){n.textContent=state[n.dataset.mirror]||"No keywords added.";});}
+$$("[data-save]").forEach(bind);
+for(var i=0;i<state.rows;i++)addRow(i);
+$("#addRow").onclick=function(){addRow(state.rows);state.rows++;save();};
+mirror();
+
+/* Navigation */
+var screens=$$(".screen"),at=0;
+screens.forEach(function(s,i){
+  var li=el("li"),b=el("button",{type:"button","aria-label":"Section "+(i+1)+": "+s.dataset.short},s.dataset.short);
+  b.appendChild(el("span",{},s.dataset.time));b.onclick=function(){go(i,true);};li.appendChild(b);$("#steps").appendChild(li);
+});
+function go(i,move){
+  at=Math.max(0,Math.min(screens.length-1,i));
+  timers.forEach(function(t){if(!screens[at].contains(t.box))t.hold();});
+  screens.forEach(function(s,j){s.classList.toggle("active",j===at);});
+  $$("#steps li").forEach(function(li,j){li.className=j===at?"now":j<at?"done":"";if(j===at)li.firstChild.setAttribute("aria-current","step");else li.firstChild.removeAttribute("aria-current");});
+  $("#counter").textContent="Section "+(at+1)+" of "+screens.length;
+  $("#prev").disabled=at===0;
+  $("#next").textContent=at===screens.length-1?"Back to start ↺":"Continue →";
+  $$("details.teacher").forEach(function(d){d.open=false;});
+  state.at=at;save();
+  if(move){window.scrollTo(0,0);$("h1",screens[at]).focus({preventScroll:true});}
+}
+$("#prev").onclick=function(){go(at-1,true);};
+$("#next").onclick=function(){go(at===screens.length-1?0:at+1,true);};
+$("#print").onclick=$("#print2").onclick=function(){window.print();};
+$("#clear").onclick=function(){
+  if(!window.confirm("Clear all notes, ratings and answers saved in this browser?"))return;
+  state={};try{localStorage.removeItem(KEY);}catch(e){}
+  location.reload();
+};
+go(state.at||0,false);
+})();
+</script>
+ <script src="../tracker.js"></script>
+</body>
+</html>
