@@ -217,7 +217,7 @@ const LESSONS = [
     description: "Practise IELTS Speaking with structured prompts, useful phrases, and exam tasks.",
     files: {
         lesson: "lessons/IELTS_Speaking_Student.html",
-        teacher's: "lessons/IELTS_Speaking_Teacher.html"
+        teacher: "lessons/IELTS_Speaking_Teacher.html"
     }
 },
 {
