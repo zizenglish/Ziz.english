@@ -209,13 +209,16 @@ const LESSONS = [
         description: "...",
         file: "lessons/Appearance.html"
     },
-   {
+    {
     title: "IELTS Speaking",
     level: "B2",
     type: "Speaking",
     category: "Exam",
     description: "Practise IELTS Speaking with structured prompts, useful phrases, and exam tasks.",
-    file: "lessons/IELTS_Speaking_Student.html",
+    files: {
+        lesson: "lessons/IELTS_Speaking_Student.html",
+        teacher's: "lessons/IELTS_Speaking_Teacher.html"
+    }
 },
 {
     title: "Control Test Prep: Conditionals, Clauses, Modals & -ed/-ing",
