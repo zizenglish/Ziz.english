@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C1 Speaking Practice Lab: Boundaries, Pressure &amp; Professional Communication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Sophisticated Editorial Palette */
+      --bg-linen: #F7F4EE;
+      --surface-paper: #FFFDF9;
+      --surface-tint: #EFEAE0;
+      --ink-navy: #1A222D;
+      --ink-muted: #525D6B;
+      --teal: #2B6B68;
+      --teal-dark: #1F514E;
+      --teal-soft: #E8F1F0;
+      --teal-border: #B7D2D0;
+      --terracotta: #B8543B;
+      --terracotta-dark: #96412C;
+      --terracotta-soft: #F9EBE7;
+      --terracotta-border: #E5BDB2;
+      --ochre-rule: #D8CBB8;
+      --ochre-gold: #9A7B4F;
+      --shadow-card: 0 10px 30px rgba(26, 34, 45, 0.055);
+      --shadow-sm: 0 2px 10px rgba(26, 34, 45, 0.04);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink-navy);
+      font-family: var(--sans);
+      line-height: 1.65;
+      padding-bottom: 84px;
+      border-top: 4px solid var(--teal);
+    }
+
+    /* --- STICKY TOP UTILITY BAR --- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--ochre-rule);
+      padding: 10px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lab-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .lab-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-navy);
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-paper);
+      border: 1px solid var(--ochre-rule);
+      border-radius: 7px;
+      padding: 4px 10px;
+    }
+
+    .timer-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .timer-readout {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .timer-readout.urgent {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .mini-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--ochre-rule);
+      background: var(--bg-linen);
+      color: var(--ink-navy);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .mini-btn.active-preset {
+      background: var(--ink-navy);
+      color: #ffffff;
+      border-color: var(--ink-navy);
+    }
+
+    .cue-drawer-btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--terracotta-border);
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .cue-drawer-btn:hover {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(26, 34, 45, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, var(--teal), var(--terracotta));
+      transition: width 0.25s ease;
+    }
+
+    /* --- TARGET LANGUAGE CUE DRAWER (BARE RETRIEVAL CHIPS ONLY) --- */
+    .cue-drawer {
+      display: none;
+      background: var(--surface-paper);
+      border-bottom: 1.5px solid var(--ochre-rule);
+      padding: 18px 24px 22px;
+      animation: fadeDown 0.18s ease;
+    }
+
+    .cue-drawer.open {
+      display: block;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cue-drawer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .cue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cue-header h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-navy);
+    }
+
+    .cue-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .cue-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .cue-group-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .retrieval-chip {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--ochre-rule);
+      background: var(--bg-linen);
+      color: var(--ink-navy);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .retrieval-chip:hover {
+      border-color: var(--teal);
+    }
+
+    .retrieval-chip.used {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .retrieval-chip.used::before {
+      content: "✓";
+      font-weight: 700;
+    }
+
+    .grammar-frame-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--terracotta-border);
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .grammar-frame-chip.used {
+      background: var(--terracotta);
+      color: #ffffff;
+      border-color: var(--terracotta);
+    }
+
+    .grammar-frame-chip.used::before {
+      content: "✓ ";
+      font-weight: 700;
+    }
+
+    /* --- MAIN WORKSPACE & STEP NAVIGATION --- */
+    .workspace {
+      max-width: 980px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .step-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--ochre-rule);
+    }
+
+    .step-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ochre-rule);
+      background: var(--surface-paper);
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill:hover {
+      border-color: var(--teal);
+      color: var(--ink-navy);
+    }
+
+    .step-pill.active {
+      background: var(--ink-navy);
+      color: #ffffff;
+      border-color: var(--ink-navy);
+    }
+
+    .step-pill.completed {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+    }
+
+    .step-pill.active.completed {
+      background: var(--teal-dark);
+      color: #ffffff;
+    }
+
+    /* --- SECTION PANELS --- */
+    .stage-panel {
+      display: none;
+      animation: panelFade 0.22s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ochre-rule);
+    }
+
+    .stage-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stage-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.12;
+    }
+
+    .duration-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-tint);
+      color: var(--ink-navy);
+      border: 1px solid var(--ochre-rule);
+      padding: 4px 11px;
+      border-radius: 5px;
+    }
+
+    .stage-brief {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      max-width: 78ch;
+    }
+
+    /* --- EDITORIAL SPEAKING TASK CARDS --- */
+    .speaking-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--ochre-rule);
+      border-top: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .speaking-card.terracotta-top {
+      border-top-color: var(--terracotta);
+    }
+
+    .card-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-linen);
+      border: 1px solid var(--ochre-rule);
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    .target-cue-banner {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 8px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .grammar-cue-banner {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      background: var(--terracotta-soft);
+      border: 1.5px solid var(--terracotta-border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .prompt-statement {
+      font-family: var(--serif);
+      font-size: clamp(23px, 3vw, 29px);
+      font-weight: 600;
+      line-height: 1.34;
+      color: var(--ink-navy);
+      margin-bottom: 20px;
+    }
+
+    .scenario-context {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--ink-navy);
+      background: var(--bg-linen);
+      border-left: 3.5px solid var(--ochre-gold);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 18px;
+    }
+
+    /* --- ACTIVITY TIMERS & CONTROLS --- */
+    .deck-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ochre-rule);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid, .btn-terracotta, .btn-outline {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-solid {
+      background: var(--teal);
+      color: #ffffff;
+      border: 1px solid var(--teal);
+    }
+
+    .btn-solid:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #ffffff;
+      border: 1px solid var(--terracotta);
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface-paper);
+      color: var(--ink-navy);
+      border: 1px solid var(--ochre-rule);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-navy);
+    }
+
+    .btn-outline.ticked {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .inline-timer-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--ochre-rule);
+      padding: 6px 12px;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dual-timer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* --- CHECKLISTS & ROLE-PLAY CARDS --- */
+    .checklist-panel {
+      background: var(--bg-linen);
+      border: 1px solid var(--ochre-rule);
+      border-radius: 9px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+
+    .checklist-panel h4 {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--surface-paper);
+      border: 1px solid var(--ochre-rule);
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.13s ease;
+    }
+
+    .check-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-row:hover {
+      border-color: var(--teal);
+    }
+
+    .check-row.checked {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      font-weight: 600;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ochre-gold);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .check-row.checked .check-box {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Role-Play Tabs & Teacher Card */
+    .rp-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .rp-tab {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--ochre-rule);
+      background: var(--surface-paper);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .rp-tab.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .teacher-role-drawer {
+      display: none;
+      margin-top: 16px;
+      background: var(--terracotta-soft);
+      border: 1.5px solid var(--terracotta-border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+
+    .teacher-role-drawer.open {
+      display: block;
+    }
+
+    .teacher-role-drawer h4 {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: var(--terracotta-dark);
+      margin-bottom: 8px;
+    }
+
+    .turn-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* --- SECTION 7: TEACHER PERFORMANCE TRACKER --- */
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-paper);
+      border: 1px solid var(--ochre-rule);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .rubric-table th {
+      text-align: left;
+      background: var(--ink-navy);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 14px;
+    }
+
+    .rubric-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ochre-rule);
+      vertical-align: middle;
+      font-size: 14.5px;
+    }
+
+    .rating-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rate-btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--ochre-rule);
+      background: var(--bg-linen);
+      color: var(--ink-navy);
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .rate-btn:hover {
+      border-color: var(--teal);
+    }
+
+    .rate-btn.sel-practice {
+      background: var(--terracotta);
+      color: #ffffff;
+      border-color: var(--terracotta);
+    }
+
+    .rate-btn.sel-developing {
+      background: var(--ochre-gold);
+      color: #ffffff;
+      border-color: var(--ochre-gold);
+    }
+
+    .rate-btn.sel-confident {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .field-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--ochre-rule);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .field-card label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    textarea.ed-textarea, input.ed-input {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--ochre-rule);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--ink-navy);
+      outline: none;
+    }
+
+    textarea.ed-textarea:focus, input.ed-input:focus {
+      border-color: var(--teal);
+    }
+
+    .target-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .summary-preview {
+      display: none;
+      margin-top: 16px;
+      background: var(--surface-tint);
+      border: 1px solid var(--ochre-rule);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      color: var(--ink-navy);
+    }
+
+    .summary-preview.open {
+      display: block;
+    }
+
+    /* --- BOTTOM STAGE NAVIGATION --- */
+    .stage-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--ochre-rule);
+    }
+
+    @media (max-width: 820px) {
+      .cue-grid, .dual-timer-row, .feedback-grid {
+        grid-template-columns: 1fr;
+      }
+      .speaking-card {
+        padding: 22px 18px;
+      }
+      .topbar {
+        padding: 10px 14px;
+      }
+    }
+
+    /* --- PRINT-FRIENDLY STYLING --- */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        border-top: none;
+        padding-bottom: 0;
+      }
+      .topbar, .step-rail, .stage-footer-nav, .deck-controls button, .cue-drawer-btn, .inline-timer-strip button {
+        display: none !important;
+      }
+      .stage-panel {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 28px;
+      }
+      .cue-drawer {
+        display: block !important;
+        border: 1px solid #cccccc;
+        margin-bottom: 20px;
+      }
+      .speaking-card {
+        box-shadow: none;
+        border: 1px solid #999999;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP UTILITY BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <span class="lab-badge">CEFR C1 • Speaking Lab</span>
+        <span class="lab-title">Boundaries, Pressure &amp; Professional Communication</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="session-timer-box" title="Overall 1-to-1 Session Pacing Timer">
+          <span class="timer-tag">Session</span>
+          <span class="timer-readout" id="sessionClock">60:00</span>
+          <button type="button" class="mini-btn active-preset" id="preset60" onclick="setSessionPreset(60)">60m</button>
+          <button type="button" class="mini-btn" id="preset75" onclick="setSessionPreset(75)">75m</button>
+          <button type="button" class="mini-btn" onclick="startTimer('session')">▶</button>
+          <button type="button" class="mini-btn" onclick="pauseTimer('session')">Ⅱ</button>
+          <button type="button" class="mini-btn" onclick="resetTimer('session')">↺</button>
+        </div>
+
+        <button type="button" class="cue-drawer-btn" onclick="toggleCueDrawer()">
+          🗂️ Target Language Cue Bank (<span id="globalUsedCount">0</span>/14)
+        </button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="stageProgressFill"></div></div>
+  </header>
+
+  <!-- COLLAPSIBLE TARGET LANGUAGE RETRIEVAL DRAWER (BARE CUES ONLY — NO DEFINITIONS OR EXPLANATIONS) -->
+  <section class="cue-drawer" id="cueDrawer" aria-label="Target language retrieval bank">
+    <div class="cue-drawer-inner">
+      <div class="cue-header">
+        <h3>Live Target Language Retrieval Tracker</h3>
+        <span class="cue-sub">Click any expression or structural frame as the student uses it naturally during speaking tasks.</span>
+      </div>
+      <div class="cue-grid">
+        <div>
+          <span class="cue-group-label">10 Target Expressions (Click to tick off)</span>
+          <div class="chip-wrap" id="drawerLexisWrap"></div>
+        </div>
+        <div>
+          <span class="cue-group-label">4 Target Grammatical Structures</span>
+          <div class="chip-wrap" id="drawerGrammarWrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- STEP NAVIGATION RAIL -->
+    <nav class="step-rail" aria-label="Lesson stages">
+      <button type="button" class="step-pill active" data-step="0" onclick="goToStep(0)">1. Quick Response (8m)</button>
+      <button type="button" class="step-pill" data-step="1" onclick="goToStep(1)">2. Complete Situation (10m)</button>
+      <button type="button" class="step-pill" data-step="2" onclick="goToStep(2)">3. Grammar Pressure (10m)</button>
+      <button type="button" class="step-pill" data-step="3" onclick="goToStep(3)">4. 2-Min Opinion (10m)</button>
+      <button type="button" class="step-pill" data-step="4" onclick="goToStep(4)">5. Role-Play (15m)</button>
+      <button type="button" class="step-pill" data-step="5" onclick="goToStep(5)">6. Final Challenge (10m)</button>
+      <button type="button" class="step-pill" data-step="6" onclick="goToStep(6)">7. Performance Tracker</button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 1: QUICK RESPONSE CHALLENGE (8 MINS)                       -->
+    <!-- =================================================================== -->
+    <section class="stage-panel active" id="step-0">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Activity 01 • Controlled Oral Retrieval</span>
+          <h1>Say It Without Hesitating</h1>
+        </div>
+        <span class="duration-pill">8 minutes • 45s per prompt</span>
+      </div>
+      <p class="stage-brief">Respond aloud immediately using the target expression displayed on the card. Aim for a natural, complete spoken reaction without pausing to plan a script.</p>
+
+      <div class="speaking-card">
+        <div class="card-meta-bar">
+          <span class="card-counter" id="act1Counter">Prompt 1 of 10</span>
+          <div class="inline-timer-strip">
+            <span class="timer-tag">Speak</span>
+            <span class="timer-readout" id="act1Clock">00:45</span>
+            <button type="button" class="mini-btn" onclick="startTimer('act1')">Start</button>
+            <button type="button" class="mini-btn" onclick="pauseTimer('act1')">Pause</button>
+            <button type="button" class="mini-btn" onclick="resetTimer('act1')">Reset</button>
+          </div>
+        </div>
+
+        <div class="target-cue-banner" id="act1Expression">strong-arm somebody into doing something</div>
+        <p class="prompt-statement" id="act1Prompt">Someone keeps asking you to take on extra work. What would you say?</p>
+
+        <div class="deck-controls">
+          <div class="btn-group">
+            <button type="button" class="btn-outline" onclick="navAct1(-1)">← Previous Card</button>
+            <button type="button" class="btn-outline" onclick="navAct1(1)">Next Card →</button>
+            <button type="button" class="btn-terracotta" onclick="randomAct1()">🎲 Random Prompt</button>
+          </div>
+          <button type="button" class="btn-outline" id="act1TickBtn" onclick="toggleAct1Used()">Mark Expression Used</button>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <span style="font-size:13px; color:var(--ink-muted);">Stage 1 of 7</span>
+        <button type="button" class="btn-solid" onclick="goToStep(1)">Continue to Activity 2 →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 2: COMPLETE THE SITUATION (10 MINS)                        -->
+    <!-- =================================================================== -->
+    <section class="stage-panel" id="step-1">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Activity 02 • Situational Fluency</span>
+          <h1>What Would You Actually Say?</h1>
+        </div>
+        <span class="duration-pill">10 minutes • 30–45s prep + 60–90s speaking</span>
+      </div>
+      <p class="stage-brief">Take 30–45 seconds to gather your thoughts, then speak directly to the person in the scenario for 60–90 seconds. Weave the suggested expressions naturally into your response.</p>
+
+      <div class="speaking-card terracotta-top">
+        <div class="card-meta-bar">
+          <span class="card-counter" id="act2Counter">Scenario 1 of 8</span>
+          <span class="card-counter" id="act2Theme" style="color:var(--terracotta-dark);">1. Extra Responsibilities</span>
+        </div>
+
+        <div class="scenario-context" id="act2Scenario">
+          During a weekly catch-up, a senior colleague casually suggests that you take over client onboarding for two new accounts because “you always handle details so smoothly,” even though your workload is already at full capacity.
+        </div>
+
+        <div class="dual-timer-row">
+          <div class="inline-timer-strip" style="justify-content:space-between;">
+            <div>
+              <span class="timer-tag">Prep</span>
+              <span class="timer-readout" id="act2PrepClock">00:30</span>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="mini-btn" onclick="setAct2Prep(30)">30s</button>
+              <button type="button" class="mini-btn" onclick="setAct2Prep(45)">45s</button>
+              <button type="button" class="mini-btn" onclick="startTimer('act2Prep')">▶</button>
+              <button type="button" class="mini-btn" onclick="pauseTimer('act2Prep')">Ⅱ</button>
+              <button type="button" class="mini-btn" onclick="resetTimer('act2Prep')">↺</button>
+            </div>
+          </div>
+
+          <div class="inline-timer-strip" style="justify-content:space-between;">
+            <div>
+              <span class="timer-tag">Respond</span>
+              <span class="timer-readout" id="act2SpeakClock">01:15</span>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="mini-btn" onclick="setAct2Speak(60)">60s</button>
+              <button type="button" class="mini-btn" onclick="setAct2Speak(90)">90s</button>
+              <button type="button" class="mini-btn" onclick="startTimer('act2Speak')">▶</button>
+              <button type="button" class="mini-btn" onclick="pauseTimer('act2Speak')">Ⅱ</button>
+              <button type="button" class="mini-btn" onclick="resetTimer('act2Speak')">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <span class="cue-group-label">Target Expressions to Incorporate (Click as used)</span>
+          <div class="chip-wrap" id="act2TargetChips"></div>
+        </div>
+
+        <div class="deck-controls">
+          <div class="btn-group">
+            <button type="button" class="btn-outline" onclick="navAct2(-1)">← Previous Scenario</button>
+            <button type="button" class="btn-outline" onclick="navAct2(1)">Next Scenario →</button>
+          </div>
+          <button type="button" class="btn-terracotta" onclick="randomAct2()">🎲 Random Scenario</button>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button type="button" class="btn-outline" onclick="goToStep(0)">← Previous</button>
+        <button type="button" class="btn-solid" onclick="goToStep(2)">Continue to Activity 3 →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 3: GRAMMAR UNDER PRESSURE (10 MINS)                        -->
+    <!-- =================================================================== -->
+    <section class="stage-panel" id="step-2">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Activity 03 • Syntactic Agility</span>
+          <h1>Make Your Point More Sophisticated</h1>
+        </div>
+        <span class="duration-pill">10 minutes • Extended oral responses</span>
+      </div>
+      <p class="stage-brief">Deliver a full, well-developed spoken response (3–5 sentences) that incorporates the grammatical frame shown on the card. Do not stop at a single isolated sentence.</p>
+
+      <div class="speaking-card">
+        <div class="card-meta-bar">
+          <span class="card-counter" id="act3Counter">Prompt 1 of 8</span>
+          <div class="inline-timer-strip">
+            <span class="timer-tag">Speak</span>
+            <span class="timer-readout" id="act3Clock">01:00</span>
+            <button type="button" class="mini-btn" onclick="startTimer('act3')">Start</button>
+            <button type="button" class="mini-btn" onclick="pauseTimer('act3')">Pause</button>
+            <button type="button" class="mini-btn" onclick="resetTimer('act3')">Reset</button>
+          </div>
+        </div>
+
+        <div class="grammar-cue-banner" id="act3Frame">Much as + subject + verb</div>
+        <p class="prompt-statement" id="act3Prompt">Your colleague asks you to help with a project, but you are already overwhelmed. Respond politely.</p>
+
+        <div class="deck-controls">
+          <div class="btn-group">
+            <button type="button" class="btn-outline" onclick="navAct3(-1)">← Previous Prompt</button>
+            <button type="button" class="btn-outline" onclick="navAct3(1)">Next Prompt →</button>
+            <button type="button" class="btn-terracotta" onclick="randomAct3()">🎲 Random Prompt</button>
+          </div>
+          <button type="button" class="btn-outline" id="act3TickBtn" onclick="toggleAct3Used()">Mark Structure Used</button>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button type="button" class="btn-outline" onclick="goToStep(1)">← Previous</button>
+        <button type="button" class="btn-solid" onclick="goToStep(3)">Continue to Activity 4 →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 4: TWO-MINUTE OPINION CHALLENGE (10 MINS)                  -->
+    <!-- =================================================================== -->
+    <section class="stage-panel" id="step-3">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Activity 04 • Extended Argumentation</span>
+          <h1>Take a Position</h1>
+        </div>
+        <span class="duration-pill">10 minutes • 90–120 seconds per turn</span>
+      </div>
+      <p class="stage-brief">Take a clear stance on the statement below. Speak continuously for 90–120 seconds, supporting your view with a concrete example and addressing a counterargument.</p>
+
+      <div class="speaking-card terracotta-top">
+        <div class="card-meta-bar">
+          <span class="card-counter" id="act4Counter">Statement 1 of 6</span>
+          <div class="inline-timer-strip">
+            <span class="timer-tag">Opinion</span>
+            <span class="timer-readout" id="act4Clock">02:00</span>
+            <button type="button" class="mini-btn" onclick="setAct4Duration(90)">90s</button>
+            <button type="button" class="mini-btn" onclick="setAct4Duration(120)">120s</button>
+            <button type="button" class="mini-btn" onclick="startTimer('act4')">Start</button>
+            <button type="button" class="mini-btn" onclick="pauseTimer('act4')">Pause</button>
+            <button type="button" class="mini-btn" onclick="resetTimer('act4')">Reset</button>
+          </div>
+        </div>
+
+        <p class="prompt-statement" id="act4Statement">“Saying yes to every request is a sign of professionalism.”</p>
+
+        <div class="checklist-panel" id="act4Checklist">
+          <h4>Oral Delivery Checklist (Tick as achieved)</h4>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Clear stance stated and justified</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Used at least two target expressions</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Used at least one of the four grammatical structures</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Included a concrete workplace or everyday example</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Addressed a possible counterargument</div>
+        </div>
+
+        <div class="deck-controls" style="margin-top:18px;">
+          <div class="btn-group">
+            <button type="button" class="btn-outline" onclick="navAct4(-1)">← Previous Statement</button>
+            <button type="button" class="btn-outline" onclick="navAct4(1)">Next Statement →</button>
+          </div>
+          <button type="button" class="btn-terracotta" onclick="randomAct4()">🎲 Random Statement</button>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button type="button" class="btn-outline" onclick="goToStep(2)">← Previous</button>
+        <button type="button" class="btn-solid" onclick="goToStep(4)">Continue to Activity 5 →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 5: ROLE-PLAY: THE DIFFICULT CONVERSATION (15 MINS)         -->
+    <!-- =================================================================== -->
+    <section class="stage-panel" id="step-4">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Activity 05 • Interactive Negotiation</span>
+          <h1>Choose Your Words Carefully</h1>
+        </div>
+        <span class="duration-pill">15 minutes • Live 1-to-1 Role-Play</span>
+      </div>
+      <p class="stage-brief">Select a scenario below. The student reads their briefing and initiates the conversation; the teacher opens the Teacher Role Card to push back across at least three spontaneous turns.</p>
+
+      <div class="rp-selector">
+        <button type="button" class="rp-tab active" data-rp="0" onclick="selectRoleplay(0)">Scenario A: The Overloaded Employee</button>
+        <button type="button" class="rp-tab" data-rp="1" onclick="selectRoleplay(1)">Scenario B: The Unreasonable Client</button>
+        <button type="button" class="rp-tab" data-rp="2" onclick="selectRoleplay(2)">Scenario C: The Unspoken Workplace Rules</button>
+      </div>
+
+      <div class="speaking-card">
+        <div class="card-meta-bar">
+          <span class="card-counter" id="rpBadge">Scenario A • Manager &amp; Employee</span>
+          <div class="inline-timer-strip">
+            <span class="timer-tag">Role-Play</span>
+            <span class="timer-readout" id="act5Clock">04:00</span>
+            <button type="button" class="mini-btn" onclick="startTimer('act5')">Start</button>
+            <button type="button" class="mini-btn" onclick="pauseTimer('act5')">Pause</button>
+            <button type="button" class="mini-btn" onclick="resetTimer('act5')">Reset</button>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--serif); font-size:26px; margin-bottom:10px;" id="rpTitle">Scenario A: The Overloaded Employee</h3>
+        <div class="scenario-context" id="rpStudentBrief"></div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-terracotta" onclick="toggleTeacherRoleCard()">🎭 Show / Hide Teacher Role Card</button>
+        </div>
+
+        <div class="teacher-role-drawer" id="teacherRoleDrawer">
+          <h4 id="rpTeacherTitle">Teacher Role Card</h4>
+          <p style="font-size:14px; margin-bottom:6px;"><b>Attitude &amp; Objective:</b> <span id="rpTeacherAttitude"></span></p>
+          <p style="font-size:13.5px; font-weight:700; color:var(--terracotta-dark); margin-top:10px;">Conversational Turn Prompts / Pushbacks (Steer the student across 3+ turns):</p>
+          <ol class="turn-list" id="rpTeacherTurns"></ol>
+        </div>
+
+        <div class="checklist-panel" id="act5Checklist">
+          <h4>Teacher Live Observation Checklist</h4>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Naturally used at least 3 target vocabulary expressions</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Naturally used at least 2 target grammatical structures</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Maintained diplomatic tone without caving in</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Handled 3+ spontaneous conversational turns smoothly</div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button type="button" class="btn-outline" onclick="goToStep(3)">← Previous</button>
+        <button type="button" class="btn-solid" onclick="goToStep(5)">Continue to Activity 6 →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 6: FINAL SPEAKING CHALLENGE (10 MINS)                      -->
+    <!-- =================================================================== -->
+    <section class="stage-panel" id="step-5">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Activity 06 • Capstone Synthesis</span>
+          <h1>Can You Use It Naturally?</h1>
+        </div>
+        <span class="duration-pill">10 minutes • 2–3 minute monologue</span>
+      </div>
+      <p class="stage-brief">Deliver an extended, structured C1 response lasting 2–3 minutes. Integrate your target lexis and syntax organically as you build your argument.</p>
+
+      <div class="speaking-card terracotta-top">
+        <div class="card-meta-bar">
+          <span class="card-counter">Final Extended Turn</span>
+          <div class="inline-timer-strip">
+            <span class="timer-tag">Monologue</span>
+            <span class="timer-readout" id="act6Clock">02:30</span>
+            <button type="button" class="mini-btn" onclick="setAct6Duration(120)">2m</button>
+            <button type="button" class="mini-btn" onclick="setAct6Duration(180)">3m</button>
+            <button type="button" class="mini-btn" onclick="startTimer('act6')">Start</button>
+            <button type="button" class="mini-btn" onclick="pauseTimer('act6')">Pause</button>
+            <button type="button" class="mini-btn" onclick="resetTimer('act6')">Reset</button>
+          </div>
+        </div>
+
+        <p class="prompt-statement">
+          “Some people believe that professional success depends on being flexible and accommodating, while others argue that knowing when to say no is equally important. To what extent do you agree?”
+        </p>
+
+        <div style="margin-bottom:16px;">
+          <span class="cue-group-label">Live Retrieval Counter — Expressions Used: <strong id="finalLexisCount">0</strong> / 5+ target</span>
+          <div class="chip-wrap" id="finalLexisTracker"></div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <span class="cue-group-label">Live Retrieval Counter — Structures Used: <strong id="finalGrammarCount">0</strong> / 3+ target</span>
+          <div class="chip-wrap" id="finalGrammarTracker"></div>
+        </div>
+
+        <div class="checklist-panel" id="act6Checklist">
+          <h4>Post-Response Self-Assessment Checklist</h4>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Used at least 5 of the 10 target vocabulary expressions</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Used at least 3 of the 4 target grammatical structures</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Included a concrete real or hypothetical example</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Presented and addressed a clear counterargument</div>
+          <div class="check-row" onclick="toggleCheckRow(this)"><span class="check-box"></span> Finished with a decisive, well-framed conclusion</div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button type="button" class="btn-outline" onclick="goToStep(4)">← Previous</button>
+        <button type="button" class="btn-solid" onclick="goToStep(6)">Continue to Performance Tracker →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 7: SPEAKING PERFORMANCE TRACKER (TEACHER FEEDBACK PANEL)    -->
+    <!-- =================================================================== -->
+    <section class="stage-panel" id="step-6">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Teacher Assessment • Post-Lesson Evaluation</span>
+          <h1>Speaking Performance Tracker</h1>
+        </div>
+        <span class="duration-pill">1-to-1 Diagnostic Summary</span>
+      </div>
+      <p class="stage-brief">Select a performance level for each C1 speaking criterion, note memorable phrasing or areas for refinement, and set three actionable targets for the next session.</p>
+
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th style="width:44%;">Assessment Criterion</th>
+            <th style="width:56%;">Performance Level</th>
+          </tr>
+        </thead>
+        <tbody id="rubricTableBody"></tbody>
+      </table>
+
+      <div class="feedback-grid">
+        <div class="field-card">
+          <label for="teacherNotesField">Teacher Notes &amp; Emergent Language</label>
+          <textarea id="teacherNotesField" class="ed-textarea" rows="6" placeholder="Record strong C1 formulations used spontaneously, pronunciation/intonation observations, or moments of hesitation..."></textarea>
+        </div>
+
+        <div class="field-card">
+          <label>Three Personal Targets for Next Lesson</label>
+          <div class="target-inputs">
+            <input type="text" class="ed-input" id="target1" placeholder="1. e.g., Deploy inverted conditionals without pausing..." />
+            <input type="text" class="ed-input" id="target2" placeholder="2. e.g., Reduce hedging fillers when stating boundaries..." />
+            <input type="text" class="ed-input" id="target3" placeholder="3. e.g., Integrate 'nip in the bud' &amp; 'tacit agreement'..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn-solid" onclick="buildFeedbackSummary()">📋 Generate &amp; Copy Feedback Summary</button>
+        <button type="button" class="btn-outline" onclick="window.print()">🖨️ Print Lab Summary</button>
+      </div>
+
+      <pre class="summary-preview" id="summaryPreview"></pre>
+
+      <div class="stage-footer-nav">
+        <button type="button" class="btn-outline" onclick="goToStep(5)">← Previous</button>
+        <span style="font-size:13px; font-weight:600; color:var(--teal-dark);">End of C1 Speaking Practice Lab</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       DATA REPOSITORY (STRICTLY TARGET LANGUAGE & SPEAKING PROMPTS ONLY)
+       ========================================================================= */
+    const TARGET_EXPRESSIONS = [
+      "strong-arm somebody into doing something",
+      "be lumbered with something",
+      "cave in (to pressure)",
+      "overextend oneself",
+      "hold one's ground",
+      "nip something in the bud",
+      "hedge (around an issue)",
+      "a polite brush-off",
+      "harbour resentment",
+      "a tacit agreement"
+    ];
+
+    const TARGET_STRUCTURES = [
+      "Much as + subject + verb",
+      "Were + subject + to + infinitive",
+      "Far from + -ing / noun",
+      "It is not so much X as Y"
+    ];
+
+    const ACT1_PROMPTS = [
+      { expr: "strong-arm somebody into doing something", prompt: "Someone keeps asking you to take on extra work. What would you say?" },
+      { expr: "be lumbered with something", prompt: "You are repeatedly given tasks nobody else wants to do. How would you describe the situation?" },
+      { expr: "cave in (to pressure)", prompt: "Your manager keeps pressuring you to accept an unrealistic deadline. What might happen?" },
+      { expr: "overextend oneself", prompt: "You have agreed to too many responsibilities. What would you admit?" },
+      { expr: "hold one's ground", prompt: "A colleague challenges your professional decision. How would you respond?" },
+      { expr: "nip something in the bud", prompt: "Someone repeatedly interrupts your work with small requests. How could you prevent this pattern?" },
+      { expr: "hedge (around an issue)", prompt: "Your manager avoids answering a direct question. How would you describe their behaviour?" },
+      { expr: "a polite brush-off", prompt: "Someone rejects your proposal without openly saying no. What might that be?" },
+      { expr: "harbour resentment", prompt: "You keep agreeing to things that make you unhappy. What feelings might develop?" },
+      { expr: "a tacit agreement", prompt: "Your team follows an expectation that nobody has ever officially discussed. What would you call it?" }
+    ];
+
+    const ACT2_SCENARIOS = [
+      {
+        theme: "1. Extra Responsibilities",
+        text: "During a weekly catch-up, a senior colleague casually suggests that you take over client onboarding for two new accounts because “you always handle details so smoothly,” even though your workload is already at full capacity.",
+        cues: ["overextend oneself", "hold one's ground", "strong-arm somebody into doing something"]
+      },
+      {
+        theme: "2. Unrealistic Deadline",
+        text: "Late on Wednesday afternoon, a project sponsor asks you to move a major product deliverable forward from next Tuesday to Friday morning, insisting that “a quick push” will get it done.",
+        cues: ["cave in (to pressure)", "hold one's ground"]
+      },
+      {
+        theme: "3. Unwanted Administrative Task",
+        text: "Every month, the tedious compliance audit and data clean-up seem to land on your desk because other team members claim they are “too swamped with client calls.” You are speaking to your team lead about it.",
+        cues: ["be lumbered with something", "harbour resentment"]
+      },
+      {
+        theme: "4. Evasive Colleague",
+        text: "You need a firm sign-off from a department head before your team can proceed, but for three days they have replied with vague comments like “Let's revisit this soon.” You catch them on a quick call.",
+        cues: ["hedge (around an issue)", "a polite brush-off"]
+      },
+      {
+        theme: "5. Unhealthy Habit Early On",
+        text: "A new client has started messaging you on your personal number after 9:00 PM with “quick questions” about minor design tweaks. It has happened twice this week. Address it now.",
+        cues: ["nip something in the bud", "a tacit agreement"]
+      },
+      {
+        theme: "6. Managing Too Many Commitments",
+        text: "You agreed to mentor two new hires, lead an internal committee, and manage your core accounts this quarter. Now your quality of work is slipping. Speak candidly with your manager.",
+        cues: ["overextend oneself", "cave in (to pressure)", "harbour resentment"]
+      },
+      {
+        theme: "7. Indirect Refusal",
+        text: "You pitched a cross-team improvement initiative, and the director replied, “Interesting angle—let's keep that on the back burner for Q4.” Respond diplomatically to clarify where things actually stand.",
+        cues: ["a polite brush-off", "hedge (around an issue)"]
+      },
+      {
+        theme: "8. Unspoken Team Expectations",
+        text: "In your department, nobody ever asks people to skip lunch or stay logged in late, yet everyone visibly does so, and anyone leaving on time gets subtle looks. Bring this up in a team retrospective.",
+        cues: ["a tacit agreement", "harbour resentment", "nip something in the bud"]
+      }
+    ];
+
+    const ACT3_PROMPTS = [
+      { frame: "Much as + subject + verb", prompt: "Your colleague asks you to help with a project, but you are already overwhelmed. Respond politely." },
+      { frame: "Much as + subject + verb", prompt: "You appreciate your manager's trust, but you cannot accept another responsibility. Explain your position." },
+      { frame: "Were + subject + to + infinitive", prompt: "Explain what would happen if your company accepted every client's request." },
+      { frame: "Were + subject + to + infinitive", prompt: "Discuss the consequences if employees stopped setting boundaries." },
+      { frame: "Far from + -ing / noun", prompt: "Someone accuses you of being unhelpful because you refuse extra work. Respond." },
+      { frame: "Far from + -ing / noun", prompt: "Explain why setting boundaries is not selfish or unprofessional." },
+      { frame: "It is not so much X as Y", prompt: "Explain why you disagree with a colleague's interpretation of a workplace conflict." },
+      { frame: "It is not so much X as Y", prompt: "Clarify why a project is delayed without blaming anyone." }
+    ];
+
+    const ACT4_STATEMENTS = [
+      "Saying yes to every request is a sign of professionalism.",
+      "Employees should never be expected to work outside their contracted hours.",
+      "Refusing additional responsibilities can damage your career.",
+      "Workplace expectations should always be explicitly communicated.",
+      "People who avoid confrontation often create bigger problems.",
+      "Being diplomatic is sometimes just another way of avoiding honesty."
+    ];
+
+    const ROLEPLAY_SCENARIOS = [
+      {
+        badge: "Scenario A • Manager & Employee",
+        title: "Scenario A: The Overloaded Employee",
+        brief: "<b>Your Role (Employee):</b> You are already leading two major deliverables and covering a colleague's leave. Your manager calls you in to ask if you can take over an urgent new client project starting Monday. Refuse diplomatically while protecting your working relationship and proposing a realistic path forward.",
+        teacherTitle: "Teacher Role Card: The Pressured Manager",
+        attitude: "Urgent, persuasive, slightly stressed by upper management, but ultimately reasonable if the employee presents clear trade-offs.",
+        turns: [
+          "<b>Turn 1 (Opening ask):</b> “I know you're busy, but you're the only one I trust with this client. Can you take this on starting Monday?”",
+          "<b>Turn 2 (Minimising &amp; subtle pressure):</b> “It really shouldn't take more than a few extra hours a week—and it would look great before your annual review.”",
+          "<b>Turn 3 (Testing resolve):</b> “If you don't take it, I'll have to hand it to someone junior and risk losing the account. Surely you can squeeze it in?”",
+          "<b>Turn 4 (Negotiation pivot):</b> “Alright, if you can't do everything, what would need to move or be reprioritised so this doesn't fall through the cracks?”"
+        ]
+      },
+      {
+        badge: "Scenario B • Project Manager & Client",
+        title: "Scenario B: The Unreasonable Client",
+        brief: "<b>Your Role (Project Manager):</b> You are mid-way through a fixed-scope project. The client has called to request three substantial new features while insisting that the original launch date and budget remain unchanged. Hold your ground calmly and negotiate realistic conditions.",
+        teacherTitle: "Teacher Role Card: The Demanding Client",
+        attitude: "Assertive, impatient, accustomed to getting concessions by pushing vendors hard.",
+        turns: [
+          "<b>Turn 1 (Scope creep):</b> “We've decided we need custom reporting, a new dashboard, and mobile export included before Friday's launch.”",
+          "<b>Turn 2 (Pushing back on timeline):</b> “Moving the launch date isn't an option for us. Other agencies we've worked with always found a way to make it happen.”",
+          "<b>Turn 3 (Accusation of inflexibility):</b> “Honestly, it feels like you're being rigid rather than thinking like a true partner here.”",
+          "<b>Turn 4 (Conditional compromise):</b> “Fine—if we keep Friday's launch for the core build, how quickly could Phase 2 cover the rest?”"
+        ]
+      },
+      {
+        badge: "Scenario C • Team Member & Team Lead",
+        title: "Scenario C: The Unspoken Workplace Rules",
+        brief: "<b>Your Role (Team Member):</b> Over the past few months, an unspoken habit has formed in your team: everyone replies to Slack messages and emails throughout the weekend, even though contracts are Monday–Friday. Raise this issue with your team lead constructively without sounding bitter or confrontational.",
+        teacherTitle: "Teacher Role Card: The Well-Meaning Team Lead",
+        attitude: "Initially defensive and unaware of the pressure created, claiming “nobody is forced to reply,” before gradually acknowledging the dynamic.",
+        turns: [
+          "<b>Turn 1 (Deflecting):</b> “I appreciate you bringing this up, though to be fair, nobody has ever required anyone to answer messages on weekends.”",
+          "<b>Turn 2 (Downplaying impact):</b> “People just check in when it suits them—it's flexibility, not an obligation. Why make a formal rule out of it?”",
+          "<b>Turn 3 (Exploring consequences):</b> “Do you really think people feel pressured, or are you overthinking a few enthusiastic team members?”",
+          "<b>Turn 4 (Constructive resolution):</b> “That's a fair point. What norm or communication boundary would you suggest we agree on as a team?”"
+        ]
+      }
+    ];
+
+    const RUBRIC_CRITERIA = [
+      "Natural use of target vocabulary",
+      "Accuracy of target grammatical structures",
+      "Fluency and hesitation",
+      "Ability to develop and support ideas",
+      "Naturalness and appropriacy of expressions",
+      "Ability to respond spontaneously"
+    ];
+
+    /* =========================================================================
+       STATE & INITIALISATION
+       ========================================================================= */
+    const state = {
+      currentStep: 0,
+      visitedSteps: new Set([0]),
+      usedLexis: new Set(),
+      usedGrammar: new Set(),
+      act1Index: 0,
+      act2Index: 0,
+      act3Index: 0,
+      act4Index: 0,
+      rpIndex: 0,
+      rubricRatings: {}
+    };
+
+    function init() {
+      renderCueDrawer();
+      renderFinalChallengeTrackers();
+      renderRubricTable();
+      renderAct1();
+      renderAct2();
+      renderAct3();
+      renderAct4();
+      selectRoleplay(0);
+    }
+
+    /* =========================================================================
+       NAVIGATION & PROGRESS
+       ========================================================================= */
+    function goToStep(stepIdx) {
+      state.currentStep = stepIdx;
+      state.visitedSteps.add(stepIdx);
+
+      document.querySelectorAll('.stage-panel').forEach((panel, idx) => {
+        panel.classList.toggle('active', idx === stepIdx);
+      });
+
+      document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+        pill.classList.toggle('active', idx === stepIdx);
+        pill.classList.toggle('completed', state.visitedSteps.has(idx) && idx !== stepIdx);
+      });
+
+      const pct = ((stepIdx + 1) / 7) * 100;
+      document.getElementById('stageProgressFill').style.width = pct + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       TARGET LANGUAGE RETRIEVAL TRACKING (SYNCED ACROSS DRAWER & CARDS)
+       ========================================================================= */
+    function toggleCueDrawer() {
+      document.getElementById('cueDrawer').classList.toggle('open');
+    }
+
+    function toggleLexisUsed(expr) {
+      if (state.usedLexis.has(expr)) state.usedLexis.delete(expr);
+      else state.usedLexis.add(expr);
+      syncAllLanguageChips();
+    }
+
+    function toggleGrammarUsed(frame) {
+      if (state.usedGrammar.has(frame)) state.usedGrammar.delete(frame);
+      else state.usedGrammar.add(frame);
+      syncAllLanguageChips();
+    }
+
+    function renderCueDrawer() {
+      const lexWrap = document.getElementById('drawerLexisWrap');
+      const gramWrap = document.getElementById('drawerGrammarWrap');
+
+      lexWrap.innerHTML = TARGET_EXPRESSIONS.map(expr =>
+        `<button type="button" class="retrieval-chip" data-lexis="${escapeAttr(expr)}" onclick="toggleLexisUsed('${escapeJs(expr)}')">${expr}</button>`
+      ).join('');
+
+      gramWrap.innerHTML = TARGET_STRUCTURES.map(frame =>
+        `<button type="button" class="grammar-frame-chip" data-grammar="${escapeAttr(frame)}" onclick="toggleGrammarUsed('${escapeJs(frame)}')">${frame}</button>`
+      ).join('');
+    }
+
+    function renderFinalChallengeTrackers() {
+      const lexWrap = document.getElementById('finalLexisTracker');
+      const gramWrap = document.getElementById('finalGrammarTracker');
+
+      lexWrap.innerHTML = TARGET_EXPRESSIONS.map(expr =>
+        `<button type="button" class="retrieval-chip" data-lexis="${escapeAttr(expr)}" onclick="toggleLexisUsed('${escapeJs(expr)}')">${expr}</button>`
+      ).join('');
+
+      gramWrap.innerHTML = TARGET_STRUCTURES.map(frame =>
+        `<button type="button" class="grammar-frame-chip" data-grammar="${escapeAttr(frame)}" onclick="toggleGrammarUsed('${escapeJs(frame)}')">${frame}</button>`
+      ).join('');
+    }
+
+    function syncAllLanguageChips() {
+      document.querySelectorAll('[data-lexis]').forEach(btn => {
+        btn.classList.toggle('used', state.usedLexis.has(btn.dataset.lexis));
+      });
+      document.querySelectorAll('[data-grammar]').forEach(btn => {
+        btn.classList.toggle('used', state.usedGrammar.has(btn.dataset.grammar));
+      });
+
+      document.getElementById('globalUsedCount').textContent = state.usedLexis.size + state.usedGrammar.size;
+      document.getElementById('finalLexisCount').textContent = state.usedLexis.size;
+      document.getElementById('finalGrammarCount').textContent = state.usedGrammar.size;
+
+      // Update Act 1 & Act 3 tick buttons
+      const curExpr = ACT1_PROMPTS[state.act1Index].expr;
+      const act1Btn = document.getElementById('act1TickBtn');
+      const is1Used = state.usedLexis.has(curExpr);
+      act1Btn.classList.toggle('ticked', is1Used);
+      act1Btn.textContent = is1Used ? '✓ Expression Used' : 'Mark Expression Used';
+
+      const curFrame = ACT3_PROMPTS[state.act3Index].frame;
+      const act3Btn = document.getElementById('act3TickBtn');
+      const is3Used = state.usedGrammar.has(curFrame);
+      act3Btn.classList.toggle('ticked', is3Used);
+      act3Btn.textContent = is3Used ? '✓ Structure Used' : 'Mark Structure Used';
+    }
+
+    /* =========================================================================
+       TIMERS ENGINE (SESSION + ALL ACTIVITY TIMERS)
+       ========================================================================= */
+    const timers = {
+      session:   { defaultSec: 60 * 60, left: 60 * 60, elId: 'sessionClock',   handle: null },
+      act1:      { defaultSec: 45,      left: 45,      elId: 'act1Clock',      handle: null },
+      act2Prep:  { defaultSec: 30,      left: 30,      elId: 'act2PrepClock',  handle: null },
+      act2Speak: { defaultSec: 75,      left: 75,      elId: 'act2SpeakClock', handle: null },
+      act3:      { defaultSec: 60,      left: 60,      elId: 'act3Clock',      handle: null },
+      act4:      { defaultSec: 120,     left: 120,     elId: 'act4Clock',      handle: null },
+      act5:      { defaultSec: 240,     left: 240,     elId: 'act5Clock',      handle: null },
+      act6:      { defaultSec: 150,     left: 150,     elId: 'act6Clock',      handle: null }
+    };
+
+    function formatClock(sec) {
+      const safe = Math.max(0, sec);
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay(key) {
+      const t = timers[key];
+      const el = document.getElementById(t.elId);
+      if (!el) return;
+      el.textContent = formatClock(t.left);
+      el.classList.toggle('urgent', t.left > 0 && t.left <= 10);
+    }
+
+    function startTimer(key) {
+      const t = timers[key];
+      if (t.handle) return;
+      t.handle = setInterval(() => {
+        if (t.left > 0) {
+          t.left--;
+          updateTimerDisplay(key);
+        } else {
+          pauseTimer(key);
+        }
+      }, 1000);
+    }
+
+    function pauseTimer(key) {
+      const t = timers[key];
+      clearInterval(t.handle);
+      t.handle = null;
+    }
+
+    function resetTimer(key) {
+      pauseTimer(key);
+      timers[key].left = timers[key].defaultSec;
+      updateTimerDisplay(key);
+    }
+
+    function setSessionPreset(mins) {
+      document.getElementById('preset60').classList.toggle('active-preset', mins === 60);
+      document.getElementById('preset75').classList.toggle('active-preset', mins === 75);
+      timers.session.defaultSec = mins * 60;
+      resetTimer('session');
+    }
+
+    function setAct2Prep(sec) {
+      timers.act2Prep.defaultSec = sec;
+      resetTimer('act2Prep');
+    }
+
+    function setAct2Speak(sec) {
+      timers.act2Speak.defaultSec = sec;
+      resetTimer('act2Speak');
+    }
+
+    function setAct4Duration(sec) {
+      timers.act4.defaultSec = sec;
+      resetTimer('act4');
+    }
+
+    function setAct6Duration(sec) {
+      timers.act6.defaultSec = sec;
+      resetTimer('act6');
+    }
+
+    /* =========================================================================
+       ACTIVITY 1 DECK LOGIC
+       ========================================================================= */
+    function renderAct1() {
+      const item = ACT1_PROMPTS[state.act1Index];
+      document.getElementById('act1Counter').textContent = `Prompt ${state.act1Index + 1} of ${ACT1_PROMPTS.length}`;
+      document.getElementById('act1Expression').textContent = item.expr;
+      document.getElementById('act1Prompt').textContent = item.prompt;
+      resetTimer('act1');
+      syncAllLanguageChips();
+    }
+
+    function navAct1(delta) {
+      state.act1Index = (state.act1Index + delta + ACT1_PROMPTS.length) % ACT1_PROMPTS.length;
+      renderAct1();
+    }
+
+    function randomAct1() {
+      if (ACT1_PROMPTS.length < 2) return;
+      let next = state.act1Index;
+      while (next === state.act1Index) {
+        next = Math.floor(Math.random() * ACT1_PROMPTS.length);
+      }
+      state.act1Index = next;
+      renderAct1();
+    }
+
+    function toggleAct1Used() {
+      toggleLexisUsed(ACT1_PROMPTS[state.act1Index].expr);
+    }
+
+    /* =========================================================================
+       ACTIVITY 2 SCENARIO DECK LOGIC
+       ========================================================================= */
+    function renderAct2() {
+      const sc = ACT2_SCENARIOS[state.act2Index];
+      document.getElementById('act2Counter').textContent = `Scenario ${state.act2Index + 1} of ${ACT2_SCENARIOS.length}`;
+      document.getElementById('act2Theme').textContent = sc.theme;
+      document.getElementById('act2Scenario').textContent = sc.text;
+
+      const wrap = document.getElementById('act2TargetChips');
+      wrap.innerHTML = sc.cues.map(expr =>
+        `<button type="button" class="retrieval-chip" data-lexis="${escapeAttr(expr)}" onclick="toggleLexisUsed('${escapeJs(expr)}')">${expr}</button>`
+      ).join('');
+
+      resetTimer('act2Prep');
+      resetTimer('act2Speak');
+      syncAllLanguageChips();
+    }
+
+    function navAct2(delta) {
+      state.act2Index = (state.act2Index + delta + ACT2_SCENARIOS.length) % ACT2_SCENARIOS.length;
+      renderAct2();
+    }
+
+    function randomAct2() {
+      let next = state.act2Index;
+      while (next === state.act2Index) {
+        next = Math.floor(Math.random() * ACT2_SCENARIOS.length);
+      }
+      state.act2Index = next;
+      renderAct2();
+    }
+
+    /* =========================================================================
+       ACTIVITY 3 GRAMMAR UNDER PRESSURE DECK LOGIC
+       ========================================================================= */
+    function renderAct3() {
+      const item = ACT3_PROMPTS[state.act3Index];
+      document.getElementById('act3Counter').textContent = `Prompt ${state.act3Index + 1} of ${ACT3_PROMPTS.length}`;
+      document.getElementById('act3Frame').textContent = item.frame;
+      document.getElementById('act3Prompt').textContent = item.prompt;
+      resetTimer('act3');
+      syncAllLanguageChips();
+    }
+
+    function navAct3(delta) {
+      state.act3Index = (state.act3Index + delta + ACT3_PROMPTS.length) % ACT3_PROMPTS.length;
+      renderAct3();
+    }
+
+    function randomAct3() {
+      let next = state.act3Index;
+      while (next === state.act3Index) {
+        next = Math.floor(Math.random() * ACT3_PROMPTS.length);
+      }
+      state.act3Index = next;
+      renderAct3();
+    }
+
+    function toggleAct3Used() {
+      toggleGrammarUsed(ACT3_PROMPTS[state.act3Index].frame);
+    }
+
+    /* =========================================================================
+       ACTIVITY 4 OPINION CHALLENGE DECK LOGIC
+       ========================================================================= */
+    function renderAct4() {
+      document.getElementById('act4Counter').textContent = `Statement ${state.act4Index + 1} of ${ACT4_STATEMENTS.length}`;
+      document.getElementById('act4Statement').textContent = `“${ACT4_STATEMENTS[state.act4Index]}”`;
+      document.querySelectorAll('#act4Checklist .check-row').forEach(r => {
+        r.classList.remove('checked');
+        r.querySelector('.check-box').textContent = '';
+      });
+      resetTimer('act4');
+    }
+
+    function navAct4(delta) {
+      state.act4Index = (state.act4Index + delta + ACT4_STATEMENTS.length) % ACT4_STATEMENTS.length;
+      renderAct4();
+    }
+
+    function randomAct4() {
+      let next = state.act4Index;
+      while (next === state.act4Index) {
+        next = Math.floor(Math.random() * ACT4_STATEMENTS.length);
+      }
+      state.act4Index = next;
+      renderAct4();
+    }
+
+    /* =========================================================================
+       ACTIVITY 5 ROLE-PLAY LOGIC
+       ========================================================================= */
+    function selectRoleplay(idx) {
+      state.rpIndex = idx;
+      const rp = ROLEPLAY_SCENARIOS[idx];
+
+      document.querySelectorAll('.rp-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === idx);
+      });
+
+      document.getElementById('rpBadge').textContent = rp.badge;
+      document.getElementById('rpTitle').textContent = rp.title;
+      document.getElementById('rpStudentBrief').innerHTML = rp.brief;
+      document.getElementById('rpTeacherTitle').textContent = rp.teacherTitle;
+      document.getElementById('rpTeacherAttitude').textContent = rp.attitude;
+      document.getElementById('rpTeacherTurns').innerHTML = rp.turns.map(t => `<li>${t}</li>`).join('');
+
+      document.querySelectorAll('#act5Checklist .check-row').forEach(r => {
+        r.classList.remove('checked');
+        r.querySelector('.check-box').textContent = '';
+      });
+
+      resetTimer('act5');
+    }
+
+    function toggleTeacherRoleCard() {
+      document.getElementById('teacherRoleDrawer').classList.toggle('open');
+    }
+
+    /* =========================================================================
+       CHECKLIST & TEACHER PERFORMANCE TRACKER LOGIC
+       ========================================================================= */
+    function toggleCheckRow(rowEl) {
+      rowEl.classList.toggle('checked');
+      const box = rowEl.querySelector('.check-box');
+      box.textContent = rowEl.classList.contains('checked') ? '✓' : '';
+    }
+
+    function renderRubricTable() {
+      const tbody = document.getElementById('rubricTableBody');
+      tbody.innerHTML = RUBRIC_CRITERIA.map((criterion, idx) => `
+        <tr>
+          <td><strong>${criterion}</strong></td>
+          <td>
+            <div class="rating-pills" data-crit="${idx}">
+              <button type="button" class="rate-btn" data-level="Needs more practice" onclick="setCriterionRating(${idx}, this)">Needs more practice</button>
+              <button type="button" class="rate-btn" data-level="Developing" onclick="setCriterionRating(${idx}, this)">Developing</button>
+              <button type="button" class="rate-btn" data-level="Confident" onclick="setCriterionRating(${idx}, this)">Confident</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function setCriterionRating(critIdx, btnEl) {
+      const group = btnEl.parentElement;
+      const level = btnEl.dataset.level;
+      state.rubricRatings[RUBRIC_CRITERIA[critIdx]] = level;
+
+      group.querySelectorAll('.rate-btn').forEach(b => {
+        b.classList.remove('sel-practice', 'sel-developing', 'sel-confident');
+      });
+
+      if (level === 'Needs more practice') btnEl.classList.add('sel-practice');
+      else if (level === 'Developing') btnEl.classList.add('sel-developing');
+      else btnEl.classList.add('sel-confident');
+    }
+
+    function buildFeedbackSummary() {
+      const lines = [
+        "C1 SPEAKING PRACTICE LAB — PERFORMANCE SUMMARY",
+        "Topic: Boundaries, Pressure & Professional Communication",
+        "------------------------------------------------------------",
+        "ASSESSMENT CRITERIA:"
+      ];
+
+      RUBRIC_CRITERIA.forEach(c => {
+        lines.push(`• ${c}: ${state.rubricRatings[c] || 'Not rated yet'}`);
+      });
+
+      lines.push("");
+      lines.push(`TARGET EXPRESSIONS RETRIEVED (${state.usedLexis.size}/10):`);
+      lines.push(state.usedLexis.size ? Array.from(state.usedLexis).join(", ") : "None ticked");
+
+      lines.push("");
+      lines.push(`TARGET STRUCTURES RETRIEVED (${state.usedGrammar.size}/4):`);
+      lines.push(state.usedGrammar.size ? Array.from(state.usedGrammar).join(" | ") : "None ticked");
+
+      const notes = document.getElementById('teacherNotesField').value.trim();
+      if (notes) {
+        lines.push("");
+        lines.push("TEACHER NOTES:");
+        lines.push(notes);
+      }
+
+      const t1 = document.getElementById('target1').value.trim();
+      const t2 = document.getElementById('target2').value.trim();
+      const t3 = document.getElementById('target3').value.trim();
+      if (t1 || t2 || t3) {
+        lines.push("");
+        lines.push("PERSONAL TARGETS FOR NEXT LESSON:");
+        if (t1) lines.push(`1. ${t1}`);
+        if (t2) lines.push(`2. ${t2}`);
+        if (t3) lines.push(`3. ${t3}`);
+      }
+
+      const summaryText = lines.join("\n");
+      const preview = document.getElementById('summaryPreview');
+      preview.textContent = summaryText;
+      preview.classList.add('open');
+
+      // Safe clipboard copy for local & iframe environments
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summaryText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(tempArea);
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    init();
+  </script>
+</body>
+</html>
