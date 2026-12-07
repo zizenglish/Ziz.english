@@ -195,17 +195,11 @@ const LESSONS = [
     level: "C1",
     type: "Lesson plan",
     category: "Communication & Work",
-    description: "Practise C1 diplomacy, pushback, and boundary-setting through high-nuance vocabulary, analytical reading, inversion and contrast structures, listening, and negotiation role-plays.",
-    lessons: [
-        {
-            title: "Start Main Lesson",
-            file: "lessons/c1_art_of_pushing_back.html"
-        },
-        {
-            title: "Start Speaking Practice",
-            file: "lessons/c1_speaking_lab_boundaries.html"
-        }
-    ]
+    description: "Practise C1 diplomacy, pushback, and boundary-setting through 10 high-nuance expressions, analytical reading, inversion and contrast structures, two-speaker listening, and negotiation role-plays.",
+    files: {
+        lesson: "lessons/c1_art_of_pushing_back.html",
+        practice: "lessons/c1_speaking_lab_boundaries.html"
+    }
 },
        {
         title: "Appearance",
