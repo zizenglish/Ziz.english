@@ -260,4 +260,12 @@ const LESSONS = [
     description: "Interactive winter-themed lesson exploring the winter blues, seasonal wellbeing, useful vocabulary, reading comprehension, weather-based planning, creative challenges and engaging speaking activities.",
     file: "lessons/winter_wonderland_lesson.html"
 },
+    {
+    title: "The Joy of Waiting",
+    level: "B2-C1",
+    type: "Lesson plan",
+    category: "Lifestyle & Psychology",
+    description: "Explore the psychology of anticipation and delayed gratification through bluffing games, an early-Christmas comedy sketch, festive Threads posts, reframing and negotiation language, role-play, a 12-door advent challenge, and a 12-month waiting plan.",
+    file: "lessons/the_joy_of_waiting.html"
+},
 ];
