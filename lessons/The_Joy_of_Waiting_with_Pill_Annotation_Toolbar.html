@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Joy of Waiting — B2/C1 Interactive ESL Lesson | ziz.english</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Festive Editorial Salon Palette */
+      --bg-ivory: #FAF7F2;
+      --surface-paper: #FFFDF9;
+      --surface-tint: #F2ECE1;
+      --evergreen: #1E3A2F;
+      --evergreen-dark: #13261E;
+      --evergreen-soft: #E9F0EC;
+      --evergreen-border: #B8CBC1;
+      --cranberry: #8B2635;
+      --cranberry-dark: #6D1C28;
+      --cranberry-soft: #F9EBEE;
+      --cranberry-border: #E4BCC2;
+      --brass: #B88B4A;
+      --brass-dark: #8E6831;
+      --brass-soft: #FBF4E8;
+      --brass-border: #E5CFA9;
+      --ink-main: #1C2420;
+      --ink-muted: #525E58;
+      --hairline: #E4DDD0;
+      --hairline-strong: #CFC4B2;
+      --shadow-sm: 0 2px 10px rgba(30, 58, 47, 0.05);
+      --shadow-md: 0 10px 28px rgba(30, 58, 47, 0.07);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-ivory);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(184, 139, 74, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(30, 58, 47, 0.06) 0%, transparent 42%);
+      color: var(--ink-main);
+      font-family: var(--sans);
+      line-height: 1.64;
+      padding-bottom: 92px;
+      border-top: 4px solid var(--cranberry);
+      overflow-x: hidden;
+    }
+
+    /* --- STICKY TOP UTILITY HEADER --- */
+    .salon-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 10px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-row {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--evergreen);
+      letter-spacing: -0.01em;
+    }
+    .brand-mark span { color: var(--cranberry); }
+
+    .cefr-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--evergreen-soft);
+      color: var(--evergreen);
+      border: 1px solid var(--evergreen-border);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .timer-console {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 7px;
+      padding: 4px 10px;
+    }
+
+    .t-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .t-digits {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--evergreen);
+      background: var(--evergreen-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      min-width: 56px;
+      text-align: center;
+    }
+    .t-digits.urgent { background: var(--cranberry); color: #ffffff; }
+
+    .t-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-ivory);
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .t-btn:hover { border-color: var(--cranberry); color: var(--cranberry); }
+
+    .progress-rail {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(30, 58, 47, 0.08);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--evergreen), var(--brass), var(--cranberry));
+      transition: width 0.12s linear;
+    }
+
+    /* --- QUICK-JUMP SECTION PILLS --- */
+    .jump-nav {
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+    }
+    .jump-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .jump-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink-muted);
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .jump-pill:hover {
+      background: var(--evergreen);
+      color: #ffffff;
+      border-color: var(--evergreen);
+    }
+
+    /* --- FLOATING VERTICAL PILL ANNOTATION TOOLBAR --- */
+    .board-dock {
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 980;
+      width: 58px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+    }
+    .pill-tool-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+      position: relative;
+    }
+    .pill-tool-btn:hover { background: #F1F5F9; }
+    .pill-tool-btn:active { transform: scale(0.95); }
+    .pill-tool-btn.active { background: #E2E8F0; }
+    .pill-tool-btn svg { width: 22px; height: 22px; display: block; }
+    .pill-more-popover {
+      display: none;
+      position: fixed;
+      left: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 985;
+      width: 214px;
+      background: var(--surface-paper);
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 32px rgba(28, 36, 32, 0.16);
+    }
+    .pill-more-popover.open { display: block; }
+    .popover-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .popover-swatches { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; }
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px var(--hairline-strong);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .swatch-dot.active { box-shadow: 0 0 0 2px var(--ink-main); transform: scale(1.14); }
+    .popover-action-btn {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-ivory);
+      color: var(--ink-main);
+      cursor: pointer;
+      margin-top: 6px;
+      text-align: left;
+      transition: all 0.13s ease;
+    }
+    .popover-action-btn:hover { border-color: var(--evergreen); background: var(--evergreen-soft); }
+    .popover-action-btn.active-mode { background: var(--evergreen); color: #ffffff; border-color: var(--evergreen); }
+    #annotationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 920;
+      pointer-events: none;
+    }
+    #annotationCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+    #annotationCanvas.hidden-canvas { display: none; }
+
+    .board-sticky {
+      position: fixed;
+      z-index: 930;
+      width: 190px;
+      min-height: 110px;
+      background: #FEF3C7;
+      border: 1.5px solid #D97706;
+      border-radius: 8px;
+      padding: 8px 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+      font-family: var(--sans);
+      font-size: 13px;
+      cursor: move;
+    }
+    .board-sticky-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
+    .board-sticky textarea {
+      width: 100%;
+      min-height: 72px;
+      border: none;
+      background: transparent;
+      resize: both;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1C2420;
+      outline: none;
+    }
+    .board-label {
+      position: fixed;
+      z-index: 930;
+      background: rgba(255, 253, 249, 0.95);
+      border: 1.5px solid var(--cranberry);
+      border-radius: 6px;
+      padding: 4px 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: move;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .board-label input {
+      border: none;
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cranberry);
+      outline: none;
+      min-width: 120px;
+    }
+
+    /* --- MAIN EDITORIAL SHELL --- */
+    .salon-shell {
+      max-width: 1020px;
+      margin: 22px auto 0;
+      padding: 0 24px 0 58px;
+    }
+
+    /* Hero Masthead */
+    .editorial-masthead {
+      background: linear-gradient(135deg, var(--evergreen) 0%, var(--evergreen-dark) 100%);
+      color: var(--bg-ivory);
+      border-radius: 16px;
+      padding: 34px 38px;
+      margin-bottom: 28px;
+      border: 1px solid var(--brass);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--brass-border);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .editorial-masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #FFFDF9;
+      margin-bottom: 12px;
+    }
+    .editorial-masthead h1 em { color: var(--brass-border); font-style: italic; }
+    .editorial-masthead p {
+      font-size: 15.5px;
+      color: rgba(250, 247, 242, 0.88);
+      max-width: 68ch;
+      margin-bottom: 18px;
+    }
+    .masthead-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 253, 249, 0.1);
+      border: 1px solid rgba(229, 207, 169, 0.35);
+      color: #FAF7F2;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* --- STAGE SECTIONS --- */
+    .stage-block {
+      padding: 28px 0 40px;
+      border-bottom: 2px solid var(--hairline);
+    }
+    .stage-block:last-child { border-bottom: none; }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stage-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cranberry);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .stage-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(25px, 3.4vw, 33px);
+      font-weight: 700;
+      color: var(--evergreen);
+      line-height: 1.16;
+    }
+    .stage-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brass-dark);
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-border);
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+    .stage-lead { font-size: 15px; color: var(--ink-muted); margin-bottom: 20px; }
+
+    /* --- STAGE 1: LEAD-IN CARDS & PARADOX SLIDER --- */
+    .cards-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+    .salon-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      border-top: 3.5px solid var(--evergreen);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .salon-card.cranberry { border-top-color: var(--cranberry); }
+    .salon-card.brass { border-top-color: var(--brass); }
+    .salon-card h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--evergreen);
+      margin-bottom: 6px;
+    }
+
+    .paradox-poll {
+      background: var(--surface-paper);
+      border: 1px solid var(--brass-border);
+      border-left: 4px solid var(--brass);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 10px 0 6px;
+    }
+    input[type="range"].salon-range {
+      width: 100%;
+      accent-color: var(--cranberry);
+      cursor: pointer;
+    }
+
+    /* --- STAGE 2: BLUFFING GAME --- */
+    .bluff-console {
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      border-top: 4px solid var(--cranberry);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .secret-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--surface-tint);
+      border: 1px dashed var(--hairline-strong);
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+    .secret-badge.truth { background: var(--evergreen); color: #ffffff; border-style: solid; }
+    .secret-badge.bluff { background: var(--cranberry); color: #ffffff; border-style: solid; }
+
+    /* --- STAGE 3: VIDEO COMEDY SKETCH --- */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 22px;
+      align-items: start;
+    }
+    .video-frame {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 2px solid var(--evergreen);
+      background: #13261E;
+      box-shadow: var(--shadow-sm);
+    }
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* --- STAGE 4: THREADS FEED & VOCABULARY --- */
+    .threads-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .thread-post {
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .thread-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .thread-author { display: flex; align-items: center; gap: 10px; }
+    .thread-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--evergreen);
+      color: var(--brass-border);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .thread-handle { font-weight: 700; font-size: 14px; color: var(--ink-main); }
+    .thread-time { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+    .vocab-hl {
+      background: var(--brass-soft);
+      border-bottom: 2px solid var(--brass);
+      color: var(--cranberry-dark);
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    /* --- STAGE 5: FUNCTIONAL LANGUAGE MATRIX --- */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .matrix-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      border-left: 4px solid var(--evergreen);
+      border-radius: 10px;
+      padding: 15px 18px;
+    }
+    .matrix-card h4 {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cranberry);
+      margin-bottom: 8px;
+    }
+    .matrix-card ul { padding-left: 16px; font-size: 13.8px; line-height: 1.65; }
+
+    /* --- STAGE 6: SCEPTICAL PSYCHOLOGIST ROLE-PLAY --- */
+    .role-drawer {
+      display: none;
+      margin-top: 14px;
+      background: var(--cranberry-soft);
+      border: 1.5px solid var(--cranberry-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .role-drawer.open { display: block; }
+
+    /* --- STAGE 7: DEBATE & DILEMMAS --- */
+    .pro-con-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .stance-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 9px;
+      padding: 14px 16px;
+      font-size: 13.8px;
+    }
+
+    /* --- STAGE 8: NEGOTIATION SIMULATION --- */
+    .pact-card {
+      background: var(--surface-paper);
+      border: 2px solid var(--brass);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-top: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* --- STAGE 9: 12-DOOR ADVENT CALENDAR --- */
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .advent-door {
+      background: linear-gradient(145deg, var(--evergreen), var(--evergreen-dark));
+      color: #FFFDF9;
+      border: 1.5px solid var(--brass);
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .advent-door:hover { transform: translateY(-2px); border-color: #ffffff; }
+    .advent-door.opened {
+      background: var(--cranberry);
+      border-color: var(--brass-border);
+    }
+    .door-num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--brass-border); line-height: 1; }
+    .door-sub { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; margin-top: 5px; opacity: 0.9; }
+
+    .advent-stage-box {
+      display: none;
+      background: var(--surface-paper);
+      border: 1.5px solid var(--cranberry);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .advent-stage-box.open { display: block; }
+
+    /* --- STAGE 10: SECRET ANTICIPATION GUESSING GAME --- */
+    .mystery-box {
+      background: var(--surface-paper);
+      border: 1.5px solid var(--evergreen);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+
+    /* --- STAGE 11: 12-MONTH CHALLENGE GRID --- */
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .month-cell {
+      background: var(--surface-paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .month-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* --- SHARED INTERACTIVE CONTROLS & LISTS --- */
+    .rule-list {
+      background: var(--surface-paper);
+      border-top: 1.5px solid var(--evergreen);
+      border-bottom: 1.5px solid var(--evergreen);
+      margin-bottom: 14px;
+    }
+    .rule-row {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14.3px;
+    }
+    .rule-row:last-child { border-bottom: none; }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--surface-tint);
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .word-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-paper);
+      color: var(--ink-main);
+      border: 1px solid var(--hairline-strong);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .word-chip:hover { background: var(--evergreen); color: #ffffff; border-color: var(--evergreen); }
+
+    .pill-group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .opt-pill {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-ivory);
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .opt-pill:hover { border-color: var(--evergreen); }
+    .opt-pill.picked { background: var(--evergreen); color: #ffffff; border-color: var(--evergreen); }
+    .opt-pill.ok { background: #15803D !important; color: #ffffff !important; border-color: #15803D !important; }
+    .opt-pill.bad { background: var(--cranberry) !important; color: #ffffff !important; border-color: var(--cranberry) !important; }
+
+    select.salon-sel, input.salon-in, textarea.salon-area {
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--ink-main);
+      outline: none;
+    }
+    select.salon-sel:focus, input.salon-in:focus, textarea.salon-area:focus {
+      border-color: var(--evergreen);
+      box-shadow: 0 0 0 3px rgba(30, 58, 47, 0.12);
+    }
+    input.salon-in { width: 195px; max-width: 100%; }
+    textarea.salon-area { width: 100%; resize: vertical; }
+
+    .mark-ok { border-color: #15803D !important; background: #ECFDF5 !important; color: #14532D !important; font-weight: 700 !important; }
+    .mark-bad { border-color: var(--cranberry) !important; background: var(--cranberry-soft) !important; color: var(--cranberry-dark) !important; }
+
+    .btn-evergreen, .btn-cranberry, .btn-outline {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .btn-evergreen { background: var(--evergreen); color: #ffffff; border: none; }
+    .btn-evergreen:hover { background: var(--evergreen-dark); }
+    .btn-cranberry { background: var(--cranberry); color: #ffffff; border: none; }
+    .btn-cranberry:hover { background: var(--cranberry-dark); }
+    .btn-outline { background: var(--surface-paper); color: var(--ink-main); border: 1px solid var(--hairline-strong); }
+    .btn-outline:hover { border-color: var(--evergreen); color: var(--evergreen); }
+
+    .score-tag {
+      display: inline-block;
+      margin-left: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .feedback-note {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-border);
+      color: var(--ink-main);
+      font-size: 13.8px;
+    }
+    .feedback-note.open { display: block; }
+
+    @media (max-width: 840px) {
+      .cards-2col, .video-grid, .pro-con-grid, .months-grid { grid-template-columns: 1fr; }
+      .advent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .salon-shell { padding: 0 16px 0 54px; }
+    }
+    @media (max-width: 540px) {
+      .advent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .editorial-masthead { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FULL-SCREEN INTERACTIVE ANNOTATION OVERLAY -->
+  <canvas id="annotationCanvas"></canvas>
+
+  <!-- VERTICAL PILL FLOATING ANNOTATION TOOLBAR -->
+  <aside class="board-dock" id="boardDock" aria-label="Annotation and board tools">
+    <button type="button" class="pill-tool-btn active" data-tool="pointer" onclick="setBoardTool('pointer')" title="Select / Pointer" aria-label="Select / Pointer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8.5-6.5 1.8-2.6 6.2L5 3z"/></svg>
+    </button>
+    <button type="button" class="pill-tool-btn" data-tool="pen" onclick="setBoardTool('pen')" title="Pencil / Draw" aria-label="Pencil / Draw">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E06D64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/><path d="M15 5l4 4" fill="#FDE2DF" stroke="#E06D64"/></svg>
+    </button>
+    <button type="button" class="pill-tool-btn" onclick="addStickyNote()" title="Add Sticky Note" aria-label="Add Sticky Note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#D4A326" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v9.5L14.5 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#FACC15"/><path d="M14.5 21v-4.5a2 2 0 0 1 2-2H21" fill="#FEF08A"/></svg>
+    </button>
+    <button type="button" class="pill-tool-btn" onclick="addTextLabel()" title="Add Text Label" aria-label="Add Text Label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14"/><path d="M12 6v14"/><path d="M9.5 20h5"/></svg>
+    </button>
+    <button type="button" class="pill-tool-btn" onclick="undoBoardStroke()" title="Undo Last Stroke" aria-label="Undo Last Stroke">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+    </button>
+    <button type="button" class="pill-tool-btn" onclick="clearBoardAll()" title="Clear Board &amp; Notes" aria-label="Clear Board and Notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+    </button>
+    <button type="button" class="pill-tool-btn" id="moreDotsBtn" onclick="toggleMorePopover()" title="More Tools &amp; Options" aria-label="More Tools and Options">
+      <svg viewBox="0 0 24 24" fill="#1E293B"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
+    </button>
+  </aside>
+
+  <div class="pill-more-popover" id="pillMorePopover" role="dialog" aria-label="Additional drawing options">
+    <span class="popover-title">Drawing Mode</span>
+    <button type="button" class="popover-action-btn" id="highlighterModeBtn" onclick="activateHighlighterMode()">🖍️ Highlighter Marker</button>
+    <span class="popover-title" style="margin-top:10px;">Ink Colour</span>
+    <div class="popover-swatches">
+      <button type="button" class="swatch-dot active" style="background:#8B2635;" onclick="setBoardColor('#8B2635', this)" title="Spiced Cranberry" aria-label="Spiced Cranberry"></button>
+      <button type="button" class="swatch-dot" style="background:#1E3A2F;" onclick="setBoardColor('#1E3A2F', this)" title="Deep Evergreen" aria-label="Deep Evergreen"></button>
+      <button type="button" class="swatch-dot" style="background:#B88B4A;" onclick="setBoardColor('#B88B4A', this)" title="Antique Brass" aria-label="Antique Brass"></button>
+      <button type="button" class="swatch-dot" style="background:#8B5CF6;" onclick="setBoardColor('#8B5CF6', this)" title="Violet" aria-label="Violet"></button>
+    </div>
+    <span class="popover-title">Canvas Layer</span>
+    <button type="button" class="popover-action-btn" id="toggleCanvasVisBtn" onclick="toggleCanvasVisibility()">👁️ Hide / Show Drawings</button>
+  </div>
+
+  <!-- STICKY TOP UTILITY HEADER -->
+  <header class="salon-topbar">
+    <div class="topbar-row">
+      <div class="brand-lockup">
+        <div class="brand-mark">ziz<span>.</span>english</div>
+        <span class="cefr-badge">CEFR B2–C1 • Interactive Lesson</span>
+        <strong style="font-family:var(--serif); font-size:19px; color:var(--evergreen);">The Joy of Waiting</strong>
+      </div>
+
+      <div class="timer-console">
+        <span class="t-tag">Lesson Pacing</span>
+        <span class="t-digits" id="masterClock">60:00</span>
+        <button type="button" class="t-btn" onclick="startTimer('master')">Start</button>
+        <button type="button" class="t-btn" onclick="pauseTimer('master')">Pause</button>
+        <button type="button" class="t-btn" onclick="resetTimer('master')">Reset</button>
+      </div>
+    </div>
+    <div class="progress-rail"><div class="progress-fill" id="scrollFill"></div></div>
+  </header>
+
+  <!-- QUICK-JUMP SECTION PILLS -->
+  <nav class="jump-nav" aria-label="Lesson stages">
+    <div class="jump-strip">
+      <a href="#st1" class="jump-pill">1. Lead-In</a>
+      <a href="#st2" class="jump-pill">2. Bluffing Game</a>
+      <a href="#st3" class="jump-pill">3. Comedy Sketch</a>
+      <a href="#st4" class="jump-pill">4. Threads &amp; Vocab</a>
+      <a href="#st5" class="jump-pill">5. Functional Language</a>
+      <a href="#st6" class="jump-pill">6. Sceptical Psychologist</a>
+      <a href="#st7" class="jump-pill">7. Debate &amp; Dilemmas</a>
+      <a href="#st8" class="jump-pill">8. Negotiation</a>
+      <a href="#st9" class="jump-pill">9. Advent Calendar</a>
+      <a href="#st10" class="jump-pill">10. Secret Anticipation</a>
+      <a href="#st11" class="jump-pill">11. 12-Month Challenge</a>
+      <a href="#st12" class="jump-pill">12. Extra Tasks</a>
+    </div>
+  </nav>
+
+  <main class="salon-shell">
+
+    <!-- EDITORIAL MASTHEAD -->
+    <section class="editorial-masthead">
+      <span class="masthead-kicker">B2–C1 Communication &amp; Behavioural Psychology Salon</span>
+      <h1>The Joy of <em>Waiting</em></h1>
+      <p>Explore why looking forward to a celebration, trip, or milestone can be even richer than the event itself—and practise high-level C1 language for conceding, reframing, negotiating plans, and mastering delayed gratification.</p>
+      <div class="masthead-meta">
+        <span class="meta-tag">⏱ 60–75 Mins</span>
+        <span class="meta-tag">🎭 Bluffing &amp; Role-Play</span>
+        <span class="meta-tag">🧵 Festive Threads &amp; Lexis</span>
+        <span class="meta-tag">🕯️ 12-Door Advent Challenge</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 1: LEAD-IN — FESTIVE EXPERIENCES & THE ANTICIPATION PARADOX   -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st1">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 01 • Lead-In &amp; Conceptual Framing</span>
+          <h2>1. Festive Experiences &amp; The Anticipation Paradox</h2>
+        </div>
+        <span class="stage-pill">5 mins • Speaking</span>
+      </div>
+      <p class="stage-lead">Discuss the four questions below, then place your stance on the Anticipation vs. Reality spectrum.</p>
+
+      <div class="cards-2col">
+        <div class="salon-card">
+          <h3>1. The Countdown Thrill</h3>
+          <p style="font-size:14px; color:var(--ink-muted);">Think of a holiday, trip, or celebration you waited months for. Was the build-up more exciting than the actual day itself?</p>
+        </div>
+        <div class="salon-card cranberry">
+          <h3>2. Instant vs. Delayed</h3>
+          <p style="font-size:14px; color:var(--ink-muted);">In an era of same-day delivery and on-demand streaming, have we lost the art of waiting for things?</p>
+        </div>
+        <div class="salon-card brass">
+          <h3>3. Early Festivities</h3>
+          <p style="font-size:14px; color:var(--ink-muted);">How early is “too early” for Christmas music, fairy lights, and seasonal drinks in shops and cafés?</p>
+        </div>
+        <div class="salon-card">
+          <h3>4. The Post-Event Dip</h3>
+          <p style="font-size:14px; color:var(--ink-muted);">Why do people often feel a slight emotional drop on December 26th or the final evening of a holiday?</p>
+        </div>
+      </div>
+
+      <div class="paradox-poll">
+        <strong style="font-family:var(--serif); font-size:20px; color:var(--evergreen);">Interactive Poll: Where Do You Stand?</strong>
+        <div class="slider-labels">
+          <span>0% — “The event itself is all that matters”</span>
+          <span>100% — “90% of the joy is in the build-up”</span>
+        </div>
+        <input type="range" min="0" max="100" value="65" class="salon-range" id="paradoxSlider" oninput="updateParadoxPoll(this.value)" />
+        <p id="paradoxReadout" style="margin-top:8px; font-size:14px; font-weight:600; color:var(--cranberry);">
+          65% — Balanced Hedonist: You savour the countdown, provided the actual celebration lives up to the hype.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2: PERSUASIVE BLUFFING GAME — "TRUE THRILL OR TOTAL BLUFF?"   -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st2">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 02 • Persuasive Speaking &amp; Deduction</span>
+          <h2>2. Persuasive Bluffing Game: “True Thrill or Total Bluff?”</h2>
+        </div>
+        <span class="stage-pill">6 mins • 45s Persuasion</span>
+      </div>
+      <p class="stage-lead">Draw a secret card (<b>TRUTH</b> or <b>BLUFF</b>) without showing your partner. Speak persuasively for 45 seconds about the prompt below—your partner must guess whether you are telling the truth or bluffing!</p>
+
+      <div class="bluff-console">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <span style="font-family:var(--mono); font-size:12px; font-weight:700;" id="bluffCounter">Prompt 1 of 6</span>
+          <div class="timer-console">
+            <span class="t-tag">Pitch</span>
+            <span class="t-digits" id="bluffClock">00:45</span>
+            <button type="button" class="t-btn" onclick="startTimer('bluff')">▶</button>
+            <button type="button" class="t-btn" onclick="pauseTimer('bluff')">Ⅱ</button>
+            <button type="button" class="t-btn" onclick="resetTimer('bluff')">↺</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="secret-badge" id="secretRoleBadge">[Secret Card Hidden — Click “Deal Secret Card”]</span>
+        </div>
+
+        <p id="bluffPromptText" style="font-family:var(--serif); font-size:24px; font-weight:600; color:var(--ink-main); margin-bottom:16px;">
+          “Tell your partner about a gift or trip you waited over six months to experience—and how you kept the excitement alive.”
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn-cranberry" onclick="dealBluffCard()">🎴 Deal Secret Card</button>
+          <button type="button" class="btn-outline" onclick="hideBluffCard()">🙈 Hide Card</button>
+          <button type="button" class="btn-evergreen" onclick="nextBluffPrompt()">Next Prompt →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 3: VIDEO COMEDY SKETCH — "EARLY CHRISTMAS CELEBRATIONS"       -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st3">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 03 • Viewing &amp; Humour Analysis</span>
+          <h2>3. Comedy Sketch: “Early Christmas Celebrations”</h2>
+        </div>
+        <span class="stage-pill">7 mins • Watch &amp; Analyse</span>
+      </div>
+      <p class="stage-lead">Watch the short comedy sketch below, then complete the comprehension and humour-analysis questions.</p>
+
+      <div class="video-grid">
+        <div>
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/jY6LtcOu7aI?rel=0"
+              title="Barb and Lou's Early Christmas Sketch"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-muted); margin-top:8px;">
+            Clip: <i>“Barb and Lou's Early Christmas”</i> (0:58) •
+            <a href="https://www.youtube.com/watch?v=jY6LtcOu7aI" target="_blank" rel="noopener noreferrer" style="color:var(--cranberry); font-weight:700;">Open on YouTube ↗</a>
+          </p>
+        </div>
+
+        <div class="salon-card brass">
+          <h3>Before You Watch</h3>
+          <p style="font-size:13.8px; color:var(--ink-muted); margin-bottom:8px;">1. What happens when someone refuses to wait until December to celebrate Christmas?</p>
+          <p style="font-size:13.8px; color:var(--ink-muted);">2. Which comedic devices do sketches usually rely on: <i>understatement, escalation, deadpan delivery,</i> or <i>absurdity</i>?</p>
+        </div>
+      </div>
+
+      <div id="videoQuizBox">
+        <div class="rule-list">
+          <div class="rule-row">
+            <span>1. What is the central comedic premise of the sketch?</span>
+            <select class="salon-sel" data-answer="Taking early Christmas enthusiasm to a literal extreme">
+              <option value="">Choose...</option>
+              <option value="Taking early Christmas enthusiasm to a literal extreme">Taking early Christmas enthusiasm to a literal extreme</option>
+              <option value="Forgetting to buy gifts on December 24th">Forgetting to buy gifts on December 24th</option>
+              <option value="Complaining about winter weather">Complaining about winter weather</option>
+            </select>
+          </div>
+          <div class="rule-row">
+            <span>2. How does the humour build throughout the clip?</span>
+            <select class="salon-sel" data-answer="Through rapid escalation and deadpan commitment">
+              <option value="">Choose...</option>
+              <option value="Through slow historical explanation">Through slow historical explanation</option>
+              <option value="Through rapid escalation and deadpan commitment">Through rapid escalation and deadpan commitment</option>
+              <option value="Through slapstick accidents only">Through slapstick accidents only</option>
+            </select>
+          </div>
+          <div class="rule-row">
+            <span>3. What does the sketch satirise about modern holiday culture?</span>
+            <select class="salon-sel" data-answer="The impatience to skip straight to festive indulgence">
+              <option value="">Choose...</option>
+              <option value="The impatience to skip straight to festive indulgence">The impatience to skip straight to festive indulgence</option>
+              <option value="The high cost of international flights">The high cost of international flights</option>
+            </select>
+          </div>
+          <div class="rule-row">
+            <span>4. Post-watching discussion: Does celebrating too early ruin the magic, or extend the joy?</span>
+            <span style="font-size:13px; color:var(--cranberry); font-weight:700;">Discuss aloud (60s)</span>
+          </div>
+        </div>
+        <button type="button" class="btn-evergreen" onclick="gradeSelects('videoQuizBox', 'videoScore')">Check Viewing Answers</button>
+        <span class="score-tag" id="videoScore"></span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 4: READING & VOCABULARY — FESTIVE THREADS FEED                -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st4">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 04 • Authentic Reading &amp; C1 Lexis</span>
+          <h2>4. Reading &amp; Vocabulary: Festive Threads Feed</h2>
+        </div>
+        <span class="stage-pill">8 mins • 10 C1 Expressions</span>
+      </div>
+      <p class="stage-lead">Read the five Threads posts about countdowns and self-control. Notice the <b>10 highlighted C1 expressions</b> in context, then complete Tasks 4A and 4B.</p>
+
+      <div class="threads-feed">
+        <article class="thread-post">
+          <div class="thread-head">
+            <div class="thread-author">
+              <div class="thread-avatar">CL</div>
+              <div><div class="thread-handle">@claire.lindqvist</div><div class="thread-time">2h • Stockholm</div></div>
+            </div>
+            <span class="cefr-badge">Thread 1/5</span>
+          </div>
+          <p style="font-size:14.5px;">Unpopular opinion: opening all your gifts or binge-watching a holiday series on December 1st kills the magic. There is a quiet art to <span class="vocab-hl">delayed gratification</span>—when you <span class="vocab-hl">savour the build-up</span> instead of rushing to the finish line, every small ritual feels richer.</p>
+        </article>
+
+        <article class="thread-post">
+          <div class="thread-head">
+            <div class="thread-author">
+              <div class="thread-avatar" style="background:var(--cranberry);">MR</div>
+              <div><div class="thread-handle">@marcus_reid</div><div class="thread-time">4h • Edinburgh</div></div>
+            </div>
+            <span class="cefr-badge">Thread 2/5</span>
+          </div>
+          <p style="font-size:14.5px;">Walked past a bakery selling mince pies in October and nearly caved, but I decided to <span class="vocab-hl">defer</span> my first taste until December 1st. Keeping a strict rule helps <span class="vocab-hl">whet your appetite</span> so the first bite actually feels like an occasion.</p>
+        </article>
+
+        <article class="thread-post">
+          <div class="thread-head">
+            <div class="thread-author">
+              <div class="thread-avatar" style="background:var(--brass-dark);">AK</div>
+              <div><div class="thread-handle">@anya.koval</div><div class="thread-time">6h • Vienna</div></div>
+            </div>
+            <span class="cefr-badge">Thread 3/5</span>
+          </div>
+          <p style="font-size:14.5px;">Every year I swear I won't <span class="vocab-hl">succumb to impulse</span> during November flash sales, and every year I buy fairy lights I don't need. By mid-December the excitement has already <span class="vocab-hl">built up to a crescendo</span>—leaving Christmas Day itself feeling like a mild <span class="vocab-hl">anti-climax</span>.</p>
+        </article>
+
+        <article class="thread-post">
+          <div class="thread-head">
+            <div class="thread-author">
+              <div class="thread-avatar">JT</div>
+              <div><div class="thread-handle">@julian.thorpe</div><div class="thread-time">9h • Toronto</div></div>
+            </div>
+            <span class="cefr-badge">Thread 4/5</span>
+          </div>
+          <p style="font-size:14.5px;">Psychologists call it affective forecasting: we imagine a single holiday dinner will solve our entire year. Learn to <span class="vocab-hl">temper your expectations</span>—enjoy the <span class="vocab-hl">heightened anticipation</span> of December, without demanding perfection on the 25th.</p>
+        </article>
+
+        <article class="thread-post">
+          <div class="thread-head">
+            <div class="thread-author">
+              <div class="thread-avatar" style="background:var(--cranberry);">SN</div>
+              <div><div class="thread-handle">@sofia_novak</div><div class="thread-time">12h • Prague</div></div>
+            </div>
+            <span class="cefr-badge">Thread 5/5</span>
+          </div>
+          <p style="font-size:14.5px;">My secret for December? <span class="vocab-hl">Bide your time</span>. Put one small treat in an envelope for every Sunday of Advent instead of spending your whole festive budget in one chaotic weekend.</p>
+        </article>
+      </div>
+
+      <!-- Task 4A: Shuffled Matching -->
+      <div id="task4A" style="margin-bottom:22px;">
+        <h3 style="font-family:var(--serif); font-size:22px; color:var(--evergreen); margin-bottom:10px;">Task 4A · Match Each C1 Expression to Its Meaning</h3>
+        <div id="vocabMatchRows" class="rule-list"></div>
+        <button type="button" class="btn-evergreen" onclick="gradeSelects('task4A', 'score4A')">Check Task 4A</button>
+        <span class="score-tag" id="score4A"></span>
+      </div>
+
+      <!-- Task 4B: Contextual Gap-Fill with Clickable Word Chips -->
+      <div id="task4B">
+        <h3 style="font-family:var(--serif); font-size:22px; color:var(--evergreen); margin-bottom:10px;">Task 4B · Complete the Sentences (Click a chip to fill the active box)</h3>
+        <div class="chip-bank" id="threadsWordBank">
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'delayed gratification')">delayed gratification</button>
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'savour the build-up')">savour the build-up</button>
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'whet your appetite')">whet your appetite</button>
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'succumb to impulse')">succumb to impulse</button>
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'anti-climax')">anti-climax</button>
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'temper your expectations')">temper your expectations</button>
+          <button type="button" class="word-chip" onclick="insertWordChip('threadsWordBank', 'bide your time')">bide your time</button>
+        </div>
+
+        <div class="rule-list">
+          <div class="rule-row"><span>1. After months of breathless hype, the two-minute fireworks display felt like a bit of an <input type="text" class="salon-in" data-answer="anti-climax" placeholder="..." /> .</span></div>
+          <div class="rule-row"><span>2. Watching a two-minute trailer is designed to <input type="text" class="salon-in" data-answer="whet your appetite" placeholder="..." /> before the film's release.</span></div>
+          <div class="rule-row"><span>3. Rather than rushing into buying the first tree you see, <input type="text" class="salon-in" data-answer="bide your time" placeholder="..." /> until the local market opens.</span></div>
+          <div class="rule-row"><span>4. Saving your favourite pastry for Sunday morning is a classic example of <input type="text" class="salon-in" data-answer="delayed gratification" placeholder="..." /> .</span></div>
+          <div class="rule-row"><span>5. Travel planners often advise visitors to <input type="text" class="salon-in" data-answer="temper your expectations" placeholder="..." /> during peak holiday crowds.</span></div>
+          <div class="rule-row"><span>6. Keep your credit card in your pocket so you don't <input type="text" class="salon-in" data-answer="succumb to impulse" placeholder="..." /> at the winter market.</span></div>
+          <div class="rule-row"><span>7. Lighting one Advent candle each week helps us slow down and <input type="text" class="salon-in" data-answer="savour the build-up" placeholder="..." /> .</span></div>
+        </div>
+        <button type="button" class="btn-cranberry" onclick="gradeInputs('task4B', 'score4B')">Check Task 4B</button>
+        <span class="score-tag" id="score4B"></span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 5: FUNCTIONAL LANGUAGE — CONCEDING, CHALLENGING, REFRAMING    -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st5">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 05 • Discourse &amp; Negotiation Toolkit</span>
+          <h2>5. Functional Language: Conceding, Challenging, Qualifying, Reframing &amp; Negotiating</h2>
+        </div>
+        <span class="stage-pill">5 mins • C1 Discourse Frames</span>
+      </div>
+      <p class="stage-lead">Study the five discourse moves below, then match each C1 sentence to its exact rhetorical function.</p>
+
+      <div class="matrix-grid">
+        <div class="matrix-card">
+          <h4>1. Conceding a Point</h4>
+          <ul>
+            <li><b>Granted,</b> early decorations lift the mood, <b>yet</b> they dull the novelty.</li>
+            <li><b>Fair enough,</b> waiting requires patience, <b>but</b> the payoff is deeper.</li>
+            <li><b>Much as I see your point,</b> rushing ruins the rhythm.</li>
+          </ul>
+        </div>
+        <div class="matrix-card" style="border-left-color:var(--cranberry);">
+          <h4>2. Challenging an Assumption</h4>
+          <ul>
+            <li><b>That presupposes that</b> more spending equals more joy.</li>
+            <li><b>Aren't we conflating</b> excitement with genuine fulfilment?</li>
+            <li><b>I'd question the premise that</b> the event itself is the peak.</li>
+          </ul>
+        </div>
+        <div class="matrix-card" style="border-left-color:var(--brass);">
+          <h4>3. Qualifying a Claim</h4>
+          <ul>
+            <li><b>Up to a point, though</b> only if the wait isn't indefinite.</li>
+            <li><b>That holds true provided that</b> expectations stay realistic.</li>
+            <li><b>By and large, yes—with the caveat that</b> plans stay flexible.</li>
+          </ul>
+        </div>
+        <div class="matrix-card">
+          <h4>4. Reframing the Perspective</h4>
+          <ul>
+            <li><b>Looked at from another angle,</b> waiting is part of the gift.</li>
+            <li><b>Rather than seeing it as</b> a delay, treat it as a slow crescendo.</li>
+            <li><b>It is not so much</b> deprivation <b>as</b> deliberate pacing.</li>
+          </ul>
+        </div>
+        <div class="matrix-card" style="border-left-color:var(--cranberry);">
+          <h4>5. Negotiating &amp; Compromising</h4>
+          <ul>
+            <li><b>Suppose we meet halfway by</b> putting up lights on December 1st?</li>
+            <li><b>Would you be amenable to</b> capping gifts at €30?</li>
+            <li><b>If we defer</b> the big dinner, <b>we could</b> keep Sunday quiet.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="task5Match">
+        <h3 style="font-family:var(--serif); font-size:22px; color:var(--evergreen); margin-bottom:10px;">Task 5 · Identify the Rhetorical Move (5 Items)</h3>
+        <div class="rule-list">
+          <div class="rule-row"><span>1. “<b>It is not so much</b> self-denial <b>as</b> savouring the build-up.”</span><select class="salon-sel" data-answer="Reframing"><option value="">Choose move...</option><option value="Conceding">Conceding</option><option value="Challenging">Challenging</option><option value="Qualifying">Qualifying</option><option value="Reframing">Reframing</option><option value="Negotiating">Negotiating</option></select></div>
+          <div class="rule-row"><span>2. “<b>Granted,</b> December flash sales are tempting, <b>yet</b> impulse buys rarely satisfy.”</span><select class="salon-sel" data-answer="Conceding"><option value="">Choose move...</option><option value="Conceding">Conceding</option><option value="Challenging">Challenging</option><option value="Qualifying">Qualifying</option><option value="Reframing">Reframing</option><option value="Negotiating">Negotiating</option></select></div>
+          <div class="rule-row"><span>3. “<b>That presupposes that</b> happiness comes from instant gratification.”</span><select class="salon-sel" data-answer="Challenging"><option value="">Choose move...</option><option value="Conceding">Conceding</option><option value="Challenging">Challenging</option><option value="Qualifying">Qualifying</option><option value="Reframing">Reframing</option><option value="Negotiating">Negotiating</option></select></div>
+          <div class="rule-row"><span>4. “<b>Suppose we meet halfway by</b> opening one small gift on Christmas Eve?”</span><select class="salon-sel" data-answer="Negotiating"><option value="">Choose move...</option><option value="Conceding">Conceding</option><option value="Challenging">Challenging</option><option value="Qualifying">Qualifying</option><option value="Reframing">Reframing</option><option value="Negotiating">Negotiating</option></select></div>
+          <div class="rule-row"><span>5. “<b>That holds true provided that</b> we temper our expectations beforehand.”</span><select class="salon-sel" data-answer="Qualifying"><option value="">Choose move...</option><option value="Conceding">Conceding</option><option value="Challenging">Challenging</option><option value="Qualifying">Qualifying</option><option value="Reframing">Reframing</option><option value="Negotiating">Negotiating</option></select></div>
+        </div>
+        <button type="button" class="btn-evergreen" onclick="gradeSelects('task5Match', 'score5Match')">Check Task 5</button>
+        <span class="score-tag" id="score5Match"></span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 6: ROLE-PLAY — THE SCEPTICAL PSYCHOLOGIST                     -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st6">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 06 • Analytical Role-Play</span>
+          <h2>6. Role-Play: The Sceptical Psychologist</h2>
+        </div>
+        <span class="stage-pill">6 mins • 3-Min Dialogue</span>
+      </div>
+      <p class="stage-lead">One speaker defends their elaborate festive anticipation ritual; the other plays a sceptical behavioural psychologist probing cognitive biases.</p>
+
+      <div class="salon-card cranberry">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <strong style="font-family:var(--serif); font-size:22px; color:var(--evergreen);">Consultation Scenario</strong>
+          <div class="timer-console">
+            <span class="t-tag">Session</span>
+            <span class="t-digits" id="psychClock">03:00</span>
+            <button type="button" class="t-btn" onclick="startTimer('psych')">▶</button>
+            <button type="button" class="t-btn" onclick="pauseTimer('psych')">Ⅱ</button>
+            <button type="button" class="t-btn" onclick="resetTimer('psych')">↺</button>
+          </div>
+        </div>
+
+        <p style="font-size:14.5px; margin-bottom:12px;">
+          <b>Client (Speaker A):</b> You spend six weeks planning a perfectionist winter gathering, convinced it will be the highlight of your year. Use <i>savour the build-up, heightened anticipation,</i> and <i>reframe</i> your habit as healthy.<br>
+          <b>Sceptical Psychologist (Speaker B):</b> Challenge Speaker A's expectations gently using <i>conceding, challenging,</i> and <i>qualifying</i> phrases.
+        </p>
+
+        <button type="button" class="btn-cranberry" onclick="document.getElementById('psychSecretCard').classList.toggle('open')">
+          🧠 Toggle Sceptical Psychologist Cue Card
+        </button>
+
+        <div class="role-drawer" id="psychSecretCard">
+          <h4 style="font-family:var(--serif); font-size:19px; color:var(--cranberry-dark); margin-bottom:6px;">Psychologist's Probing Questions</h4>
+          <ul style="padding-left:18px; font-size:13.8px; line-height:1.7;">
+            <li>“<b>Granted,</b> planning feels energizing, <b>yet</b> aren't you setting yourself up for an inevitable <b>anti-climax</b>?”</li>
+            <li>“<b>That presupposes that</b> you can control everyone else's mood on the day.”</li>
+            <li>“How might you <b>temper your expectations</b> so you still enjoy the day if something goes wrong?”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 7: DEBATE & FESTIVE DILEMMAS                                  -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st7">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 07 • Debate &amp; Problem Solving</span>
+          <h2>7. Debate &amp; Festive Dilemmas</h2>
+        </div>
+        <span class="stage-pill">7 mins • Structured Debate</span>
+      </div>
+      <p class="stage-lead">First debate the central motion for 90–120 seconds, then propose diplomatic solutions to the festive dilemmas below.</p>
+
+      <div class="salon-card" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0;">Motion: “Christmas celebrations should never begin before December 1st.”</h3>
+          <div class="timer-console">
+            <span class="t-tag">Debate</span>
+            <span class="t-digits" id="debateClock">01:30</span>
+            <button type="button" class="t-btn" onclick="startTimer('debate')">▶</button>
+            <button type="button" class="t-btn" onclick="pauseTimer('debate')">Ⅱ</button>
+            <button type="button" class="t-btn" onclick="resetTimer('debate')">↺</button>
+          </div>
+        </div>
+
+        <div class="pro-con-grid">
+          <div class="stance-box">
+            <strong style="color:var(--evergreen);">For the Motion (Protect the Countdown)</strong>
+            <p style="margin-top:4px;">• Preserves <i>delayed gratification</i> and prevents festive fatigue.<br>• Keeps December distinct from autumn.</p>
+          </div>
+          <div class="stance-box">
+            <strong style="color:var(--cranberry);">Against the Motion (Extend the Light)</strong>
+            <p style="margin-top:4px;">• November is dark and bleak; early lights lift winter mood.<br>• Reframe early rituals as <i>whetting the appetite</i>.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--serif); font-size:22px; color:var(--evergreen); margin-bottom:10px;">Festive Dilemmas (Choose 2 and propose a C1 solution)</h3>
+      <div class="cards-2col" style="margin-bottom:0;">
+        <div class="salon-card brass">
+          <h3>Dilemma A: The November Neighbour</h3>
+          <p style="font-size:13.8px; color:var(--ink-muted);">Your flatmate puts up a flashing musical tree on November 5th. How do you negotiate a compromise?</p>
+        </div>
+        <div class="salon-card brass">
+          <h3>Dilemma B: Secret Santa Budget Creep</h3>
+          <p style="font-size:13.8px; color:var(--ink-muted);">Your office agreed on a €20 cap, but colleagues are hinting at luxury gifts. How do you address it?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 8: NEGOTIATION SIMULATION — SHARED CHRISTMAS PLANS            -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st8">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 08 • Co-Planning &amp; Compromise</span>
+          <h2>8. Negotiation Simulation: Shared Christmas Plans</h2>
+        </div>
+        <span class="stage-pill">6 mins • Live Negotiation</span>
+      </div>
+      <p class="stage-lead">You and your flatmate/partner have opposite festive instincts (one loves early extravagance; the other prefers minimalist calm). Negotiate and lock in your <b>Shared Festive Pact</b> below.</p>
+
+      <div class="salon-card">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+          <div>
+            <label style="font-family:var(--mono); font-size:11.5px; font-weight:700; display:block; margin-bottom:6px;">1. DECORATING DATE</label>
+            <select id="negDate" class="salon-sel" style="width:100%;" onchange="updateFestivePact()">
+              <option value="November 25th (lights only) & December 1st (tree)">Nov 25 (lights) + Dec 1 (tree)</option>
+              <option value="December 1st (full festive launch)">December 1st (full launch)</option>
+              <option value="December 10th (slow, minimalist build-up)">December 10th (slow build-up)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-family:var(--mono); font-size:11.5px; font-weight:700; display:block; margin-bottom:6px;">2. PER-PERSON SPENDING LIMIT</label>
+            <select id="negBudget" class="salon-sel" style="width:100%;" onchange="updateFestivePact()">
+              <option value="€35 per person (handmade or thoughtful gifts)">€35 per person (thoughtful cap)</option>
+              <option value="€60 per person (one shared experience + small gift)">€60 per person (experience + gift)</option>
+              <option value="€15 per person (strict low-spend challenge)">€15 per person (low-spend)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label style="font-family:var(--mono); font-size:11.5px; font-weight:700; display:block; margin-bottom:6px;">3. AGREED SHARED RITUALS (Pick up to 3)</label>
+          <div class="pill-group" id="negActivities">
+            <button type="button" class="opt-pill" onclick="toggleNegAct(this)">Sunday Advent candle &amp; spiced tea</button>
+            <button type="button" class="opt-pill" onclick="toggleNegAct(this)">One classic film per weekend</button>
+            <button type="button" class="opt-pill" onclick="toggleNegAct(this)">Evening winter market walk</button>
+            <button type="button" class="opt-pill" onclick="toggleNegAct(this)">Baking gingerbread on Dec 23rd</button>
+            <button type="button" class="opt-pill" onclick="toggleNegAct(this)">Screen-free board game night</button>
+          </div>
+        </div>
+
+        <div class="pact-card">
+          <strong style="font-family:var(--serif); font-size:21px; color:var(--cranberry);">📜 Our Agreed Festive Pact (Read aloud to confirm)</strong>
+          <p id="pactSummaryText" style="font-size:14.5px; margin-top:8px; line-height:1.7;">
+            “Suppose we meet halfway by starting decorations on <b>Nov 25 (lights) + Dec 1 (tree)</b> and capping spending at <b>€35 per person (thoughtful cap)</b>. Rather than succumbing to impulse, we agree to savour the build-up through <b>[select 1–3 shared rituals above]</b>!”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 9: INTERACTIVE 12-DOOR ADVENT CALENDAR CHALLENGE              -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st9">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 09 • Gamified Retrieval</span>
+          <h2>9. Interactive 12-Door Advent Calendar Challenge</h2>
+        </div>
+        <span class="stage-pill">5 mins • Click Any Door</span>
+      </div>
+      <p class="stage-lead">Open any door on the Advent calendar to reveal a bite-sized B2/C1 language or speaking challenge.</p>
+
+      <div class="advent-grid" id="adventGrid"></div>
+
+      <div class="advent-stage-box" id="adventStageBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong id="adventDoorTitle" style="font-family:var(--serif); font-size:22px; color:var(--cranberry);">Door 1</strong>
+          <button type="button" class="t-btn" onclick="document.getElementById('adventStageBox').classList.remove('open')">Close ✕</button>
+        </div>
+        <p id="adventDoorPrompt" style="font-size:15px; margin-bottom:10px;"></p>
+        <button type="button" class="btn-evergreen" onclick="document.getElementById('adventDoorHint').classList.add('open')">Show Suggested C1 Phrase / Key</button>
+        <div class="feedback-note" id="adventDoorHint"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 10: GUESSING GAME — "SECRET ANTICIPATION"                     -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st10">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 10 • Deductive Questioning</span>
+          <h2>10. Guessing Game: “Secret Anticipation”</h2>
+        </div>
+        <span class="stage-pill">4 mins • Max 10 Yes/No Questions</span>
+      </div>
+      <p class="stage-lead">One person holds a secret anticipation scenario; the other asks up to 10 Yes/No questions to deduce what they are waiting for!</p>
+
+      <div class="mystery-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <span style="font-family:var(--mono); font-size:12.5px; font-weight:700;">Questions Used: <b id="qUsedCount" style="color:var(--cranberry);">0</b> / 10</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline" onclick="incrementSecretQ()">+1 Question Asked</button>
+            <button type="button" class="btn-cranberry" onclick="revealSecretScenario()">👁️ Reveal / Next Card</button>
+          </div>
+        </div>
+
+        <p id="secretScenarioDisplay" style="font-family:var(--serif); font-size:22px; font-weight:700; color:var(--evergreen); background:var(--evergreen-soft); padding:14px 18px; border-radius:9px; margin-bottom:12px;">
+          [Hidden Card #1 — Click “Reveal / Next Card” if you are the answerer]
+        </p>
+
+        <p style="font-size:13.5px; color:var(--ink-muted);">
+          <b>Useful C1 Narrowing Questions:</b> <i>“Does this involve delayed gratification over several weeks?” • “Is the build-up usually social rather than solitary?” • “Does it carry a high risk of anti-climax?”</i>
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 11: CAPSTONE — "THE 12-MONTH JOY OF WAITING CHALLENGE"        -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st11">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 11 • Capstone Synthesis</span>
+          <h2>11. The 12-Month Joy of Waiting Challenge</h2>
+        </div>
+        <span class="stage-pill">4 mins • Annual Blueprint</span>
+      </div>
+      <p class="stage-lead">Design one intentional thing to look forward to across the year—so anticipation isn't confined to December.</p>
+
+      <div class="months-grid" id="monthsGrid"></div>
+
+      <button type="button" class="btn-evergreen" onclick="summarizeYearChallenge()">✨ Generate My Year of Anticipation Summary</button>
+      <div class="feedback-note" id="yearSummaryBox"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 12: CREATIVE EXTRA TASKS (VOICE MESSAGE & REFLECTIVE JOURNAL) -->
+    <!-- ================================================================= -->
+    <section class="stage-block" id="st12" style="margin-bottom:0;">
+      <div class="stage-header">
+        <div>
+          <span class="stage-kicker">Stage 12 • Post-Lesson Creative Extensions</span>
+          <h2>12. Creative Extra Tasks: Voice Message &amp; Reflective Journal</h2>
+        </div>
+        <span class="stage-pill">Take-Home / Consolidation</span>
+      </div>
+      <p class="stage-lead">Complete both creative production tasks using at least 4 target expressions from today's lesson.</p>
+
+      <div class="cards-2col" style="margin-bottom:0;">
+        <!-- Task 12A: Voice Message Recorder -->
+        <div class="salon-card cranberry">
+          <h3>🎙️ Task 12A · 60–90s Voice Message</h3>
+          <p style="font-size:13.8px; color:var(--ink-muted); margin-bottom:12px;">
+            Record a persuasive voice note to a close friend proposing a <b>low-spend, high-anticipation December plan</b>. Use at least 2 discourse moves (<i>conceding, reframing,</i> or <i>negotiating</i>).
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <button type="button" class="btn-cranberry" id="recStartBtn" onclick="startVoiceRec()">● Record Voice Note</button>
+            <button type="button" class="btn-outline" id="recStopBtn" onclick="stopVoiceRec()" disabled>■ Stop</button>
+          </div>
+          <p id="recStatus" style="font-family:var(--mono); font-size:11.5px; color:var(--ink-muted); margin-bottom:8px;">Ready to record (or practise aloud with the top pacing timer).</p>
+          <audio id="voicePlayback" controls style="width:100%; display:none;"></audio>
+        </div>
+
+        <!-- Task 12B: Reflective Journal -->
+        <div class="salon-card">
+          <h3>📓 Task 12B · Reflective Journal (120–160 Words)</h3>
+          <p style="font-size:13.8px; color:var(--ink-muted); margin-bottom:8px;">
+            Reflect on a time when waiting changed how you experienced an event. Did you <i>savour the build-up</i>, or did it end in an <i>anti-climax</i>?
+          </p>
+          <div style="font-family:var(--mono); font-size:11.5px; font-weight:700; margin-bottom:6px;" id="journalStats">
+            Words: 0 / 120–160 • Target lexis used: 0/3
+          </div>
+          <textarea id="journalEntry" class="salon-area" rows="5" oninput="updateJournalStats()" placeholder="Write your reflection here..."></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* --- 1. SCROLL PROGRESS & MASTER/STAGE TIMERS --- */
+    window.addEventListener('scroll', () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      document.getElementById('scrollFill').style.width = pct + '%';
+    });
+
+    const timers = {
+      master: { def: 60 * 60, left: 60 * 60, id: 'masterClock', handle: null },
+      bluff:  { def: 45,      left: 45,      id: 'bluffClock',  handle: null },
+      psych:  { def: 180,     left: 180,     id: 'psychClock',  handle: null },
+      debate: { def: 90,      left: 90,      id: 'debateClock', handle: null }
+    };
+
+    function fmtClock(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function paintTimer(k) {
+      const t = timers[k];
+      const el = document.getElementById(t.id);
+      if (!el) return;
+      el.textContent = fmtClock(t.left);
+      el.classList.toggle('urgent', t.left > 0 && t.left <= 10);
+    }
+
+    function startTimer(k) {
+      const t = timers[k];
+      if (t.handle) return;
+      t.handle = setInterval(() => {
+        if (t.left > 0) { t.left--; paintTimer(k); }
+        else pauseTimer(k);
+      }, 1000);
+    }
+
+    function pauseTimer(k) { clearInterval(timers[k].handle); timers[k].handle = null; }
+    function resetTimer(k) { pauseTimer(k); timers[k].left = timers[k].def; paintTimer(k); }
+
+    /* --- 2. STAGE 1 PARADOX SLIDER --- */
+    function updateParadoxPoll(val) {
+      const v = Number(val);
+      const out = document.getElementById('paradoxReadout');
+      if (v < 35) out.textContent = `${v}% — Event Purist: Waiting is merely an obstacle before the real experience begins.`;
+      else if (v <= 70) out.textContent = `${v}% — Balanced Hedonist: You savour the countdown, provided the celebration lives up to the hype.`;
+      else out.textContent = `${v}% — Connoisseur of Anticipation: For you, planning and waiting generate the sharpest dopamine.`;
+    }
+
+    /* --- 3. STAGE 2 BLUFFING GAME --- */
+    const bluffPrompts = [
+      "Tell your partner about a gift or trip you waited over six months to experience—and how you kept the excitement alive.",
+      "Describe an unusual family countdown tradition that takes place every December in your home.",
+      "Explain why you once deliberately postponed opening a birthday or holiday gift until January.",
+      "Share a story about a festive celebration whose build-up was thrilling, only for the day itself to be a total anti-climax.",
+      "Describe a strict self-control rule you follow every November to avoid holiday impulse spending.",
+      "Tell your partner about the earliest Christmas decoration you have ever seen in a neighbour's home—and how you reacted."
+    ];
+    let bluffIdx = 0;
+
+    function dealBluffCard() {
+      const isTruth = Math.random() < 0.5;
+      const badge = document.getElementById('secretRoleBadge');
+      badge.className = 'secret-badge ' + (isTruth ? 'truth' : 'bluff');
+      badge.textContent = isTruth ? 'SECRET CARD: TELL THE TRUTH' : 'SECRET CARD: TOTAL BLUFF (INVENT IT!)';
+    }
+
+    function hideBluffCard() {
+      const badge = document.getElementById('secretRoleBadge');
+      badge.className = 'secret-badge';
+      badge.textContent = '[Secret Card Hidden — Click “Deal Secret Card”]';
+    }
+
+    function nextBluffPrompt() {
+      bluffIdx = (bluffIdx + 1) % bluffPrompts.length;
+      document.getElementById('bluffCounter').textContent = `Prompt ${bluffIdx + 1} of ${bluffPrompts.length}`;
+      document.getElementById('bluffPromptText').textContent = `“${bluffPrompts[bluffIdx]}”`;
+      hideBluffCard();
+      resetTimer('bluff');
+    }
+
+    /* --- 4. STAGE 4 SHUFFLED VOCABULARY MATCHING & CHIPS --- */
+    const threadsVocab = [
+      { word: 'delayed gratification', def: 'Resisting an immediate reward in order to enjoy a richer reward later' },
+      { word: 'savour the build-up', def: 'Deliberately enjoy every stage of waiting before an event arrives' },
+      { word: 'defer', def: 'Postpone or put off an action or pleasure until a later time' },
+      { word: 'whet your appetite', def: 'Stimulate someone’s desire or curiosity for something to come' },
+      { word: 'succumb to impulse', def: 'Give in to a sudden urge to buy or act without thinking' },
+      { word: 'built up to a crescendo', def: 'Gradually increased in intensity until reaching a peak' },
+      { word: 'anti-climax', def: 'A disappointing ending after a period of high excitement' },
+      { word: 'temper your expectations', def: 'Make your hopes more realistic so you are not disappointed' },
+      { word: 'heightened anticipation', def: 'An intensified feeling of excitement while waiting for something' },
+      { word: 'bide your time', def: 'Wait patiently for the exact right moment to act' }
+    ];
+
+    (function buildVocabMatch() {
+      const box = document.getElementById('vocabMatchRows');
+      if (!box) return;
+      const shuffled = threadsVocab.map(v => v.word).sort(() => Math.random() - 0.5);
+      threadsVocab.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'rule-row';
+        row.innerHTML = `
+          <span><b>${i + 1}.</b> ${item.def}</span>
+          <select class="salon-sel" data-answer="${item.word}">
+            <option value="">Choose expression...</option>
+            ${shuffled.map(w => `<option value="${w}">${w}</option>`).join('')}
+          </select>
+        `;
+        box.appendChild(row);
+      });
+    })();
+
+    let activeChipInput = null;
+    document.addEventListener('focusin', e => {
+      if (e.target.matches('input.salon-in[data-answer]')) activeChipInput = e.target;
+    });
+
+    function insertWordChip(bankId, word) {
+      const container = document.getElementById(bankId).parentElement;
+      const inputs = Array.from(container.querySelectorAll('input.salon-in[data-answer]'));
+      const target = (activeChipInput && container.contains(activeChipInput))
+        ? activeChipInput
+        : inputs.find(i => !i.value.trim()) || inputs[0];
+      if (target) {
+        target.value = word;
+        target.focus();
+        activeChipInput = inputs.find(i => !i.value.trim()) || target;
+      }
+    }
+
+    /* --- 5. STAGE 8 NEGOTIATION PACT BUILDER --- */
+    function toggleNegAct(btn) {
+      const picked = Array.from(document.querySelectorAll('#negActivities .opt-pill.picked'));
+      if (!btn.classList.contains('picked') && picked.length >= 3) return;
+      btn.classList.toggle('picked');
+      updateFestivePact();
+    }
+
+    function updateFestivePact() {
+      const dt = document.getElementById('negDate').value;
+      const bg = document.getElementById('negBudget').value;
+      const acts = Array.from(document.querySelectorAll('#negActivities .opt-pill.picked')).map(b => b.textContent.trim());
+      const actStr = acts.length ? acts.join(', ') : '[select 1–3 shared rituals above]';
+      document.getElementById('pactSummaryText').innerHTML =
+        `“Suppose we meet halfway by starting decorations on <b>${dt}</b> and capping spending at <b>${bg}</b>. Rather than succumbing to impulse, we agree to savour the build-up through <b>${actStr}</b>!”`;
+    }
+
+    /* --- 6. STAGE 9 12-DOOR ADVENT CALENDAR --- */
+    const adventDoors = [
+      { prompt: "Reframe this complaint in 1 sentence: 'Waiting three weeks for our holiday is exhausting.'", key: "Suggested: 'Looked at from another angle, those three weeks let us savour the build-up.'" },
+      { prompt: "Use 'delayed gratification' in a sentence about online shopping.", key: "Suggested: 'Practising delayed gratification saves you from regretting November impulse purchases.'" },
+      { prompt: "Concede a point to someone who plays Christmas songs in October.", key: "Suggested: 'Granted, festive music lifts the mood on grey days, yet it dulls the December magic.'" },
+      { prompt: "Describe a movie or concert that was an 'anti-climax'.", key: "Suggested: 'After months of heightened anticipation, the finale felt like a complete anti-climax.'" },
+      { prompt: "Negotiate a gift-spending limit with a generous friend.", key: "Suggested: 'Suppose we meet halfway by setting a €25 cap and writing thoughtful cards?'" },
+      { prompt: "Challenge the assumption that expensive gifts create better memories.", key: "Suggested: 'That presupposes that price tags matter more than shared rituals.'" },
+      { prompt: "Use 'whet one's appetite' to describe an Advent tradition.", key: "Suggested: 'Opening one small window each morning helps whet your appetite for Christmas.'" },
+      { prompt: "Give advice to a perfectionist host using 'temper your expectations'.", key: "Suggested: 'You'll enjoy the evening far more if you temper your expectations and stay flexible.'" },
+      { prompt: "Use 'bide one's time' in a workplace or festive context.", key: "Suggested: 'Instead of rushing to buy everything now, bide your time until the winter market opens.'" },
+      { prompt: "Qualify the statement: 'Anticipation is always better than reality.'", key: "Suggested: 'Up to a point, though only provided that the actual event doesn't disappoint completely.'" },
+      { prompt: "Use 'build up to a crescendo' to describe December 24th.", key: "Suggested: 'The excitement in the house builds up to a crescendo by Christmas Eve.'" },
+      { prompt: "Deliver a 20-second toast to 'The Joy of Waiting'!", key: "Free C1 production — celebrate patience, shared rituals, and deliberate pacing." }
+    ];
+
+    (function renderAdventDoors() {
+      const grid = document.getElementById('adventGrid');
+      if (!grid) return;
+      adventDoors.forEach((d, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'advent-door';
+        btn.innerHTML = `<div class="door-num">${idx + 1}</div><div class="door-sub">Day ${idx + 1}</div>`;
+        btn.onclick = () => {
+          btn.classList.add('opened');
+          document.getElementById('adventDoorTitle').textContent = `Door ${idx + 1} Challenge`;
+          document.getElementById('adventDoorPrompt').textContent = d.prompt;
+          const hintBox = document.getElementById('adventDoorHint');
+          hintBox.classList.remove('open');
+          hintBox.textContent = d.key;
+          document.getElementById('adventStageBox').classList.add('open');
+        };
+        grid.appendChild(btn);
+      });
+    })();
+
+    /* --- 7. STAGE 10 SECRET ANTICIPATION GUESSING GAME --- */
+    const secretScenarios = [
+      "The night before an early-morning international flight",
+      "Hiding a handmade gift in your wardrobe for three weeks",
+      "Waiting for midnight on New Year's Eve with close friends",
+      "The final Friday afternoon before a two-week winter break",
+      "Waiting for the first heavy snowfall after checking the forecast all week",
+      "Sitting in a darkened theatre two minutes before the curtain rises",
+      "Waiting for a homemade sourdough loaf or gingerbread batch to finish baking",
+      "Counting down the final days until a long-distance friend arrives at the airport"
+    ];
+    let secretIdx = 0;
+    let qCount = 0;
+    let secretShown = false;
+
+    function incrementSecretQ() {
+      if (qCount < 10) qCount++;
+      document.getElementById('qUsedCount').textContent = qCount;
+    }
+
+    function revealSecretScenario() {
+      const box = document.getElementById('secretScenarioDisplay');
+      if (!secretShown) {
+        box.textContent = `Secret Card #${secretIdx + 1}: “${secretScenarios[secretIdx]}”`;
+        secretShown = true;
+      } else {
+        secretIdx = (secretIdx + 1) % secretScenarios.length;
+        qCount = 0;
+        secretShown = false;
+        document.getElementById('qUsedCount').textContent = '0';
+        box.textContent = `[Hidden Card #${secretIdx + 1} — Click “Reveal / Next Card” if you are the answerer]`;
+      }
+    }
+
+    /* --- 8. STAGE 11 12-MONTH CHALLENGE --- */
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    (function buildMonthsGrid() {
+      const grid = document.getElementById('monthsGrid');
+      if (!grid) return;
+      monthNames.forEach(m => {
+        const cell = document.createElement('div');
+        cell.className = 'month-cell';
+        cell.innerHTML = `<span class="month-label">${m}</span><input type="text" class="salon-in" style="width:100%;" data-month="${m}" placeholder="One thing to look forward to..." />`;
+        grid.appendChild(cell);
+      });
+    })();
+
+    function summarizeYearChallenge() {
+      const entries = Array.from(document.querySelectorAll('#monthsGrid input[data-month]'))
+        .filter(i => i.value.trim())
+        .map(i => `<b>${i.dataset.month}:</b> ${i.value.trim()}`);
+      const out = document.getElementById('yearSummaryBox');
+      out.classList.add('open');
+      out.innerHTML = entries.length
+        ? `<strong>Your 12-Month Joy of Waiting Blueprint (${entries.length}/12 months planned):</strong><br>${entries.join(' &nbsp;•&nbsp; ')}`
+        : 'Type at least 2–3 monthly milestones above to generate your personal anticipation calendar!';
+    }
+
+    /* --- 9. STAGE 12 VOICE RECORDER & REFLECTIVE JOURNAL --- */
+    let mediaRec = null;
+    let audioChunks = [];
+
+    async function startVoiceRec() {
+      const status = document.getElementById('recStatus');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Microphone API unavailable in this browser — use the top pacing timer to practise aloud!';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRec.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const audioEl = document.getElementById('voicePlayback');
+          audioEl.src = URL.createObjectURL(blob);
+          audioEl.style.display = 'block';
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRec.start();
+        document.getElementById('recStartBtn').disabled = true;
+        document.getElementById('recStopBtn').disabled = false;
+        status.textContent = '● Recording your 60–90s voice message...';
+      } catch (err) {
+        status.textContent = 'Microphone permission declined — speak aloud using the top 60:00 timer instead.';
+      }
+    }
+
+    function stopVoiceRec() {
+      if (mediaRec && mediaRec.state !== 'inactive') {
+        mediaRec.stop();
+        document.getElementById('recStartBtn').disabled = false;
+        document.getElementById('recStopBtn').disabled = true;
+        document.getElementById('recStatus').textContent = 'Recording saved below — listen back to check your C1 phrasing!';
+      }
+    }
+
+    function updateJournalStats() {
+      const txt = document.getElementById('journalEntry').value;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      const lexisRegex = /(delayed gratification|savour|defer|whet|impulse|crescendo|anti-climax|temper|anticipation|bide|granted|presupposes|halfway)/gi;
+      const found = new Set((txt.match(lexisRegex) || []).map(w => w.toLowerCase()));
+      document.getElementById('journalStats').textContent = `Words: ${words} / 120–160 • Target lexis used: ${found.size}/3`;
+    }
+
+    /* --- 10. GRADING HELPERS --- */
+    function gradeSelects(boxId, scoreId) {
+      const selects = document.querySelectorAll(`#${boxId} select[data-answer]`);
+      let total = 0, ok = 0;
+      selects.forEach(sel => {
+        total++;
+        const val = (sel.value || '').trim().toLowerCase();
+        const ans = sel.dataset.answer.toLowerCase();
+        sel.classList.remove('mark-ok', 'mark-bad');
+        if (!val) return;
+        if (val === ans) { sel.classList.add('mark-ok'); ok++; }
+        else sel.classList.add('mark-bad');
+      });
+      const out = document.getElementById(scoreId);
+      out.textContent = `${ok} / ${total} correct`;
+      out.style.color = ok === total ? '#15803D' : '#8B2635';
+    }
+
+    function gradeInputs(boxId, scoreId) {
+      const inputs = document.querySelectorAll(`#${boxId} input[data-answer]`);
+      let total = 0, ok = 0;
+      inputs.forEach(inp => {
+        total++;
+        const val = (inp.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const ans = inp.dataset.answer.toLowerCase();
+        inp.classList.remove('mark-ok', 'mark-bad');
+        if (!val) return;
+        if (val === ans) { inp.classList.add('mark-ok'); ok++; }
+        else inp.classList.add('mark-bad');
+      });
+      const out = document.getElementById(scoreId);
+      out.textContent = `${ok} / ${total} correct`;
+      out.style.color = ok === total ? '#15803D' : '#8B2635';
+    }
+
+    /* --- 11. FLOATING ANNOTATION CANVAS & BOARD TOOLS --- */
+    const canvas = document.getElementById('annotationCanvas');
+    const ctx = canvas.getContext('2d');
+    let boardTool = 'pointer';
+    let boardColor = '#8B2635';
+    let isDrawing = false;
+    let strokes = [];
+    let currentStroke = null;
+
+    function resizeBoardCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      redrawStrokes();
+    }
+    window.addEventListener('resize', resizeBoardCanvas);
+    resizeBoardCanvas();
+
+    function toggleMorePopover() {
+      const pop = document.getElementById('pillMorePopover');
+      const dots = document.getElementById('moreDotsBtn');
+      const isOpen = pop.classList.toggle('open');
+      dots.classList.toggle('active', isOpen);
+    }
+
+    function setBoardTool(tool) {
+      boardTool = tool;
+      document.querySelectorAll('#boardDock .pill-tool-btn[data-tool]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tool === tool);
+      });
+      document.getElementById('highlighterModeBtn').classList.toggle('active-mode', tool === 'highlighter');
+      canvas.classList.toggle('drawing', tool === 'pen' || tool === 'highlighter');
+    }
+
+    function activateHighlighterMode() {
+      setBoardTool('highlighter');
+      document.getElementById('pillMorePopover').classList.remove('open');
+      document.getElementById('moreDotsBtn').classList.remove('active');
+    }
+
+    function toggleCanvasVisibility() {
+      const hidden = canvas.classList.toggle('hidden-canvas');
+      document.getElementById('toggleCanvasVisBtn').textContent = hidden ? '👁️ Show Drawings' : '🙈 Hide Drawings';
+    }
+
+    function setBoardColor(color, btn) {
+      boardColor = color;
+      document.querySelectorAll('.popover-swatches .swatch-dot').forEach(d => d.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function redrawStrokes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokes.forEach(st => {
+        if (st.pts.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.tool === 'highlighter' ? 16 : 3;
+        ctx.globalAlpha = st.tool === 'highlighter' ? 0.28 : 0.92;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(st.pts[0].x, st.pts[0].y);
+        for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (boardTool !== 'pen' && boardTool !== 'highlighter') return;
+      isDrawing = true;
+      currentStroke = { tool: boardTool, color: boardColor, pts: [{ x: e.clientX, y: e.clientY }] };
+      strokes.push(currentStroke);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!isDrawing || !currentStroke) return;
+      currentStroke.pts.push({ x: e.clientX, y: e.clientY });
+      redrawStrokes();
+    });
+
+    window.addEventListener('pointerup', () => { isDrawing = false; currentStroke = null; });
+
+    function undoBoardStroke() {
+      strokes.pop();
+      redrawStrokes();
+    }
+
+    function clearBoardAll() {
+      strokes = [];
+      redrawStrokes();
+      document.querySelectorAll('.board-sticky, .board-label').forEach(el => el.remove());
+    }
+
+    function makeDraggable(el) {
+      let offX = 0, offY = 0, dragging = false;
+      el.addEventListener('pointerdown', e => {
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+        dragging = true;
+        offX = e.clientX - el.offsetLeft;
+        offY = e.clientY - el.offsetTop;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        el.style.left = (e.clientX - offX) + 'px';
+        el.style.top = (e.clientY - offY) + 'px';
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+    }
+
+    function addStickyNote() {
+      setBoardTool('pointer');
+      const note = document.createElement('div');
+      note.className = 'board-sticky';
+      note.style.left = (140 + Math.random() * 140) + 'px';
+      note.style.top = (140 + Math.random() * 120) + 'px';
+      note.innerHTML = `<div class="board-sticky-head"><span>SALON NOTE</span><button type="button" style="border:none;background:none;cursor:pointer;font-weight:700;" onclick="this.closest('.board-sticky').remove()">✕</button></div><textarea placeholder="Jot down C1 phrasing..."></textarea>`;
+      document.body.appendChild(note);
+      makeDraggable(note);
+    }
+
+    function addTextLabel() {
+      setBoardTool('pointer');
+      const lbl = document.createElement('div');
+      lbl.className = 'board-label';
+      lbl.style.left = (180 + Math.random() * 140) + 'px';
+      lbl.style.top = (180 + Math.random() * 120) + 'px';
+      lbl.innerHTML = `<input type="text" placeholder="Type board label..." /><button type="button" style="border:none;background:none;cursor:pointer;font-size:12px;" onclick="this.parentElement.remove()">✕</button>`;
+      document.body.appendChild(lbl);
+      makeDraggable(lbl);
+    }
+  </script>
+
+  <script src="../tracker.js"></script>
+</body>
+</html>
