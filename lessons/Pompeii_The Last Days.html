@@ -185,6 +185,19 @@
       border-bottom: 1px solid var(--ochre);
       z-index: 2;
     }
+    .phead-actions { display: flex; align-items: center; gap: 10px; }
+    .done-pill {
+      font: 700 12px var(--sans);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 3px 9px;
+      border-radius: 3px;
+      background: #2f6338;
+      color: #fffaf0;
+      display: none;
+    }
+    .done-pill.show { display: inline-block; }
+
     h2, h3, h4 { font-family: var(--serif); color: var(--wine); margin: .6em 0 .3em; line-height: 1.15; text-wrap: balance; }
     h2 { font-size: 28px; margin: 0; }
     h3 { font-size: 24px; }
@@ -328,7 +341,10 @@
     <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
       <div id="phead">
         <h2 id="ptitle"></h2>
-        <button id="close" type="button">Close</button>
+        <div class="phead-actions">
+          <span class="done-pill" id="pdone">Completed</span>
+          <button id="close" type="button">Close</button>
+        </div>
       </div>
       <div id="pbody"></div>
     </div>
@@ -1217,7 +1233,7 @@
     }
 
     /* ---------- stage ---------- */
-    const stage = $('#stage'), cv = $('#cv'), spots = $('#spots'), hint = $('#hint'), exits = $('#exits'), panel = $('#panel'), pbody = $('#pbody');
+    const stage = $('#stage'), cv = $('#cv'), spots = $('#spots'), hint = $('#hint'), exits = $('#exits'), panel = $('#panel'), pbody = $('#pbody'), pdone = $('#pdone');
     const done = (sc, id) => !!S.ok[sc + ':' + id];
 
     function fit() {
@@ -1276,8 +1292,9 @@
       $('#satchel').hidden = !S.intro || S.scene === 'end';
     }
 
-    function show(title, fill, wide) {
+    function show(title, fill, wide, isDone = false) {
       $('#ptitle').textContent = title;
+      pdone.classList.toggle('show', isDone);
       pbody.replaceChildren();
       panel.className = wide ? 'wide' : '';
       panel.hidden = false;
@@ -1287,10 +1304,32 @@
     }
 
     function open_(id, s) {
-      if (s.lock && !s.lock()) { show(s.label, b => b.append(el('p', {}, s.why))); return; }
-      if (s.go) { S.ok[S.scene + ':' + id] = 1; save(); go(s.go); return; }
+      if (s.lock && !s.lock()) {
+        show(s.label, b => b.append(el('p', {}, s.why)), false, false);
+        return;
+      }
+      if (s.go) {
+        S.ok[S.scene + ':' + id] = 1;
+        save();
+        go(s.go);
+        return;
+      }
       const sc = S.scene;
-      show(s.label, body => s.run({ body, key: sc + ':' + id, done: () => { S.ok[sc + ':' + id] = 1; save(); status(); } }), s.wide);
+      show(
+        s.label,
+        body => s.run({
+          body,
+          key: sc + ':' + id,
+          done: () => {
+            S.ok[sc + ':' + id] = 1;
+            save();
+            pdone.classList.add('show');
+            status();
+          }
+        }),
+        s.wide,
+        done(sc, id)
+      );
     }
 
     function closePanel(silent) {
@@ -1340,7 +1379,7 @@
       const notes = Object.values(S.ans).flatMap(v => Object.values(v).filter(t => typeof t === 'string' && t.trim().split(/\s+/).length > 4));
       if (notes.length) b.append(el('h3', {}, 'What you have written'), ...notes.map(t => el('p', { class: 'note' }, t)));
       b.append(el('h3', {}, 'Expressions collected'), el('p', {}, WORDS.filter(w => S.ok[w[0]]).flatMap(w => w[1]).join(' · ') || 'None yet.'));
-    });
+    }, false, false);
 
     $('#full').onclick = () => {
       try {
@@ -1580,35 +1619,54 @@
         spots: {
           words: { label: 'Index cards', run: match([['to unfold', 'to develop gradually'], ['to bear the brunt of', 'to suffer the worst part of'], ['to seek refuge', 'to look for shelter'], ['to succumb to', 'to be overcome by'], ['to leave an indelible mark', 'to have a permanent effect'], ['an unprecedented glimpse into', 'a view never possible before'], ['to reconstruct the sequence of events', 'to work out what happened in what order']], 'Match each expression to its meaning. You will meet them in the article.') },
           amap: { label: 'Map of the bay', wide: true, run: d => { d.body.append(el('div', { html: ARTS.MAP }), chips(PLACES)); d.done(); } },
-          article: { label: 'The magazine article', wide: true, lock: () => done('archive', 'words'), why: 'Sort the index cards first. They hold words you will need.', run: d => {
-            const art = el('article', { class: 'mag', html: ARTICLE });
-            d.body.append(art);
-            art.querySelector('[data-slot=map]').append(chips(PLACES));
-            art.querySelector('[data-slot=erupt]').innerHTML = ARTS.ERUPT;
-            art.querySelector('[data-slot=arte]').append(chips(RELICS));
-            const c = document.createElement('canvas'); c.width = 1600; c.height = 900;
-            const keep = [g, R, HOT]; paintScene('store', c); [g, R, HOT] = keep;
-            const crop = document.createElement('canvas'); crop.width = 420; crop.height = 170;
-            crop.getContext('2d').drawImage(c, 862, 430, 420, 170, 0, 0, 420, 170);
-            art.querySelector('[data-slot=cast]').append(el('img', { src: crop.toDataURL('image/jpeg', 0.85), alt: 'Illustration of a plaster cast' }), el('small', {}, 'Illustration, not a photograph of a particular cast.'));
-            seq(
+          article: {
+            label: 'The magazine article',
+            wide: true,
+            lock: () => done('archive', 'words'),
+            why: 'Sort the index cards first. They hold words you will need.',
+            run: d => {
+              /* Mark the article as opened immediately so the student is never blocked from advancing after reading */
+              d.done();
+              const art = el('article', { class: 'mag', html: ARTICLE });
+              d.body.append(art);
+              art.querySelector('[data-slot=map]').append(chips(PLACES));
+              art.querySelector('[data-slot=erupt]').innerHTML = ARTS.ERUPT;
+              art.querySelector('[data-slot=arte]').append(chips(RELICS));
+
+              const c = document.createElement('canvas'); c.width = 1600; c.height = 900;
+              const keep = [g, R, HOT]; paintScene('store', c); [g, R, HOT] = keep;
+              const crop = document.createElement('canvas'); crop.width = 420; crop.height = 170;
+              crop.getContext('2d').drawImage(c, 862, 430, 420, 170, 0, 0, 420, 170);
+              art.querySelector('[data-slot=cast]').append(el('img', { src: crop.toDataURL('image/jpeg', 0.85), alt: 'Illustration of a plaster cast' }), el('small', {}, 'Illustration, not a photograph of a particular cast.'));
+
+              const t1 = el('div', { class: 'step' });
+              const t2 = el('div', { class: 'step' });
+              const t3 = el('div', { class: 'step' });
+              d.body.append(t1, t2, t3);
+
               quiz([
                 ['Main idea of the article?', ['Pompeii preserves rich evidence of ordinary lives, but it needs careful interpretation.', 'Pompeii was the empire’s most important city.', 'Everyone died because they ignored warnings.'], 'It balances discovery with caution.', 'Look at the last two sections.'],
                 ['Why does the wind direction matter?', ['It helps explain why Pompeii received so much pumice.', 'It saved the town.', 'It caused the eruption.'], 'The cloud drifted south-east.'],
                 ['What can be inferred about Pliny’s letters?', ['They are valuable but indirect evidence for Pompeii.', 'They describe its streets in detail.', 'They were written by Tacitus.'], 'He watched from Misenum.', 'Where was he?'],
                 ['"A seductive exaggeration": the phrase "frozen in time" is…', ['attractive but partly misleading', 'completely false and unpleasant', 'scientifically precise'], 'Seductive things can mislead.'],
                 ['"Challenge prevailing assumptions" means…', ['question what is widely taken to be true', 'defend popular opinion', 'ignore the evidence'], 'Prevailing means widespread.']
-              ], { intro: '<h3>Reading tasks</h3>' }),
+              ], { intro: '<h3>1. Reading comprehension & inference</h3>' })({ body: t1, key: d.key + '.0', done: () => {} });
+
               quiz([
                 ['Excavations began in 1748.', ['Fact'], 'It is recorded.'],
                 ['The remains ask visitors for restraint and respect.', ['Interpretation'], 'A reasoned ethical view.'],
                 ['An adult holding a child must be its mother.', ['Assumption'], 'The DNA study shows why this is unsafe.', 'Remember the armlet.'],
                 ['The mountain seemed unremarkable to most observers.', ['Interpretation'], 'Inferred; nobody was surveyed.'],
                 ['Anyone who stayed indoors did not care about the danger.', ['Assumption'], 'There were many possible reasons to stay.']
-              ], { fixed: ['Fact', 'Interpretation', 'Assumption'], intro: '<h3>Fact, interpretation or assumption?</h3>' }),
-              order(['The column rises', 'Pumice falls on Pompeii', 'Roofs give way', 'Currents devastate Herculaneum', 'Currents reach Pompeii', 'Excavation begins, many centuries later'], '<h3>Rebuild the sequence</h3>', 'Herculaneum is hit before the currents reach Pompeii.')
-            )({ body: d.body.append(el('div')), key: d.key, done: d.done });
-          } },
+              ], { fixed: ['Fact', 'Interpretation', 'Assumption'], intro: '<h3>2. Fact, interpretation or assumption?</h3>' })({ body: t2, key: d.key + '.1', done: () => {} });
+
+              order(
+                ['The column rises', 'Pumice falls on Pompeii', 'Roofs give way', 'Currents devastate Herculaneum', 'Currents reach Pompeii', 'Excavation begins, many centuries later'],
+                '<h3>3. Rebuild the sequence</h3>',
+                'Herculaneum is hit before the currents reach Pompeii.'
+              )({ body: t3, key: d.key + '.2', done: () => {} });
+            }
+          },
           relics: { label: 'Recovered objects', run: d => { d.body.append(el('div', { html: ARTS.ARTE }), chips(RELICS)); d.done(); } }
         }
       },
@@ -1808,6 +1866,6 @@
 
     render();
   </script>
-  <script src="../tracker.js"></script>
+    <script src="../tracker.js"></script>
 </body>
 </html>
