@@ -274,6 +274,9 @@ const LESSONS = [
     type: "Interactive lesson",
     category: "Culture & Traditions",
     description: "An interactive Christmas adventure through the festive markets of Germany! Explore German Christmas traditions, discover regional specialities, learn useful vocabulary, complete reading challenges, visit market stalls, practise shopping conversations and manage a €50 budget. Develop reading and speaking skills through fun quizzes, role-plays and a final creative challenge.",
-    file: "lessons/Christmas_Markets_in_Germany_A2-B1_Lesson.html"
+    files: {
+        lesson: "lessons/Christmas_Markets_in_Germany_A2-B1_Lesson.html",
+        journal: "lessons-christmas-markets-2008.pdf"
+    }
 },
 ];
