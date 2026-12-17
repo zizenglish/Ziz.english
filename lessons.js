@@ -268,4 +268,12 @@ const LESSONS = [
     description: "Explore the psychology of anticipation and delayed gratification through bluffing games, an early-Christmas comedy sketch, festive Threads posts, reframing and negotiation language, role-play, a 12-door advent challenge, and a 12-month waiting plan.",
     file: "lessons/the_joy_of_waiting.html"
 },
+    {
+    title: "Christmas Markets in Germany",
+    level: "A2–B1",
+    type: "Interactive lesson",
+    category: "Culture & Traditions",
+    description: "An interactive Christmas adventure through the festive markets of Germany! Explore German Christmas traditions, discover regional specialities, learn useful vocabulary, complete reading challenges, visit market stalls, practise shopping conversations and manage a €50 budget. Develop reading and speaking skills through fun quizzes, role-plays and a final creative challenge.",
+    file: "lessons/Christmas_Markets_in_Germany_A2-B1.html"
+},
 ];
