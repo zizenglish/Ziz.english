@@ -60,11 +60,47 @@
   }, true);
 
   // 2. Snowfall + snow-dusted click feedback
-  function initSnow() {
+function initSnow() {
+    if (!document.getElementById('ziz-snow-style')) {
+      const st = document.createElement('style');
+      st.id = 'ziz-snow-style';
+      st.textContent = `
+        .ziz-snow-dusted {
+          position: relative !important;
+          overflow: visible !important;
+        }
+        .ziz-snow-dusted::before {
+          content: "";
+          position: absolute;
+          left: -4px;
+          right: -4px;
+          top: -10px;
+          height: 16px;
+          pointer-events: none;
+          border-radius: 999px 999px 10px 10px;
+          background:
+            radial-gradient(circle at 18% 65%, #ffffff 0 9px, transparent 10px),
+            radial-gradient(circle at 50% 45%, #ffffff 0 12px, transparent 13px),
+            radial-gradient(circle at 82% 62%, #ffffff 0 10px, transparent 11px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(235, 246, 255, 0.85));
+          filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+          animation: zizSnowMelt 2.6s ease-out forwards;
+        }
+        @keyframes zizSnowMelt {
+          0%   { opacity: 0; transform: translateY(-8px) scale(0.92); }
+          14%  { opacity: 1; transform: translateY(0) scale(1.03); }
+          70%  { opacity: 0.92; transform: translateY(1px) scale(1); }
+          100% { opacity: 0; transform: translateY(4px) scale(0.96); }
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
     const cv = document.createElement('canvas');
     cv.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9990;';
     document.body.appendChild(cv);
     const ctx = cv.getContext('2d');
+
     const flakes = Array.from({ length: 45 }, () => ({
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
@@ -72,29 +108,76 @@
       v: 0.4 + Math.random() * 0.9,
       d: (Math.random() - 0.5) * 0.6,
     }));
-    const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
-    addEventListener('resize', resize); resize();
+    const puffs = [];
+
+    const resize = () => {
+      cv.width = innerWidth;
+      cv.height = innerHeight;
+    };
+    addEventListener('resize', resize);
+    resize();
 
     const tick = () => {
       ctx.clearRect(0, 0, cv.width, cv.height);
       if (state.snowEnabled && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         ctx.fillStyle = 'rgba(255,255,255,0.72)';
         for (const f of flakes) {
-          f.y += f.v; f.x += f.d;
-          if (f.y > cv.height) { f.y = -6; f.x = Math.random() * cv.width; }
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          f.y += f.v;
+          f.x += f.d;
+          if (f.y > cv.height) {
+            f.y = -6;
+            f.x = Math.random() * cv.width;
+          }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
+
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const p = puffs[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.life -= 0.035;
+        if (p.life <= 0) {
+          puffs.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(255,255,255,${p.life.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
 
     document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('button, .btn, .chip, .spot');
+      const btn = e.target.closest('button, a.btn-show, .btn, .chip, .spot, .page-btn');
       if (!btn || !state.snowEnabled) return;
+
+      btn.classList.remove('ziz-snow-dusted');
+      void btn.offsetWidth;
       btn.classList.add('ziz-snow-dusted');
       clearTimeout(btn._snowTimer);
-      btn._snowTimer = setTimeout(() => btn.classList.remove('ziz-snow-dusted'), 2400);
+      btn._snowTimer = setTimeout(() => btn.classList.remove('ziz-snow-dusted'), 2650);
+
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + Math.min(8, r.height * 0.25);
+      for (let i = 0; i < 14; i++) {
+        puffs.push({
+          x: cx + (Math.random() - 0.5) * r.width * 0.7,
+          y: cy + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -1.2 - Math.random() * 2.2,
+          g: 0.14,
+          rad: 2 + Math.random() * 3.5,
+          life: 1,
+        });
+      }
     });
   }
 
