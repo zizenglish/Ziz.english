@@ -61,126 +61,187 @@
 
   // 2. Snowfall + snow-dusted click feedback
 function initSnow() {
-    if (!document.getElementById('ziz-snow-style')) {
-      const st = document.createElement('style');
-      st.id = 'ziz-snow-style';
-      st.textContent = `
-        .ziz-snow-dusted {
-          position: relative !important;
-          overflow: visible !important;
-        }
-        .ziz-snow-dusted::before {
-          content: "";
-          position: absolute;
-          left: -4px;
-          right: -4px;
-          top: -10px;
-          height: 16px;
-          pointer-events: none;
-          border-radius: 999px 999px 10px 10px;
-          background:
-            radial-gradient(circle at 18% 65%, #ffffff 0 9px, transparent 10px),
-            radial-gradient(circle at 50% 45%, #ffffff 0 12px, transparent 13px),
-            radial-gradient(circle at 82% 62%, #ffffff 0 10px, transparent 11px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(235, 246, 255, 0.85));
-          filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
-          animation: zizSnowMelt 2.6s ease-out forwards;
-        }
-        @keyframes zizSnowMelt {
-          0%   { opacity: 0; transform: translateY(-8px) scale(0.92); }
-          14%  { opacity: 1; transform: translateY(0) scale(1.03); }
-          70%  { opacity: 0.92; transform: translateY(1px) scale(1); }
-          100% { opacity: 0; transform: translateY(4px) scale(0.96); }
-        }
-      `;
-      document.head.appendChild(st);
-    }
-
-    const cv = document.createElement('canvas');
-    cv.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9990;';
-    document.body.appendChild(cv);
-    const ctx = cv.getContext('2d');
-
-    const flakes = Array.from({ length: 45 }, () => ({
-      x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight,
-      r: 1.2 + Math.random() * 2.4,
-      v: 0.4 + Math.random() * 0.9,
-      d: (Math.random() - 0.5) * 0.6,
-    }));
-    const puffs = [];
-
-    const resize = () => {
-      cv.width = innerWidth;
-      cv.height = innerHeight;
-    };
-    addEventListener('resize', resize);
-    resize();
-
-    const tick = () => {
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      if (state.snowEnabled && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        ctx.fillStyle = 'rgba(255,255,255,0.72)';
-        for (const f of flakes) {
-          f.y += f.v;
-          f.x += f.d;
-          if (f.y > cv.height) {
-            f.y = -6;
-            f.x = Math.random() * cv.width;
-          }
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+  if (!document.getElementById('ziz-snow-style')) {
+    const st = document.createElement('style');
+    st.id = 'ziz-snow-style';
+    st.textContent = `
+      .ziz-snow-pile {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transform-origin: bottom center;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+        filter: drop-shadow(0 2px 3px rgba(30, 58, 95, 0.28));
       }
-
-      for (let i = puffs.length - 1; i >= 0; i--) {
-        const p = puffs[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.g;
-        p.life -= 0.035;
-        if (p.life <= 0) {
-          puffs.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = `rgba(255,255,255,${p.life.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2);
-        ctx.fill();
+      .ziz-snow-pile svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
       }
-
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-
-    document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('button, a.btn-show, .btn, .chip, .spot, .page-btn');
-      if (!btn || !state.snowEnabled) return;
-
-      btn.classList.remove('ziz-snow-dusted');
-      void btn.offsetWidth;
-      btn.classList.add('ziz-snow-dusted');
-      clearTimeout(btn._snowTimer);
-      btn._snowTimer = setTimeout(() => btn.classList.remove('ziz-snow-dusted'), 2650);
-
-      const r = btn.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + Math.min(8, r.height * 0.25);
-      for (let i = 0; i < 14; i++) {
-        puffs.push({
-          x: cx + (Math.random() - 0.5) * r.width * 0.7,
-          y: cy + (Math.random() - 0.5) * 8,
-          vx: (Math.random() - 0.5) * 2.2,
-          vy: -1.2 - Math.random() * 2.2,
-          g: 0.14,
-          rad: 2 + Math.random() * 3.5,
-          life: 1,
-        });
-      }
-    });
+    `;
+    document.head.appendChild(st);
   }
 
+  // 1. Виразний фоновий сніг (сніжинки з контуром/тінню, щоб не зливались з білим)
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9990;';
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+
+  const flakes = Array.from({ length: 65 }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: 4 + Math.random() * 6.5,
+    v: 0.55 + Math.random() * 1.1,
+    d: (Math.random() - 0.5) * 0.7,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.025,
+    alpha: 0.78 + Math.random() * 0.22,
+  }));
+
+  const bursts = [];
+
+  const resize = () => {
+    cv.width = innerWidth;
+    cv.height = innerHeight;
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  function drawFlake(f) {
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.rot);
+    ctx.globalAlpha = f.alpha;
+    ctx.strokeStyle = 'rgba(71, 118, 163, 0.55)';
+    ctx.fillStyle = '#ffffff';
+    ctx.lineWidth = 1.3;
+
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(-f.r, 0);
+      ctx.lineTo(f.r, 0);
+      ctx.stroke();
+      ctx.rotate(Math.PI / 3);
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, f.r * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const tick = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+
+    if (state.snowEnabled && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const f of flakes) {
+        f.y += f.v;
+        f.x += f.d + Math.sin(f.y * 0.02) * 0.25;
+        f.rot += f.vr;
+        if (f.y > cv.height + 16) {
+          f.y = -16;
+          f.x = Math.random() * cv.width;
+        }
+        if (f.x < -16) f.x = cv.width + 16;
+        if (f.x > cv.width + 16) f.x = -16;
+        drawFlake(f);
+      }
+    }
+
+    // Сніжинки, що падають просто на клікнутий елемент
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.12;
+      b.rot += b.vr;
+      b.life -= 0.025;
+      if (b.life <= 0) {
+        bursts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, b.life);
+      drawFlake({ ...b, alpha: Math.max(0, b.life) });
+      ctx.restore();
+    }
+
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // 2. Навалювання снігової груди на БУДЬ-ЩО при кліку (і накопичення при повторних кліках)
+  const piles = new WeakMap();
+
+  function getOrCreatePile(el, rect) {
+    let entry = piles.get(el);
+    if (!entry) {
+      const node = document.createElement('div');
+      node.className = 'ziz-snow-pile';
+      const w = Math.max(36, Math.min(rect.width + 8, 420));
+      node.innerHTML = `
+        <svg viewBox="0 0 200 36" preserveAspectRatio="none">
+          <path d="M4,34 Q18,10 42,20 Q68,2 102,16 Q136,0 164,18 Q186,8 196,34 Z"
+                fill="#ffffff" stroke="rgba(71,118,163,0.45)" stroke-width="2"/>
+          <circle cx="48" cy="18" r="4" fill="#eef6ff"/>
+          <circle cx="118" cy="13" r="5" fill="#eef6ff"/>
+          <circle cx="162" cy="19" r="3.5" fill="#eef6ff"/>
+        </svg>`;
+      document.body.appendChild(node);
+      entry = { node, stacks: 1, timer: null };
+      piles.set(el, entry);
+    } else {
+      entry.stacks = Math.min(entry.stacks + 1, 4);
+    }
+
+    const width = Math.max(36, Math.min(rect.width + 8, 420));
+    const height = 14 + entry.stacks * 7;
+    entry.node.style.width = `${width}px`;
+    entry.node.style.height = `${height}px`;
+    entry.node.style.left = `${rect.left + (rect.width - width) / 2}px`;
+    entry.node.style.top = `${rect.top - height + 6}px`;
+    entry.node.style.opacity = '1';
+    entry.node.style.transform = `translateY(-2px) scaleY(${0.92 + entry.stacks * 0.14})`;
+
+    clearTimeout(entry.timer);
+    entry.timer = setTimeout(() => {
+      entry.node.style.opacity = '0';
+      entry.node.style.transform = 'translateY(6px) scaleY(0.5)';
+      setTimeout(() => {
+        entry.node.remove();
+        piles.delete(el);
+      }, 900);
+    }, 3200);
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!state.snowEnabled) return;
+    const target = e.target.closest(
+      'button, a, input, select, textarea, .card, .btn-show, .page-btn, .nav-tab, .filter-label, .hw-card'
+    ) || e.target;
+    if (!target || target === document.body || target === document.documentElement) return;
+
+    const rect = target.getBoundingClientRect();
+    if (rect.width < 8 || rect.height < 8) return;
+
+    getOrCreatePile(target, rect);
+
+    for (let i = 0; i < 16; i++) {
+      bursts.push({
+        x: rect.left + Math.random() * rect.width,
+        y: rect.top - 8 - Math.random() * 24,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: 0.6 + Math.random() * 1.8,
+        r: 4.5 + Math.random() * 5.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.08,
+        life: 1,
+      });
+    }
+  });
+}
   // 3. Document-anchored annotation layer
   function initAnnotations() {
     const layer = document.createElement('div');
