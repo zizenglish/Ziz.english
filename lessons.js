@@ -279,4 +279,12 @@ const LESSONS = [
         journal: "lessons-christmas-markets-2008.pdf"
     }
 },
+    {
+  title: "Secret Santa: The Mystery Gift",
+  level: "A2",
+  type: "Interactive game",
+  category: "Holidays & Traditions",
+  description: "Solve a Christmas office mystery! Meet four colleagues, read clues, match mixed-up presents to the right people, fix a delivery mix-up and finish with a short speaking task. Practise likes, dislikes, hobbies and gift vocabulary. About 15–20 minutes.",
+  file: "lessons/secret_santa_mystery_gift.html"
+},
 ];
