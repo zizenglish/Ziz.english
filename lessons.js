@@ -287,4 +287,12 @@ const LESSONS = [
   description: "Solve a Christmas office mystery! Meet four colleagues, read clues, match mixed-up presents to the right people, fix a delivery mix-up and finish with a short speaking task. Practise likes, dislikes, hobbies and gift vocabulary. About 15–20 minutes.",
   file: "lessons/secret_santa_mystery_gift.html"
 },
+    {
+    title: "Where is Christmas? — Prepositions",
+    level: "A1+",
+    type: "Interactive lesson",
+    category: "Grammar",
+    description: "A festive 60-minute interactive grammar adventure! Learn IN, AT, ON, FOR and WITH through very clear step-by-step explanations, visual examples, Christmas vocabulary, quizzes and speaking activities. Practise prepositions of place and time, FOR for recipients and special occasions (including birthdays), and WITH for people, tools and instruments. Help Santa wrap presents, decorate cookies and plan a Christmas party while mastering essential English grammar.",
+    file: "lessons/Christmas_Grammar_Prepositions.html"
+},
 ];
