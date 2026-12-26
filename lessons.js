@@ -303,4 +303,12 @@ const LESSONS = [
     description: "Narrative B2 First-style adventure across six archive chapters featuring inference reading, multiple matching, cloze tests, word formation, key word transformations, essay/review writing, speaking tasks, and a vocabulary notebook.",
     file: "lessons/the_christmas_timekeeper.html"
 },
+    {
+    title: "The Last 7 Days of the Year",
+    level: "B1",
+    type: "Speaking & Reading",
+    category: "Christmas & New Year",
+    description: "An immersive 90-minute Christmas and New Year adventure. Explore six festive destinations, choose thoughtful gifts, discover heartwarming Christmas stories, negotiate plans in a snowbound cabin, solve unexpected holiday problems, organise a New Year's Eve celebration, and reflect on the year. Develop speaking fluency, reading comprehension, vocabulary, storytelling, and communication skills through interactive missions, role-plays, and real-life challenges.",
+    file: "lessons/last_7_days_of_the_year.html"
+},
 ];
