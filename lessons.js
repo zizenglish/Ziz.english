@@ -295,4 +295,12 @@ const LESSONS = [
     description: "A festive 60-minute interactive grammar adventure! Learn IN, AT, ON, FOR and WITH through very clear step-by-step explanations, visual examples, Christmas vocabulary, quizzes and speaking activities. Practise prepositions of place and time, FOR for recipients and special occasions (including birthdays), and WITH for people, tools and instruments. Help Santa wrap presents, decorate cookies and plan a Christmas party while mastering essential English grammar.",
     file: "lessons/Christmas_Grammar_Prepositions.html"
 },
+    {
+    title: "The Christmas Timekeeper: The Night Christmas Disappeared",
+    level: "B2",
+    type: "Lesson plan",
+    category: "Exam",
+    description: "Narrative B2 First-style adventure across six archive chapters featuring inference reading, multiple matching, cloze tests, word formation, key word transformations, essay/review writing, speaking tasks, and a vocabulary notebook.",
+    file: "lessons/the_christmas_timekeeper.html"
+},
 ];
