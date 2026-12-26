@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d40"><title>The Last 7 Days of the Year</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+
+/* THE WINTER JOURNAL — consolidated design system */
+:root{
+  color-scheme:light;
+  --evergreen:#203b32;
+  --evergreen-2:#315448;
+  --evergreen-3:#496b5b;
+  --burgundy:#783640;
+  --burgundy-dark:#592832;
+  --midnight:#1d2b40;
+  --parchment:#eee3cf;
+  --paper:#fffaf0;
+  --paper-deep:#e4d7bf;
+  --gold:#bd985c;
+  --gold-light:#e0c58f;
+  --ink:#202b27;
+  --ink-soft:#394640;
+  --muted:#59645d;
+  --line:#c9bda8;
+  --sage:#dce5da;
+  --shadow:0 16px 40px rgba(27,39,33,.13);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+  --mono:'DM Mono',monospace;
+  --space-1:6px;--space-2:10px;--space-3:16px;--space-4:24px;--space-5:36px;--space-6:52px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parchment);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a97832;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+.mono,.eyebrow{font:500 .68rem/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.serif{font-family:var(--serif)}
+.hand{font-family:'Caveat',cursive}
+.small{font-size:.88rem;line-height:1.65;color:var(--muted)}
+.screen{display:none;min-height:calc(100vh - 59px)}
+.screen.on{display:block}
+.top{height:58px;background:var(--evergreen);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff25}
+.top strong{font-size:.72rem;letter-spacing:.16em}
+.top>div{display:flex;gap:9px}
+.top button{background:transparent;color:var(--paper);border:1px solid #d9d0bd;padding:8px 13px;font:500 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s}
+.top button:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--evergreen)}
+.meter{height:4px;background:#b8aa91;position:sticky;top:58px;z-index:19}
+.meter span{display:block;height:100%;background:var(--burgundy);width:0;transition:width .35s ease}
+
+/* Buttons: separate visual language by purpose */
+.primary,.dark,.outline,.choice,.timer button,.modalbox>button{
+  min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:500 .72rem var(--mono);letter-spacing:.055em;line-height:1.35;text-align:center;
+  text-decoration:none;transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;
+}
+.primary{border:1px solid var(--gold);background:var(--gold-light);color:#1e3029;padding:13px 19px;box-shadow:4px 4px 0 rgba(10,24,18,.28);text-transform:uppercase}
+.primary:hover{background:#f0d9a8;border-color:#f0d9a8;transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(10,24,18,.28)}
+.primary:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(10,24,18,.28)}
+.dark{background:var(--evergreen);color:#fffaf0;border:1px solid var(--evergreen);padding:12px 17px;text-transform:uppercase}
+.dark:hover{background:var(--burgundy);border-color:var(--burgundy);color:#fffaf0;transform:translateY(-1px)}
+.outline{background:var(--paper);color:var(--evergreen);border:1px solid #65786c;padding:10px 14px}
+.outline:hover{background:var(--evergreen);color:#fffaf0;border-color:var(--evergreen)}
+.choice{background:#fffaf0;color:var(--ink);border:1px solid #8e9b8e;padding:9px 12px;margin:3px;min-height:39px;font:600 .78rem var(--sans);letter-spacing:0}
+.choice:hover{background:#e7ecdf;border-color:var(--evergreen);color:#172c24}
+.choice.sel{background:var(--evergreen);border-color:var(--evergreen);color:#fffaf0;box-shadow:inset 0 -3px 0 var(--gold)}
+.choice:focus-visible,.primary:focus-visible,.dark:focus-visible,.outline:focus-visible{outline:3px solid #a97832;outline-offset:3px}
+.timer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f3e8d5;color:#1f2e28;border:1px solid #b9a989;padding:10px 12px;margin:12px 0;font:500 .67rem var(--mono);letter-spacing:.04em}
+.timer strong{font:600 1.18rem var(--mono);color:var(--burgundy);min-width:58px}
+.timer button.outline{min-height:34px;padding:7px 11px;background:#fffaf0;color:#203b32;border:1px solid #65786c;font:600 .68rem var(--mono)}
+.timer button.outline:hover{background:var(--evergreen);color:#fffaf0;border-color:var(--evergreen)}
+.timer button.outline:active{background:var(--burgundy-dark);color:#fffaf0}
+.action{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px;padding-top:17px;border-top:1px solid var(--line)}
+
+/* Opening chapter */
+.hero{min-height:calc(100vh - 62px);padding:clamp(42px,8vw,110px);display:flex;align-items:center;color:#fffaf0;background:linear-gradient(90deg,rgba(13,31,26,.94) 0%,rgba(20,42,34,.78) 48%,rgba(20,42,34,.2) 100%),url('https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=2000&q=85') center/cover;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.55) 0 1px,transparent 2px);background-size:43px 47px;opacity:.28}
+.hero>div:first-child{max-width:720px}
+.hero h1{font:600 clamp(3.6rem,9vw,8rem)/.91 var(--serif);letter-spacing:-.055em;margin:24px 0 20px;text-wrap:balance}
+.hero h1 em{color:var(--gold-light);font-weight:500}
+.hero .eyebrow{color:var(--gold-light)}
+.hero .serif{font-size:clamp(1.05rem,2vw,1.35rem);color:#fff5e4}
+.hero p{max-width:550px;line-height:1.85;color:#fffaf0;margin:23px 0 29px}
+.ticket{position:absolute;right:9%;bottom:11%;background:#f3e5c9;color:#24362e;padding:19px 17px;text-align:center;transform:rotate(5deg);box-shadow:9px 12px 25px #0005;width:178px;border:1px solid #b99a64}
+.ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;border-top:1px dashed #9b8359}
+.ticket:before{top:9px}.ticket:after{bottom:9px}
+.ticket strong{display:block;font:600 1.8rem var(--serif);margin:14px 0 7px;color:#24362e}
+.ticket .mono{font-size:.57rem;letter-spacing:.08em;color:#39483f}
+.ticket hr{border:0;border-top:1px dashed #9b8359;margin:13px 0}
+.intro{padding:26px clamp(22px,8vw,120px);display:flex;gap:30px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#e6dac4;border-bottom:1px solid #cbbda5}
+.intro p{max-width:650px;line-height:1.75;margin:0;color:var(--ink-soft)}
+.intro .eyebrow{color:var(--burgundy)}
+
+/* Illustrated route map */
+.map{padding:clamp(32px,5vw,60px) clamp(15px,6vw,90px);background:#e8dfce;min-height:calc(100vh - 62px);background-image:radial-gradient(#8f806633 .7px,transparent .7px);background-size:8px 8px}
+.maphead{max-width:1120px;margin:0 auto 30px;display:flex;justify-content:space-between;gap:25px;align-items:end}
+.maphead h2{font:600 clamp(2.7rem,5vw,4.8rem)/1.05 var(--serif);margin:8px 0;color:var(--evergreen)}
+.maphead p{max-width:380px;color:var(--ink-soft);line-height:1.7;margin:0 0 5px}
+.mapgrid{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:25px;align-items:stretch}
+.mapart{min-height:590px;position:relative;overflow:hidden;background:#d4dfd5;border:1px solid #aebcae;background-image:linear-gradient(35deg,transparent 49%,#ffffff9c 50%,transparent 51%),linear-gradient(120deg,transparent 49%,#ffffff85 50%,transparent 51%);background-size:130px 110px,170px 150px;box-shadow:inset 0 0 70px #8c9c8b35}
+.mapart:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 20%,#b6c7b8 0 12%,transparent 13%),radial-gradient(ellipse at 75% 75%,#c0cdbd 0 18%,transparent 19%);pointer-events:none}
+.mapart:after{content:"N ↑";position:absolute;right:18px;top:15px;color:#405b4d;font:500 .7rem var(--mono);letter-spacing:.1em}
+.route{position:absolute;inset:8%;width:84%;height:84%;z-index:1;pointer-events:none}
+.route path{fill:none;stroke:#9b8158;stroke-width:3;stroke-dasharray:6 8}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-50%);width:150px;border:0;background:transparent;text-align:center;color:var(--evergreen);padding:5px}
+.pin i{display:grid;place-items:center;width:52px;height:52px;margin:auto auto 9px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:var(--burgundy);border:3px solid #f2e8d5;color:#fff;font-style:normal;font-size:1.25rem;box-shadow:0 4px 12px #263e3544}
+.pin i span{transform:rotate(45deg)}
+.pin b{display:block;background:#fffaf0;color:#203b32;padding:6px 7px;border:1px solid #b5aa96;font:600 .95rem var(--serif);box-shadow:2px 3px 0 #314b3b20}
+.pin small{display:inline-block;margin-top:4px;background:#203b32;color:#fffaf0;padding:3px 6px;font:500 .56rem var(--mono);letter-spacing:.1em}
+.pin.done i{background:var(--evergreen-2)}
+.pin.done b{border-color:var(--gold);background:#f4e7c9}
+.pin:hover:not(:disabled){transform:translate(-50%,-54%)}
+.pin:disabled{opacity:1;filter:none}
+.pin:disabled i{background:#727b72;border-color:#e9e0d0}
+.pin:disabled b{background:#e4ddcf;color:#46534c;border-style:dashed}
+.p0{left:17%;top:23%}.p1{left:52%;top:13%}.p2{left:81%;top:34%}.p3{left:68%;top:71%}.p4{left:34%;top:82%}.p5{left:16%;top:53%}
+.journal{background:var(--evergreen);color:#fffaf0;padding:25px 23px;align-self:stretch;border-top:5px solid var(--gold);box-shadow:var(--shadow)}
+.journal .eyebrow{color:var(--gold-light)}
+.journal h3{font:500 1.9rem var(--serif);margin:10px 0;color:#fffaf0}
+.journal p{font-size:.85rem;line-height:1.7;color:#f1eadb}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+.stamp{aspect-ratio:1;border:1px dashed #d6c9ad;display:grid;place-items:center;color:#f1e5cf;background:#29483d;font:500 .85rem var(--mono)}
+.stamp.done{background:var(--gold-light);color:#1e3029;border:1px solid #9c783d;transform:rotate(-3deg);font-size:1.15rem}
+.journal .budget{color:#fffaf0;border-color:#ffffff55}
+.journal .budget b{color:var(--gold-light)}
+
+/* Mission chapter structure */
+.mission{background:var(--paper);color:var(--ink)}
+.scene{min-height:320px;padding:clamp(36px,6vw,70px) clamp(22px,7vw,100px) 42px;display:flex;align-items:end;color:#fffaf0;position:relative;background:linear-gradient(90deg,rgba(13,31,26,.94) 0%,rgba(22,43,35,.75) 52%,rgba(22,43,35,.16) 100%),var(--img) center/cover}
+.scene:after{content:"";position:absolute;left:clamp(22px,7vw,100px);bottom:20px;width:62px;border-bottom:2px solid var(--gold-light)}
+.scene>div{max-width:760px;position:relative;z-index:1}
+.scene h2{font:600 clamp(3.1rem,7vw,6rem)/.94 var(--serif);margin:12px 0 15px;letter-spacing:-.035em;text-wrap:balance}
+.scene p{max-width:560px;line-height:1.75;color:#fffaf0;margin:0 0 13px}
+.scene .eyebrow{color:var(--gold-light)}
+.body{max-width:1160px;margin:auto;padding:clamp(30px,4.5vw,55px) clamp(18px,6vw,78px) 86px}
+.introline{display:flex;justify-content:space-between;gap:28px;align-items:start;margin-bottom:30px}
+.introline>div:first-child{max-width:760px}
+.introline p{max-width:700px;line-height:1.8;margin:7px 0 0;color:var(--ink-soft);font-size:1.02rem}
+.number{font:500 clamp(3.4rem,7vw,5.3rem)/.9 var(--serif);color:#a88d60;min-width:70px;text-align:right}
+.label{font:500 .67rem/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--burgundy);margin:8px 0 11px}
+.body h3{font:600 1.55rem/1.25 var(--serif);color:var(--evergreen);margin:10px 0}
+.body h4{font:600 1.2rem var(--serif);color:var(--evergreen);margin:10px 0}
+.body p{line-height:1.75}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.paper{background:#f1e7d5;color:var(--ink);padding:24px;border-left:4px solid var(--gold);margin:24px 0;box-shadow:0 4px 13px #55462b0d}
+.paper .label{color:var(--burgundy)}
+.paper p,.paper label,.paper h3,.paper h4{color:var(--ink)}
+.person{background:#f8f0e3;color:var(--ink);border-top:3px solid var(--burgundy);padding:20px 19px;position:relative}
+.person:after{content:"";position:absolute;right:14px;top:14px;width:17px;height:17px;border:1px solid #c4b08e;border-radius:50%}
+.person h3{font:600 1.3rem var(--serif);margin:8px 0;color:var(--evergreen)}
+.person p{font-size:.9rem;line-height:1.7;color:var(--ink-soft);margin-bottom:0}
+.giftgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.gift{padding:14px;background:#fffaf0;border:1px solid #c8b99e;color:var(--ink)}
+.gift .eyebrow{color:var(--burgundy)}
+.gift strong{display:block;font:600 1rem var(--serif);margin:8px 0;color:var(--evergreen)}
+.gift button{width:100%;margin-top:7px}
+.budget{font:500 .75rem var(--mono);display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.budget b{color:var(--burgundy)}
+.bar{height:8px;background:#d5c9b5;margin:10px 0 14px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--evergreen-2);transition:width .3s}
+.talk{background:var(--evergreen);color:#fffaf0;padding:clamp(20px,3vw,30px);margin:30px 0;position:relative;border-top:4px solid var(--gold);box-shadow:var(--shadow)}
+.talk:before{content:"SPEAKING ROOM";position:absolute;right:22px;top:18px;color:#f0d8a7;font:500 .58rem var(--mono);letter-spacing:.16em}
+.talk .label{color:var(--gold-light)}
+.talk h3{font:600 clamp(1.7rem,3vw,2.15rem)/1.2 var(--serif);color:var(--gold-light);margin:8px 0 13px;max-width:80%}
+.talk p{line-height:1.75;color:#fffaf0}
+.talk b{color:#fff}
+.phrase{display:inline-block;border:1px solid #d8c59b;background:#294b3f;color:#fffaf0;padding:7px 10px;margin:4px 4px 4px 0;font-size:.82rem;line-height:1.4}
+.speak{border-top:1px solid #ffffff55;padding-top:20px;margin-top:22px}
+.speak>b{font:600 1.12rem var(--serif);color:#fffaf0}
+.speak p{font-size:.9rem;margin:8px 0;color:#f5eee1}
+.speak textarea,.note{width:100%;min-height:68px;padding:12px 13px;border:1px solid #9aab9e;background:#fffaf0;color:#202b27;margin-top:11px;resize:vertical;line-height:1.5}
+.speak textarea::placeholder,.note::placeholder{color:#59645d;opacity:1}
+.speak textarea:focus,.note:focus{border-color:var(--gold-light);outline:3px solid var(--gold-light);outline-offset:2px}
+.story{padding:20px 21px;background:#f7f0e4;color:var(--ink);border-left:3px solid #b89a68;margin-bottom:12px}
+.story .eyebrow{color:var(--burgundy)}
+.story h3{font:600 1.3rem var(--serif);color:var(--evergreen);margin:7px 0}
+.story p{font:400 1rem/1.8 var(--serif);color:#303a34;margin:0}
+.feedback{padding:13px 15px;background:#e3ecdf;color:#1d382b;border-left:4px solid var(--evergreen-2);margin:13px 0;font-size:.9rem;line-height:1.6}
+.chat{background:#e8decc;color:var(--ink);padding:19px;margin-top:17px;border:1px solid #c9b99d;min-height:90px}
+.chat:empty{display:none}
+.bubble{padding:12px 15px;background:#fffaf0;color:#202b27;max-width:84%;margin:9px 0;line-height:1.6;font-size:.9rem;border-left:3px solid var(--gold)}
+.bubble.me{background:var(--evergreen);color:#fffaf0;border-left-color:var(--burgundy);margin-left:auto}
+.chat .choice{background:#fffaf0;color:#203b32;border-color:#8b9b8d}
+.chat .choice:hover{background:var(--evergreen);color:#fffaf0}
+.problem{padding:19px 20px;background:#f1e7d5;color:var(--ink);border-left:4px solid var(--burgundy);margin:15px 0}
+.problem .label{color:var(--burgundy)}
+.problem h3{margin:6px 0;color:var(--evergreen)}
+.problem p{color:var(--ink-soft);margin:7px 0}
+.problem select,.paper select{padding:10px 12px;background:#fffaf0;color:#202b27;border:1px solid #7c8c80;min-height:42px;max-width:100%;margin-top:7px}
+.problem select:focus,.paper select:focus{outline:3px solid #a97832;outline-offset:2px}
+.items{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center;color:var(--ink)}
+.items input{width:18px;height:18px;accent-color:var(--evergreen);vertical-align:middle}
+.items b{color:var(--burgundy)}
+.memory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mem{min-height:142px;padding:17px;border:1px solid #c2c5b5;background:#e2e9df;color:#20342b;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.mem:nth-child(2n){background:#efe2ce;border-color:#cbb99a;color:#3a2d24}
+.mem span{font-size:1.9rem}
+.mem strong{font:600 1rem/1.35 var(--serif);color:inherit}
+.mem:hover{transform:translateY(-3px);border-color:var(--evergreen);box-shadow:0 6px 14px #243d3020}
+.mem.sel{background:var(--evergreen);color:#fffaf0;border:2px solid var(--gold);box-shadow:inset 0 -4px 0 var(--gold)}
+.end{min-height:78vh;background:var(--midnight);color:#fffaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 8vw;position:relative;overflow:hidden}
+.end:before,.end:after{content:"✦";position:absolute;color:#d4b77e;font-size:3rem;opacity:.35}
+.end:before{left:9%;top:13%}.end:after{right:11%;bottom:15%}
+.end .eyebrow{color:var(--gold-light)}
+.end h2{font:600 clamp(3.2rem,7vw,6.3rem)/1.02 var(--serif);color:#fffaf0;margin:22px 0}
+.end p{max-width:670px;line-height:1.85;color:#fffaf0}
+.finalstamps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:27px}
+.finalstamps span{border:1px solid var(--gold-light);color:#f0d8a7;background:#26384b;padding:10px 12px;font:500 .61rem var(--mono);transform:rotate(-2deg)}
+.foot{text-align:center;padding:23px;color:#4e5b53;background:#e4d8c2;font:500 .61rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+
+/* Phrasebook overlay */
+.modal{display:none;position:fixed;inset:0;background:rgba(12,24,20,.82);z-index:50;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modalbox{background:var(--paper);color:var(--ink);padding:clamp(22px,4vw,34px);max-width:720px;max-height:86vh;overflow:auto;width:100%;position:relative;border-top:5px solid var(--gold);box-shadow:0 25px 70px #0006}
+.modalbox>button{float:right;background:#fffaf0;color:var(--evergreen);border:1px solid #65786c;padding:8px 12px;min-height:36px}
+.modalbox>button:hover{background:var(--evergreen);color:#fffaf0}
+.modalbox .eyebrow{color:var(--burgundy)}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) 1.5fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.vrow .eyebrow{color:var(--burgundy)}
+.vrow b{font:600 1.03rem var(--serif);color:var(--evergreen)}
+.vrow small{display:block;color:#435047;line-height:1.6;margin-bottom:4px}
+
+/* Explicit contrast rules for inherited contexts and browser controls */
+.talk .paper{background:#f1e7d5;color:#202b27}
+.talk .paper h3,.talk .paper h4,.talk .paper p,.talk .paper label{color:#202b27}
+.talk .paper .eyebrow,.talk .paper .label{color:#783640}
+.talk .paper .choice{background:#fffaf0;color:#202b27;border-color:#7c8c80}
+.talk .paper .choice:hover{background:#203b32;color:#fffaf0}
+.talk .timer{background:#f3e8d5;color:#1f2e28}
+.talk .timer strong{color:#783640}
+.talk .timer button{background:#fffaf0;color:#203b32;border:1px solid #65786c}
+.talk .timer button:hover{background:#203b32;color:#fffaf0}
+.talk .problem{background:#f1e7d5;color:#202b27}
+.talk .problem p,.talk .problem h3{color:#202b27}
+.talk .chat{color:#202b27}
+.talk .choice{background:#294b3f;color:#fffaf0;border-color:#d8c59b}
+.talk .choice:hover{background:#e0c58f;color:#1e3029;border-color:#e0c58f}
+.talk .choice.sel{background:#e0c58f;color:#1e3029}
+button:disabled,.choice:disabled{background:#e4dfd4!important;color:#48534c!important;border:1px dashed #778176!important;opacity:1!important;filter:none!important}
+::selection{background:#d8bc85;color:#1d2b25}
+@media(max-width:850px){
+  .mapgrid{grid-template-columns:1fr}
+  .journal{position:static}
+  .three{grid-template-columns:1fr}
+  .number{font-size:3.6rem}
+  .giftgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mapart{min-height:560px}
+}
+@media(max-width:600px){
+  .top{padding:0 12px;height:56px}
+  .top strong{font-size:.61rem}
+  .top button{padding:7px 9px;font-size:.58rem;min-height:36px}
+  .meter{top:56px}
+  .hero{min-height:calc(100vh - 60px);padding:35px 23px 60px;background-position:58% center}
+  .hero h1{font-size:clamp(3.1rem,14vw,5rem)}
+  .ticket{display:none}
+  .intro{padding:23px}
+  .map{padding:30px 12px}
+  .maphead{display:block}
+  .maphead p{margin-top:14px}
+  .mapart{min-height:505px}
+  .pin{width:108px;padding:2px}
+  .pin i{width:43px;height:43px}
+  .pin b{font-size:.77rem;padding:5px 4px}
+  .pin small{font-size:.48rem}
+  .p0{left:16%}.p1{left:53%}.p2{left:82%}.p3{left:70%}.p4{left:34%}.p5{left:15%}
+  .scene{min-height:265px;padding:32px 22px 42px;background-position:center}
+  .scene h2{font-size:clamp(2.8rem,13vw,4.4rem)}
+  .body{padding:30px 18px 65px}
+  .introline{display:flex;gap:12px}
+  .introline p{font-size:.95rem}
+  .number{font-size:3rem;min-width:42px}
+  .cols,.giftgrid{grid-template-columns:1fr}
+  .memory{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mem{min-height:128px;padding:13px}
+  .mem strong{font-size:.92rem}
+  .talk{padding:20px 16px}
+  .talk:before{position:static;display:block;margin-bottom:14px}
+  .talk h3{max-width:100%}
+  .timer{gap:6px;padding:9px;align-items:center}
+  .timer button.outline{flex:1;min-width:88px}
+  .vrow{grid-template-columns:1fr;gap:5px}
+  .action>*{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* WINTER JOURNAL — final art direction and contrast corrections */
+:root{--ink:#20272d;--ink-soft:#4d5961;--paper:#f7f1e6;--paper2:#fffaf1;--evergreen:#243a3c;--evergreen-2:#345255;--burgundy:#783b48;--gold:#b89458;--gold-light:#ead5a6;--line:#c9c0ae;--shadow:0 12px 32px rgba(25,35,38,.10);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace}
+body{background:#202a32;color:#f7f1e6;font-family:var(--sans)}
+.hero{background:linear-gradient(90deg,rgba(20,29,40,.92) 0%,rgba(33,43,55,.72) 52%,rgba(33,43,55,.14) 100%),url('https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero h1{color:#fffaf1;text-shadow:0 2px 22px #10182055}.hero h1 em{color:#e7c995}.hero .eyebrow{color:#f0d7a5}.hero p{color:#fffaf1}
+.scene{background:linear-gradient(90deg,var(--scene-shade,rgba(24,34,47,.88)) 0%,var(--scene-mid,rgba(24,34,47,.62)) 55%,rgba(24,34,47,.12) 100%),var(--img) center/cover;color:#fffaf1}
+#m0 .scene{--scene-shade:rgba(76,38,43,.88);--scene-mid:rgba(91,48,50,.55)}
+#m1 .scene{--scene-shade:rgba(68,48,37,.88);--scene-mid:rgba(80,58,43,.52)}
+#m2 .scene{--scene-shade:rgba(24,43,62,.91);--scene-mid:rgba(33,56,77,.62)}
+#m3 .scene{--scene-shade:rgba(77,42,40,.88);--scene-mid:rgba(88,50,43,.56)}
+#m4 .scene{--scene-shade:rgba(25,34,57,.91);--scene-mid:rgba(34,47,72,.62)}
+#m5 .scene{--scene-shade:rgba(48,34,55,.91);--scene-mid:rgba(65,44,68,.58)}
+.scene h2{color:#fffaf1;text-shadow:0 2px 18px #10182055}.scene p{color:#fffaf1;font-size:1.08rem}
+.body{background:#f7f1e6;color:#20272d}.body p{color:#39454d}.body .small{color:#59636a}.body h3,.body h4{color:#263d40}
+.introline .label,.body>.label{color:#783b48}
+.person{background:#fffaf1;border:1px solid #d5c9b4;border-top:4px solid #8a4650;box-shadow:0 5px 18px #25353b0d}.person h3{color:#263d40}.person p{color:#435058;font-size:.96rem;line-height:1.72}
+.story{background:#fffaf1;border:1px solid #ddd2c0;border-left:4px solid #b38d59;padding:22px 24px;box-shadow:0 4px 16px #25353b0a}.story .eyebrow{color:#783b48}.story h3{font:600 1.55rem/1.2 var(--serif);color:#263d40}.story p{font:500 1rem/1.8 var(--sans);letter-spacing:0;text-transform:none;color:#303c43}
+/* Speaking areas are light editorial panels, never dark-on-dark */
+.talk{background:#e9e2d4;color:#202a31;border:1px solid #c9bda8;border-top:5px solid #7a3d49;padding:clamp(22px,3.5vw,34px);box-shadow:0 9px 24px rgba(30,42,47,.08)}
+.talk:before{color:#78404a}.talk .label{color:#783b48!important}.talk h3{color:#263d40!important}.talk p{color:#35434a!important}.talk b,.talk strong{color:#263d40}.talk .phrase{background:#fffaf1;color:#34474a;border:1px solid #b9aa91}.talk .speak{border-top:1px solid #c5b9a5}.talk .speak>b{color:#263d40}.talk .speak p{color:#3f4b51!important}
+.talk .timer{background:#fffaf1;color:#263d40;border-color:#c7b99f}.talk .timer strong{color:#783b48}.talk .timer button.outline{background:#263d40;color:#fffaf1;border-color:#263d40}.talk .timer button.outline:hover{background:#783b48;border-color:#783b48}
+.talk .problem{background:#fffaf1;color:#26343a;border-left-color:#783b48}.talk .problem h3,.talk .problem p{color:#26343a!important}
+.talk .paper{background:#fffaf1!important;color:#26343a;border-left-color:#b89458}.talk .paper h3,.talk .paper p{color:#26343a!important}.talk .paper .eyebrow{color:#783b48!important}
+.phrase{display:inline-block;background:#fffaf1;color:#34474a;border:1px solid #c4b79f;padding:8px 11px;margin:4px 4px 4px 0;font-size:.84rem;line-height:1.45}
+.problem{background:#fffaf1;color:#26343a;border:1px solid #d8cbb6;border-left:5px solid #8b4650;box-shadow:0 4px 14px #25353b0a}.problem h3{color:#263d40}.problem p{color:#465159}
+.crisis{background:#f1e6d6}.crisis-prompts{display:flex;gap:8px;flex-wrap:wrap}.crisis-prompts span{background:#263d40;color:#fffaf1;padding:7px 12px;font:500 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+/* Gift catalogue: each option carries useful information, not just an emoji and price */
+.giftgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.gift{background:#fffaf1;border:1px solid #d4c7b2;padding:16px;box-shadow:0 4px 14px #25353b0a}.gift .eyebrow{color:#783b48}.gift strong{color:#263d40}.gift-options{display:grid;gap:8px;margin-top:12px}.gift-option{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;text-align:left;background:#f4eee3;border:1px solid #d3c8b6;color:#26343a;padding:11px 12px;min-height:74px}.gift-option:hover,.gift-option.sel{background:#e2e9e5;border-color:#36585a;box-shadow:inset 3px 0 #36585a}.gift-option .gift-name{font:600 1rem/1.3 var(--serif);color:#263d40}.gift-option .gift-price{font:600 .8rem var(--mono);color:#783b48;white-space:nowrap}.gift-option .gift-desc{grid-column:1/-1;font:400 .78rem/1.5 var(--sans);color:#59636a}.gift .selected-note{margin-top:9px;color:#783b48;font-size:.78rem;min-height:1.2em}
+/* The illustrated memory journal uses photographic art instead of emoji placeholders */
+.memory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.mem{position:relative;overflow:hidden;min-height:205px;padding:0;border:1px solid #c9bea9;background:#263d40;color:#fffaf1;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;box-shadow:0 6px 18px #26353b12}.mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s;filter:saturate(.78)}.mem:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,30,.02) 12%,rgba(15,24,30,.76) 100%)}.mem strong{position:relative;z-index:1;color:#fffaf1!important;font:600 1.15rem/1.25 var(--serif);padding:18px;text-shadow:0 1px 8px #0008}.mem:hover img{transform:scale(1.045)}.mem.sel{outline:4px solid #b89458;outline-offset:2px}.mem.sel:before{content:"SELECTED";position:absolute;z-index:2;top:12px;right:12px;background:#fffaf1;color:#263d40;padding:5px 8px;font:600 .58rem var(--mono);letter-spacing:.1em}
+.duration{display:inline-block;margin-left:9px;padding:4px 7px;background:#e9e0d0;color:#783b48;border:1px solid #cdbd9e;font:500 .62rem var(--mono);letter-spacing:.08em;vertical-align:middle}
+.extension{margin-top:26px;border-left:5px solid #783b48}.extension h3{font:600 1.65rem var(--serif)}
+.pin-art{display:block;width:64px;height:64px;border-radius:50%;border:3px solid #f7f1e6;background-size:cover;background-position:center;transform:none!important;box-shadow:0 5px 14px #17242b55}
+.pin i{width:auto;height:auto;margin:auto auto 9px;border:0;background:transparent;box-shadow:none;transform:none;border-radius:0}.pin .pin-art{transform:none}.pin b{background:#fffaf1;color:#263d40;border-color:#c5b79f}.pin small{background:#263d40;color:#fffaf1}
+.pin.p0 .pin-art{background-image:url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=240&q=75')}.pin.p1 .pin-art{background-image:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=240&q=75')}.pin.p2 .pin-art{background-image:url('https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=240&q=75')}.pin.p3 .pin-art{background-image:url('https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=240&q=75')}.pin.p4 .pin-art{background-image:url('https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=240&q=75')}.pin.p5 .pin-art{background-image:url('https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=240&q=75')}
+.items{color:#26343a}.items b{color:#783b48}.feedback{background:#e2e9e5;color:#263d40;border-left:4px solid #36585a;padding:12px;margin-top:12px}
+button,select,textarea{font-family:var(--sans)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b89458;outline-offset:3px}
+@media(max-width:850px){.giftgrid{grid-template-columns:1fr}.memory{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:290px}}
+@media(max-width:560px){.memory{grid-template-columns:1fr 1fr}.mem{min-height:165px}.mem strong{font-size:1rem;padding:12px}.talk{padding:18px}.duration{margin:6px 0 0;display:table}}
+
+</style></head><body>
+<header class="top"><strong class="mono">✦ The Winter Journal</strong><div><button id="vocabBtn">My phrases</button> <button id="restart">Restart ↺</button></div></header><div class="meter"><span id="meter"></span></div>
+<section class="screen on" id="welcome"><div class="hero"><div><div class="eyebrow">A winter journey · 25—31 December</div><h1>THE LAST <em>7 DAYS</em><br>OF THE YEAR</h1><div class="serif"><i>A Christmas & New Year Speaking Adventure</i></div><p>Seven days. Six destinations. Unexpected guests, difficult choices and stories worth telling. Make thoughtful decisions, negotiate, solve problems and bring your own year to life. Your journey begins here.</p><button class="primary" id="start">Start your journey →</button></div><div class="ticket"><div class="mono">Winter railway · one-way</div><strong>31 DEC</strong><div class="mono">Destination: a new beginning</div><hr><div class="mono">Passenger: YOU</div></div></div><div class="intro"><p><span class="eyebrow">Your travel journal</span><br>There is no perfect way to celebrate the end of the year. This journey is about the people, choices and small moments that make it yours. Speak freely — the best answers are your own.</p><div><b class="serif" style="font-size:2rem">06</b> <span class="mono">missions · 90-minute speaking adventure</span></div></div></section>
+<section class="screen" id="map"><div class="map"><div class="maphead"><div><div class="eyebrow">Your route · 25—31 December</div><h2>A week in winter.</h2></div><p>Six destinations. Six different communication challenges. Collect a stamp after you have completed the speaking task — not just the clicking. Revisit any place whenever you like.</p></div><div class="mapgrid"><div class="mapart"><svg class="route" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M100 100 C240 20 300 70 390 40 S620 100 660 210 S620 400 500 450 S260 500 120 330 S60 180 100 100"/></svg>
+<button class="pin p0" data-go="0"><i class="pin-art"></i><b>Christmas Market</b><small>Mission 01</small></button><button class="pin p1" data-go="1"><i class="pin-art"></i><b>Christmas Café</b><small>Mission 02</small></button><button class="pin p2" data-go="2"><i class="pin-art"></i><b>Winter Cabin</b><small>Mission 03</small></button><button class="pin p3" data-go="3"><i class="pin-art"></i><b>Christmas Kitchen</b><small>Mission 04</small></button><button class="pin p4" data-go="4"><i class="pin-art"></i><b>New Year's Eve</b><small>Mission 05</small></button><button class="pin p5" data-go="5"><i class="pin-art"></i><b>Midnight Reflections</b><small>Mission 06</small></button></div><aside class="journal"><div class="eyebrow" style="color:#e3c996">Travel journal · 2026</div><h3>Your journey</h3><p style="font-size:.85rem;line-height:1.6">Collect a stamp at every destination. Your progress is saved automatically on this device.</p><div class="stamps" id="stamps"></div><div class="budget"><span>MISSIONS COMPLETE</span><b id="count">0 / 6</b></div><button class="primary" id="continue">Continue journey →</button></aside></div></div></section>
+
+<section class="screen mission" id="m0"><div class="scene" style="--img:url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85')"><div><div class="eyebrow">Destination 01 · 25 December</div><h2>Christmas<br>Market</h2><p>Twilight settles over the old town. Wooden stalls glow, bells ring softly and the smell of cinnamon follows you through the snow.</p></div></div><div class="body"><div class="introline"><div><div class="label">Your mission · The thoughtful shopper <span class="duration">14 MIN</span></div><p>You are buying for three people with very different tastes. Your total budget is <b>€45</b>. The market has limited stock, so compare the quality, usefulness, personal meaning and price before you decide. You must choose one gift per person — and be ready to defend every choice.</p></div><div class="number">01</div></div><div class="three"><article class="person"><div>📚</div><h3>Olivia</h3><p>A thoughtful reader who collects beautiful notebooks and spends Sunday evenings with a novel. Loves herbal tea and handmade objects, but feels uncomfortable when people spend too much money on her.</p></article><article class="person"><div>🧭</div><h3>Max</h3><p>Always planning the next trip. He hikes at weekends, tries unfamiliar food wherever he goes and prefers useful things that fit in a backpack. He has no space for ornaments.</p></article><article class="person"><div>🎨</div><h3>Sophie</h3><p>Plays in an amateur band, makes colourful collages and loves hosting friends. She enjoys experiences and creative gifts, but dislikes things that feel impersonal.</p></article></div><div class="paper"><div class="label">Market catalogue · The artisan stalls · Compare quality, usefulness and price</div><div class="giftgrid" id="gifts"></div><div class="budget"><span>YOUR TOTAL</span><b id="giftTotal">€0 / €45</b></div><div class="bar"><span id="giftBar"></span></div><p id="giftMsg">Choose three gifts — one for each person.</p></div><div class="talk"><div class="label" style="color:#e3c996">Speak · Explain your choices</div><h3>Why these presents?</h3><p>Talk about each gift. Explain why the person would like it, suggest an alternative and decide whether it is worth the price.</p><span class="phrase">I chose this because…</span><span class="phrase">I think … would really like it.</span><span class="phrase">Another possibility would be…</span><span class="phrase">It's more useful than…</span><span class="phrase">I wouldn't choose … because…</span><div class="speak"><b>One-minute challenge</b><p>Imagine you are buying a present for someone you know. What would you choose and why?</p><div class="timer">PREPARE <strong id="t0">00:45</strong><button class="outline" onclick="timer(45,'t0')">45 sec</button><button class="outline" onclick="timer(60,'t0')">Speak 1 min</button></div><textarea data-note="m0" placeholder="Optional keywords — not a full script"></textarea></div></div><div class="paper extension"><div class="label">Market challenge · The customer changes their mind</div><h3>The gift exchange desk</h3><p>Olivia has just messaged you: she already owns a travel journal. Max says he would rather receive an experience than an object. Sophie has invited you to join her band rehearsal instead of exchanging presents.</p><p><b>Your task:</b> revise two of your choices without going over budget. Explain what you would change, what you would keep and how you would respond to each person.</p><div class="speak"><b>Make your case</b><p>Speak for 60–90 seconds. Use at least two comparisons and one phrase for polite disagreement.</p><div class="timer"><span>DECISION TIME</span><strong id="t0b">01:30</strong><button class="outline" onclick="timer(90,'t0b')">Start 90 sec</button></div></div></div><div class="action"><button class="dark" onclick="done(0)">Stamp this destination ✓</button><button class="outline" onclick="map()">Back to map</button></div></div></section>
+
+<section class="screen mission" id="m1"><div class="scene" style="--img:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85')"><div><div class="eyebrow">Destination 02 · 26 December</div><h2>The Christmas<br>Café</h2><p>Outside, snow drifts past the windows. Inside, the air smells of coffee, orange peel and freshly baked pastries. Three strangers are sharing their stories.</p></div></div><div class="body"><div class="introline"><div><div class="label">Your mission · A table for four <span class="duration">14 MIN</span></div><p>Read the three stories as if you were listening in on a real conversation. Notice not only what happened, but what each person values. Then choose who you would most like to meet — and explain why.</p></div><div class="number">02</div></div><div class="cols"><div><div class="story"><div class="eyebrow">At the window · 01</div><h3>Amelia, 27</h3><p>“Every year, my family makes a huge breakfast on Christmas morning. My grandmother always burns the first batch of pancakes, but we eat them anyway. Last year, my brother came home unexpectedly after living abroad for three years. Nobody knew he was coming. It was the best Christmas surprise we've ever had.”</p></div><div class="story"><div class="eyebrow">Near the fireplace · 02</div><h3>Daniel, 34</h3><p>“I don't celebrate Christmas in the traditional way. I spend the day volunteering at a local animal shelter. We take the dogs for long walks and give them special treats. I started when I moved to this city and didn't know anyone. Now it's my favourite tradition.”</p></div><div class="story"><div class="eyebrow">At the counter · 03</div><h3>Rosa, 61</h3><p>“When I was a child, we visited our neighbours on Christmas Eve and sang songs together. These days, my neighbours come to my house instead. We still sing, although none of us remembers all the words! I once invited a tourist who was lost in the snow. He stayed for dinner and wrote to me the following year.”</p></div></div><div class="paper"><div class="label">A little reading</div><h3>Who…?</h3><p class="small">Read for detail, then prove your answer by pointing to the clue in the story.</p><p class="small">Choose the person who matches each detail.</p><div>1. Has a family tradition involving food <select id="cq1"><option></option><option>Amelia</option><option>Daniel</option><option>Rosa</option></select></div><br><div>2. Found a community by helping others <select id="cq2"><option></option><option>Amelia</option><option>Daniel</option><option>Rosa</option></select></div><br><div>3. Keeps an old tradition alive in a new way <select id="cq3"><option></option><option>Amelia</option><option>Daniel</option><option>Rosa</option></select></div><button class="outline" onclick="checkCafe()">Check clues</button><div id="cafeFeedback"></div></div></div><div class="talk"><div class="label" style="color:#e3c996">Conversation · Get to know them</div><h3>Who will you talk to?</h3><p>Choose a person. Answer naturally and ask a question back.</p><button class="choice" onclick="cafe('Amelia')">Amelia</button><button class="choice" onclick="cafe('Daniel')">Daniel</button><button class="choice" onclick="cafe('Rosa')">Rosa</button><div class="chat" id="chat">Choose someone to begin the conversation.</div><div class="speak"><b>Your own story</b><p>Tell your new friend about one Christmas or New Year memory you will never forget.</p><span class="phrase">I remember when…</span><span class="phrase">We decided to…</span><span class="phrase">The best part was…</span><span class="phrase">I felt…</span><textarea data-note="m1" placeholder="Optional keywords…"></textarea></div></div><div class="paper extension"><div class="label">Café challenge · Find the connection</div><h3>Three stories, one theme</h3><p>Amelia's surprise, Daniel's volunteering and Rosa's neighbourly tradition all show a different way of making someone feel welcome.</p><p>Choose two stories. Explain what the people have in common, how their experiences are different and which story feels closest to your own life. Then ask your conversation partner one thoughtful follow-up question.</p><div class="timer"><span>STORYTELLING TURN</span><strong id="t1b">01:30</strong><button class="outline" onclick="timer(90,'t1b')">Speak for 90 sec</button></div></div><div class="action"><button class="dark" onclick="done(1)">Stamp this destination ✓</button><button class="outline" onclick="map()">Back to map</button></div></div></section>
+
+<section class="screen mission" id="m2"><div class="scene" style="--img:url('https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1800&q=85')"><div><div class="eyebrow">Destination 03 · 27 December</div><h2>The Winter<br>Cabin</h2><p>A snowstorm has closed the mountain road. Four people are staying in a wooden cabin, with one long evening ahead and nowhere else to go.</p></div></div><div class="body"><div class="introline"><div><div class="label">Your mission · Make a night of it <span class="duration">16 MIN</span></div><p>You are the only person who has organised group trips before. The others have different needs, limited energy and strong opinions. Build a plan everyone can accept — not just a plan you personally like.</p></div><div class="number">03</div></div><div class="cols"><div><div class="person"><h3>Jamie</h3><p>Loves cooking and trying new food. Doesn't enjoy loud music.</p></div><div class="person"><h3>Priya</h3><p>Enjoys films and board games. She's vegetarian.</p></div><div class="person"><h3>Leo</h3><p>Is tired after a long journey and would prefer a quiet evening.</p></div></div><div class="paper"><div class="label">The evening menu</div><h3>Choose your plan</h3><div id="cabinChoices"></div></div></div><div class="talk"><div class="label" style="color:#e3c996">Negotiate · Four decisions</div><h3>Can everyone enjoy the evening?</h3><p>For each decision, make a suggestion, give a reason and consider someone else's preference.</p><div id="cabinDecisions"></div><div class="paper" style="background:#ffffff12;border-color:#c3a16b"><div class="eyebrow" style="color:#e3c996">Unexpected challenge</div><h3 style="color:white" id="challenge">The power may go off at 9 p.m. Your plan must still work without screens, bright lights or loud music. What will you change?</h3><button class="outline" onclick="newChallenge()">Draw another complication ↻</button></div><span class="phrase">Why don't we…?</span><span class="phrase">What about…?</span><span class="phrase">I'd rather…</span><span class="phrase">I agree, but…</span><span class="phrase">Let's decide on…</span><div class="speak"><b>Speak freely</b><p>Describe your perfect winter evening with friends or family. What would you do, eat and talk about?</p><div class="timer">SPEAK <strong id="t2">01:00</strong><button class="outline" onclick="timer(60,'t2')">60 sec</button><button class="outline" onclick="timer(90,'t2')">90 sec</button></div><textarea data-note="m2" placeholder="Optional keywords…"></textarea></div></div><div class="paper extension"><div class="label">Final decision · The group vote</div><h3>Sell the plan to the others</h3><p>You have 30 seconds to present your evening plan. Each person may object once. Respond without getting defensive: acknowledge the concern, offer a compromise and confirm the final decision.</p><div class="speak"><b>Mini role-play</b><p>Teacher plays Jamie, Priya and Leo. Learner must reach one agreement that respects all three preferences.</p><div class="timer"><span>NEGOTIATION</span><strong id="t2b">02:00</strong><button class="outline" onclick="timer(120,'t2b')">Start 2 min</button></div></div></div><div class="action"><button class="dark" onclick="done(2)">Stamp this destination ✓</button><button class="outline" onclick="map()">Back to map</button></div></div></section>
+
+<section class="screen mission" id="m3"><div class="scene" style="--img:url('https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1800&q=85')"><div><div class="eyebrow">Destination 04 · 28 December</div><h2>The Christmas<br>Kitchen</h2><p>There is flour on the table, music on the radio and a handwritten recipe beside the oven. Then one thing goes wrong. And another.</p></div></div><div class="body"><div class="introline"><div><div class="label">Your mission · Save the dinner <span class="duration">13 MIN</span></div><p>Three small disasters threaten the menu. Give advice, suggest alternatives and explain what you would do first.</p></div><div class="number">04</div></div><div class="paper"><div class="hand" style="font-size:1.8rem">Dear kitchen assistant,</div><p>We need your help! Dinner is almost ready, but our plans have gone wrong. Don't panic — think creatively and tell us how to fix everything.</p><div class="hand" style="text-align:right;font-size:1.5rem">The Head Chef</div></div>
+<div class="problem"><div class="label">Problem 01 · Missing ingredient</div><h3>The recipe needs butter, but there isn't any left.</h3><p>What could you use instead?</p><select id="k1"><option value="">Choose a solution…</option><option value="oil">Use a little vegetable oil</option><option value="yog">Use plain yoghurt</option><option value="none">Leave it out completely</option></select><div id="kf1"></div></div>
+<div class="problem"><div class="label">Problem 02 · The burnt cake</div><h3>The Christmas cake is burnt on top.</h3><p>What should you do now?</p><select id="k2"><option value="">Choose a solution…</option><option value="cut">Carefully cut off the burnt part and decorate it</option><option value="serve">Serve it exactly as it is</option><option value="hide">Hide it in another room</option></select><div id="kf2"></div></div>
+<div class="problem"><div class="label">Problem 03 · Unexpected guest</div><h3>A friend has arrived, but there isn't enough food.</h3><p>How can you prepare something quickly?</p><select id="k3"><option value="">Choose a solution…</option><option value="pasta">Make a quick pasta dish or a large salad</option><option value="wait">Ask the guest to wait until tomorrow</option><option value="ignore">Pretend you haven't noticed</option></select><div id="kf3"></div></div>
+<div class="problem crisis"><div class="label">The head chef calls again · 10 minutes to serve</div><h3>The oven has stopped working, one guest is gluten-free, and the soup is too salty.</h3><p>Put the problems in order. Which one would you solve first? Give a practical solution for each problem and explain what can wait.</p><div class="crisis-prompts"><span>Prioritise</span><span>Explain</span><span>Reassure the team</span></div></div><div class="talk"><div class="label" style="color:#e3c996">Language in action · Give practical advice</div><h3>Talk the chef through it.</h3><p>Use <b>should / shouldn't, could, have to, need to</b> and sequencing words. Explain your solutions aloud as if you were helping a friend.</p><span class="phrase">You should…</span><span class="phrase">We could try…</span><span class="phrase">We don't have to…</span><span class="phrase">First… then… after that… finally…</span><div class="speak"><b>Explain a simple recipe</b><p>Choose a dish you know. Tell someone how to make it, step by step. What ingredients do they need? What can go wrong?</p><textarea data-note="m3" placeholder="Optional ingredients or key words…"></textarea></div></div><div class="paper extension"><div class="label">Kitchen challenge · Explain it to a beginner</div><h3>Give clear instructions</h3><p>Choose a simple dish you can make. Explain the ingredients and the steps to someone who has never cooked it. Include one warning, one alternative ingredient and a way to check that it is ready.</p><p class="small">Try to use: first · while · until · if · finally.</p><div class="timer"><span>HOW-TO SPEAKING</span><strong id="t3b">01:30</strong><button class="outline" onclick="timer(90,'t3b')">Start 90 sec</button></div></div><div class="action"><button class="outline" onclick="checkKitchen()">Check kitchen choices</button><button class="dark" onclick="done(3)">Stamp this destination ✓</button><button class="outline" onclick="map()">Back to map</button></div><div id="kfeedback"></div></div></section>
+
+<section class="screen mission" id="m4"><div class="scene" style="--img:url('https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1800&q=85')"><div><div class="eyebrow">Destination 05 · 30 December</div><h2>New Year's<br>Eve</h2><p>The city is getting ready for midnight. You have been asked to organise a party — and the guest list is longer than expected.</p></div></div><div class="body"><div class="introline"><div><div class="label">Your mission · The midnight party planner <span class="duration">17 MIN</span></div><p>You have <b>€150</b> to organise a New Year's Eve party for eight guests. Build a realistic plan, keep a reserve for emergencies and make sure the event suits people with different tastes. A cheap plan is not automatically a good plan.</p></div><div class="number">05</div></div><div class="cols"><div class="paper"><div class="label">Party checklist · Select what to buy</div><div id="partyItems"></div></div><div class="paper"><div class="label">Your event budget</div><div id="partyTotal" style="font:3rem 'Playfair Display';color:var(--r)">€0</div><p class="small">of €150 available</p><div class="bar"><span id="partyBar"></span></div><p id="partyMsg">Choose a few things to get started.</p><hr><div class="label">Your event decisions</div><p class="small">Location · food · music · one activity · dress code</p><textarea class="note" data-note="partyplan" placeholder="Optional: note your final party plan in keywords…"></textarea></div></div><div class="talk"><div class="label" style="color:#e3c996">Plan together · What if…?</div><h3>The situation changes.</h3><div class="problem"><b>1. The venue is smaller than expected and two guests have not replied to the invitation.</b><p>Would you invite fewer people or choose another place?</p></div><div class="problem"><b>2. Two guests are vegetarian, and one has a nut allergy.</b><p>What food would you offer so everyone can enjoy the evening?</p></div><div class="problem"><b>3. The music system is not working, and the neighbours have asked you to keep the noise down.</b><p>What is your backup plan?</p></div><div class="problem"><b>4. One guest has arrived alone and does not know anybody. How will you help them feel included?</b><p>How could you make the event comfortable for everyone?</p></div><span class="phrase">We're planning to…</span><span class="phrase">The best option would be…</span><span class="phrase">If we choose…, we'll…</span><span class="phrase">I'd prefer…</span><span class="phrase">We shouldn't spend too much on…</span><div class="speak"><b>Your ideal New Year's Eve</b><p>Describe your ideal celebration. Who would you invite? Where would you go? What would make it memorable?</p><div class="timer">SPEAK <strong id="t4">01:30</strong><button class="outline" onclick="timer(90,'t4')">Start 90 sec</button></div><textarea data-note="m4" placeholder="Optional keywords…"></textarea></div></div><div class="paper extension"><div class="label">The organiser's pitch · Convince the venue manager</div><h3>Why should they trust your plan?</h3><p>Present your event in 60–90 seconds. Explain your priorities, show that you have stayed within budget and describe how you will make every guest feel included. The manager will ask: “What will you do if one important thing goes wrong?”</p><div class="timer"><span>YOUR PITCH</span><strong id="t4b">01:30</strong><button class="outline" onclick="timer(90,'t4b')">Start 90 sec</button></div></div><div class="action"><button class="dark" onclick="done(4)">Stamp this destination ✓</button><button class="outline" onclick="map()">Back to map</button></div></div></section>
+
+<section class="screen mission" id="m5"><div class="scene" style="--img:url('https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=85')"><div><div class="eyebrow">Destination 06 · 31 December · 23:55</div><h2>Midnight<br>Reflections</h2><p>The city glows beneath the winter sky. In five minutes, the year will change. Before midnight, take a moment to look back — and then look forward.</p></div></div><div class="body"><div class="introline"><div><div class="label">Your mission · A year in your own words <span class="duration">16 MIN</span></div><p>This is not a list of resolutions. Choose the moments and hopes that matter to you. You do not have to share anything you would rather keep private.</p></div><div class="number">06</div></div><div class="label">Part 01 · Looking back</div><h3 class="serif">Six moments from the year</h3><p>Choose any three cards. Build a short story with a beginning, a turning point and a reflection. Do not simply list events: explain why one moment mattered.</p><div class="memory" id="past"><button class="mem" data-kind="past"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=82" alt="Golden winter sunlight" loading="lazy"><strong>A moment that made you happy</strong></button><button class="mem" data-kind="past"><img src="https://images.unsplash.com/photo-1455390582262-044c2892d6d5?auto=format&fit=crop&w=700&q=82" alt="A notebook open on a desk" loading="lazy"><strong>Something new you tried</strong></button><button class="mem" data-kind="past"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=700&q=82" alt="A mountain lake and distant landscape" loading="lazy"><strong>A place you visited</strong></button><button class="mem" data-kind="past"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=82" alt="Friends spending time together" loading="lazy"><strong>A person who helped you</strong></button><button class="mem" data-kind="past"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=82" alt="A mountain peak above the clouds" loading="lazy"><strong>Something difficult you managed to do</strong></button><button class="mem" data-kind="past"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=82" alt="A celebration with warm lights" loading="lazy"><strong>Something you are proud of</strong></button></div><div class="talk"><span class="phrase">This year I…</span><span class="phrase">I remember…</span><span class="phrase">I managed to…</span><span class="phrase">One of the best things was…</span><span class="phrase">It wasn't easy, but…</span><span class="phrase">I learned that…</span><div class="speak"><b>Tell the story</b><p>Choose three memories and speak for about one minute. Explain why they were important.</p><div class="timer">LOOKING BACK <strong id="t5a">01:00</strong><button class="outline" onclick="timer(60,'t5a')">Start</button></div><textarea data-note="pastnote" placeholder="Optional: three keywords…"></textarea></div></div><div class="label">Part 02 · Looking forward</div><h3 class="serif">Six directions for the new year</h3><p>Choose three cards. For each one, say what you want to do, why it matters and what small first step you could take in January.</p><div class="memory" id="future"><button class="mem" data-kind="future"><img src="https://images.unsplash.com/photo-1455390582262-044c2892d6d5?auto=format&fit=crop&w=700&q=82" alt="" loading="lazy"><strong>A skill you want to learn</strong></button><button class="mem" data-kind="future"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=82" alt="" loading="lazy"><strong>A place you want to visit</strong></button><button class="mem" data-kind="future"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=82" alt="" loading="lazy"><strong>A habit you want to develop</strong></button><button class="mem" data-kind="future"><span>💌</span><strong>Someone you want to see more often</strong></button><button class="mem" data-kind="future"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=82" alt="" loading="lazy"><strong>Something you want to stop doing</strong></button><button class="mem" data-kind="future"><span>🎯</span><strong>A personal goal</strong></button></div><div class="talk"><span class="phrase">I'm going to…</span><span class="phrase">I'd like to…</span><span class="phrase">I hope to…</span><span class="phrase">I want to get better at…</span><span class="phrase">I'm planning to…</span><div class="speak"><b>The final speaking challenge</b><p>Imagine you're talking to a friend on New Year's Eve. Tell them about your year and your hopes for the next one. Speak for 1–2 minutes. Use the prompts, but don't read a script.</p><div class="timer">YOUR FINAL TURN <strong id="t5b">02:00</strong><button class="outline" onclick="timer(120,'t5b')">Start 2 min</button></div><textarea data-note="futurenote" placeholder="Optional: jot down a few ideas…"></textarea></div></div><div class="paper"><div class="hand" style="font-size:1.8rem">A note for the year ahead</div><p>Every year is a new journey. You don't need to know exactly where you're going. You only need to decide which direction to take.</p></div><div class="action"><button class="dark" onclick="done(5);finale()">Finish the journey ✦</button><button class="outline" onclick="map()">Back to map</button></div></div></section>
+<section class="screen" id="final"><div class="end"><div class="eyebrow" style="color:#e3c996">31 December · 00:00</div><div style="font-size:3rem">✦ ❄ ✦</div><h2>A new year<br><i>begins.</i></h2><p>You've travelled through six places, made thoughtful choices, solved unexpected problems and shared stories from your life. The best part of this journey wasn't the destination — it was everything you brought to it.</p><div class="finalstamps" id="finalstamps"></div><p class="hand" style="font-size:2rem;color:#e3c996">May the next chapter be yours.</p><button class="primary" onclick="map()">Explore your journal again</button></div></section>
+<div class="foot">The Winter Journal · A speaking adventure · Take your time. Make it yours.</div>
+<div class="modal" id="vocab"><div class="modalbox"><button class="outline" onclick="closeVocab()">Close ×</button><div class="eyebrow">Collected along the way</div><h2 class="serif" style="font-size:2.5rem">My phrasebook</h2><p class="small">Useful expressions for real conversations. Try using one in your next answer.</p><div id="vocabRows"></div></div></div>
+<script>
+const names=['Christmas Market','Christmas Café','Winter Cabin','Christmas Kitchen',"New Year's Eve",'Midnight Reflections'];
+let S={done:[],notes:{},gifts:{},party:[],past:[],future:[],cabin:{}};
+try{S={...S,...JSON.parse(localStorage.getItem('winterJournal')||'{}')}}catch(e){}
+const save=()=>{localStorage.setItem('winterJournal',JSON.stringify(S));progress()};
+function progress(){document.getElementById('count').textContent=S.done.length+' / 6';document.getElementById('meter').style.width=(S.done.length/6*100)+'%';document.getElementById('stamps').innerHTML=names.map((n,i)=>`<div class="stamp ${S.done.includes(i)?'done':''}">${S.done.includes(i)?'✦':('0'+(i+1))}</div>`).join('');document.querySelectorAll('.pin').forEach((b,i)=>b.classList.toggle('done',S.done.includes(i)))}
+function screen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function map(){screen('map')}
+function go(i){screen('m'+i);if(i===0)renderGifts();if(i===2)renderCabin();if(i===4)renderParty()}
+function done(i){if(!S.done.includes(i))S.done.push(i);save();alert(names[i]+' stamp collected! Your progress is saved.')}
+document.getElementById('start').onclick=map;document.querySelectorAll('.pin').forEach(b=>b.onclick=()=>go(+b.dataset.go));document.getElementById('continue').onclick=()=>{let n=names.findIndex((x,i)=>!S.done.includes(i));go(n<0?5:n)};
+document.getElementById('restart').onclick=()=>{if(confirm('Start a new journey? This erases saved stamps and notes on this device.')){localStorage.removeItem('winterJournal');S={done:[],notes:{},gifts:{},party:[],past:[],future:[],cabin:{}};document.querySelectorAll('textarea[data-note]').forEach(x=>x.value='');progress();screen('welcome')}};
+document.querySelectorAll('textarea[data-note]').forEach(t=>{t.value=S.notes[t.dataset.note]||'';t.oninput=()=>{S.notes[t.dataset.note]=t.value;save()}});
+const giftData=[
+['mug','Hand-thrown ceramic tea cup','A small-batch cup with an uneven glaze and a comfortable handle. Made by a local potter; each one is slightly different.',12],
+['journal','Recycled-paper travel journal','A compact notebook with a cloth cover, thick recycled pages and a pocket for tickets or notes.',9],
+['scarf','Merino wool hiking scarf','A lightweight, warm scarf that folds into a small bag and works well on cold walks.',18],
+['choc','Artisan chocolate tasting box','Six unusual flavours made by a local chocolatier, including orange, sea salt and dark cherry.',7],
+['speaker','Pocket-sized Bluetooth speaker','A rechargeable speaker with a clip, useful for travel, rehearsals and small gatherings.',25],
+['candle','Hand-poured cedar and orange candle','A soy-wax candle in a reusable glass jar, with a quiet winter scent and a simple label.',10]
+];
+function renderGifts(){let people=['Olivia','Max','Sophie'];document.getElementById('gifts').innerHTML=people.map(p=>`<div class="gift"><div class="eyebrow">A present for</div><h3>${p}</h3><div class="gift-options">${giftData.map(g=>`<button class="gift-option ${S.gifts[p]===g[0]?'sel':''}" onclick="pickGift('${p}','${g[0]}')"><span class="gift-name">${g[1]}</span><span class="gift-price">€${g[3]}</span><span class="gift-desc">${g[2]}</span></button>`).join('')}</div><div class="selected-note">${S.gifts[p]?'Selected: '+giftData.find(g=>g[0]===S.gifts[p])[1]:'Choose one and explain why it suits '+p+'.'}</div></div>`).join('');let total=Object.values(S.gifts).reduce((a,id)=>a+(giftData.find(g=>g[0]===id)?.[3]||0),0);document.getElementById('giftTotal').textContent=`€${total} / €45`;document.getElementById('giftBar').style.width=Math.min(100,total/45*100)+'%';document.getElementById('giftMsg').textContent=Object.keys(S.gifts).length<3?`Chosen ${Object.keys(S.gifts).length} of 3 gifts. Compare the descriptions before choosing.`:total<=45?'All three gifts fit your budget. Now justify your choices and compare alternatives.':'Over budget — revise at least one choice.'}
+function pickGift(p,id){S.gifts[p]=id;save();renderGifts()}
+function checkCafe(){let ans=['Amelia','Daniel','Rosa'],n=ans.filter((a,i)=>document.getElementById('cq'+(i+1)).value===a).length;document.getElementById('cafeFeedback').innerHTML=`<div class="feedback">${n}/3 correct. ${n===3?'Excellent reading!':'Look for details about breakfast, volunteering and singing with neighbours.'}</div>`}
+const chats={Amelia:['I love Christmas breakfast. Do you have a special food tradition in your family?','Have you ever had a Christmas surprise?'],Daniel:['Volunteering has become my tradition. Have you ever volunteered?','What kind of activity would you enjoy?'],Rosa:['We still sing together, even when we forget the words! Has a tradition in your family changed over time?','What makes a tradition special for you?']};
+const replies=[['Yes, we always cook something together.','Not really, but I would like to start one.','We usually eat out.'],['Yes, once someone arrived unexpectedly!','I prefer to plan everything.','I cannot remember.']];
+function cafe(person){let step=0,el=document.getElementById('chat');function ask(){if(step===2){el.innerHTML+='<p>“It was lovely talking to you. I hope you have a wonderful New Year!”</p><p>Now tell this person one of your own holiday memories. Remember to ask a question back.</p>';return}let options=step===0?replies[0]:replies[1];el.innerHTML+=`<div class="bubble">${chats[person][step]}</div>${options.map((x,i)=>`<button class="choice" onclick="replyCafe('${person}',${step},${i})">${x}</button>`).join('')}`}window.replyCafe=(p,s,i)=>{el.innerHTML+=`<div class="bubble me">${(s===0?replies[0]:replies[1])[i]}</div>`;step++;ask()};el.innerHTML=`<div class="bubble">“Hello! I'm ${person}. I'm glad you came over.”</div>`;ask()}
+const cabinGroups={Food:['Homemade pizza','Vegetable soup','Order food','Sandwiches'],Activities:['Board games','Christmas film','A quiz','Funny stories','Listen to music'],Atmosphere:['Light candles','Decorate a small tree','Make paper decorations']};
+function renderCabin(){document.getElementById('cabinChoices').innerHTML=Object.entries(cabinGroups).map(([k,a])=>`<h3>${k}</h3>${a.map(x=>`<button class="choice ${(S.cabin[k]||[]).includes(x)?'sel':''}" onclick="toggleCabin('${k}','${x}')">${x}</button>`).join('')}`).join('');document.getElementById('cabinDecisions').innerHTML=['What will you eat?','What will you do together?','How will you make the cabin cosy?','How will you make sure Leo can relax?'].map((x,i)=>`<div class="budget"><span>${i+1}. ${x}</span><b>DECISION ${i+1}</b></div><p class="small">Make a suggestion aloud, give a reason and invite someone else to respond.</p>`).join('')}
+function toggleCabin(k,x){S.cabin[k]=S.cabin[k]||[];S.cabin[k]=S.cabin[k].includes(x)?S.cabin[k].filter(y=>y!==x):[...S.cabin[k],x];save();renderCabin()}
+let ci=0;const challenges=['One person doesn’t like watching films. How will you adapt your plan?','Someone is vegetarian. What will you prepare so they can enjoy the meal?','Leo is tired and wants a quiet evening. How can the group include him without putting pressure on him?'];function newChallenge(){ci=(ci+1)%3;document.getElementById('challenge').textContent=challenges[ci]}
+function checkKitchen(){let a=['oil','cut','pasta'],n=0;a.forEach((v,i)=>{let good=document.getElementById('k'+(i+1)).value===v;if(good)n++;document.getElementById('kf'+(i+1)).textContent=good?'A sensible solution. Explain why it would work.':'Think of a practical solution that helps everyone.'});document.getElementById('kfeedback').innerHTML=`<div class="feedback">${n}/3 suggested solutions selected. Other creative answers are possible — explain your reasoning.</div>`}
+const party=[['snacks','Finger food & snacks',25],['hot','Hot food buffet',45],['dessert','Desserts',18],['soft','Soft drinks & juice',15],['bubbles','Sparkling drinks',20],['decor','Simple decorations',12],['flowers','Flowers & table setting',15],['dj','DJ / music service',35],['games','Party games & photo corner',15],['venue','Rooftop room contribution',50]];
+function renderParty(){document.getElementById('partyItems').innerHTML=party.map(([id,n,c])=>`<label class="items"><span><input type="checkbox" ${S.party.includes(id)?'checked':''} onchange="toggleParty('${id}')"> ${n}</span><b class="mono">€${c}</b></label>`).join('');let total=party.filter(x=>S.party.includes(x[0])).reduce((s,x)=>s+x[2],0);document.getElementById('partyTotal').textContent='€'+total;document.getElementById('partyBar').style.width=Math.min(100,total/150*100)+'%';document.getElementById('partyMsg').textContent=total>150?'Over budget — remove or replace something.':total===0?'Choose a few things to get started.':`€${150-total} left. Your plan is within budget.`}
+function toggleParty(id){S.party=S.party.includes(id)?S.party.filter(x=>x!==id):[...S.party,id];save();renderParty()}
+document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{let k=b.dataset.kind,a=S[k],v=b.querySelector('strong').textContent;if(a.includes(v)){S[k]=a.filter(x=>x!==v);b.classList.remove('sel')}else if(a.length<3){a.push(v);b.classList.add('sel')}else alert('Choose up to three prompts. Deselect one first.');save()});
+function timer(sec,id){let el=document.getElementById(id),left=sec;clearInterval(window['iv'+id]);const show=()=>el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');show();window['iv'+id]=setInterval(()=>{left--;show();if(left<=0){clearInterval(window['iv'+id]);el.textContent='TIME!'}},1000)}
+const vocab=[['Giving opinions','I think…','Introduce an idea.','I think a small handmade gift is more personal.'],['Giving opinions','In my opinion…','Make your viewpoint clear.','In my opinion, traditions bring people together.'],['Giving opinions','As far as I’m concerned…','A developed way to give your view.','As far as I’m concerned, company matters most.'],['Suggestions','Why don’t we…?','Suggest an activity or solution.','Why don’t we make pizza together?'],['Suggestions','What about…?','Introduce an idea, followed by a noun or -ing.','What about inviting the neighbours?'],['Suggestions','We could always…','Offer an alternative.','We could always prepare a quick salad.'],['Agreement','That sounds like a good idea.','Show positive agreement.','That sounds like a good idea — let’s do it.'],['Disagreement','I see what you mean, but…','Disagree politely.','I see what you mean, but our budget is small.'],['Disagreement','I’m not sure about that.','Express doubt politely.','I’m not sure; it might be too noisy.'],['Compromise','I’d rather…','Explain a preference.','I’d rather stay in and play a game.'],['Compromise','Let’s decide on…','Help reach a decision.','Let’s decide on the menu first.'],['Past','I remember when…','Begin a story about the past.','I remember when we got lost on Christmas Eve.'],['Past','The best part was…','Highlight a good moment.','The best part was seeing everyone together.'],['Past','It wasn’t easy, but…','Describe a challenge and result.','It wasn’t easy, but we finished on time.'],['Past','I managed to…','Say you succeeded at something difficult.','I managed to learn how to bake bread.'],['Preferences','I’m really into…','Say what you enjoy.','I’m really into handmade decorations.'],['Preferences','I’m not particularly keen on…','Express a mild dislike.','I’m not particularly keen on crowded parties.'],['Advice','You should…','Give a recommendation.','You should cover the cake with fresh icing.'],['Advice','You could try…','Suggest a possible solution.','You could try using yoghurt instead.'],['Advice','The best thing to do would be…','Recommend a practical action.','The best thing to do would be to invite everyone inside.'],['Plans','I’m planning to…','Talk about an intention.','I’m planning to visit my cousin in January.'],['Plans','I’m hoping to…','Talk about a future wish.','I’m hoping to spend more time outdoors.'],['Plans','If we choose…, we’ll…','Explain a likely result.','If we choose the smaller venue, we’ll save money.'],['Hopes','I’d love to…','Express an enthusiastic wish.','I’d love to travel somewhere new.'],['Hopes','One thing I’d like to change is…','Introduce a personal goal.','One thing I’d like to change is my routine.']];
+document.getElementById('vocabBtn').onclick=()=>{document.getElementById('vocabRows').innerHTML=vocab.map(v=>`<div class="vrow"><div><div class="eyebrow">${v[0]}</div><b class="serif">${v[1]}</b></div><div><small>${v[2]}</small><small><i>“${v[3]}”</i></small></div></div>`).join('');document.getElementById('vocab').classList.add('open')};function closeVocab(){document.getElementById('vocab').classList.remove('open')}
+function finale(){document.getElementById('finalstamps').innerHTML=names.map((n,i)=>`<span>${S.done.includes(i)?'✦ ':''}0${i+1} · ${n.toUpperCase()}</span>`).join('');screen('final')}
+document.querySelectorAll('.mem').forEach(b=>{let k=b.dataset.kind;if(S[k]?.includes(b.querySelector('strong').textContent))b.classList.add('sel')});
+progress();
+</script></body></html>
