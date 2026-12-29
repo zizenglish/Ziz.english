@@ -319,4 +319,12 @@ const LESSONS = [
     description: "All aboard the New Year Express! Embark on a magical 60-minute winter adventure through six interactive railway stations. Complete your passenger ticket, choose gifts for fellow travellers, order food at the cosy train café, explore a snowy town, organise a New Year's Eve party on a budget, and share your memories and plans for the year ahead. Practise everyday vocabulary, present continuous, past simple and future forms through role-plays, problem-solving, real-life decisions and personalised speaking challenges.",
     file: "lessons/new_year_express_journey_to_midnight.html"
 },
+    {
+    title: "The 11:59 Club — A New Year's Eve Experience",
+    level: "B2",
+    type: "Speaking, Reading & Writing",
+    category: "Holidays & Personal Development",
+    description: "Step into an exclusive New Year's Eve club and explore five immersive rooms through thought-provoking reading, spontaneous conversations, critical thinking, event planning, and reflective writing. Develop B2 vocabulary, express nuanced opinions, negotiate, and imagine the year ahead.",
+    file: "lessons/the_1159_club.html"
+},
 ];
