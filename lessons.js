@@ -311,4 +311,12 @@ const LESSONS = [
     description: "An immersive 90-minute Christmas and New Year adventure. Explore six festive destinations, choose thoughtful gifts, discover heartwarming Christmas stories, negotiate plans in a snowbound cabin, solve unexpected holiday problems, organise a New Year's Eve celebration, and reflect on the year. Develop speaking fluency, reading comprehension, vocabulary, storytelling, and communication skills through interactive missions, role-plays, and real-life challenges.",
     file: "lessons/last_7_days_of_the_year.html"
 },
+    {
+    title: "NEW YEAR EXPRESS — The Journey to Midnight",
+    level: "A1+–A2",
+    type: "Speaking & Vocabulary",
+    category: "Winter & New Year",
+    description: "All aboard the New Year Express! Embark on a magical 60-minute winter adventure through six interactive railway stations. Complete your passenger ticket, choose gifts for fellow travellers, order food at the cosy train café, explore a snowy town, organise a New Year's Eve party on a budget, and share your memories and plans for the year ahead. Practise everyday vocabulary, present continuous, past simple and future forms through role-plays, problem-solving, real-life decisions and personalised speaking challenges.",
+    file: "lessons/new_year_express_journey_to_midnight.html"
+},
 ];
